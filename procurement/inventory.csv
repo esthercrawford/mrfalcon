@@ -1,0 +1,48 @@
+Part,Packs or PCB count,Evidence,Action,Product link
+YEJMKJ NEMA 8 stepper motor,2,Delivered,Keep both • pitch and yaw,https://www.amazon.com/dp/B0FHHWMCGJ
+BTT TMC2209 V1.3 driver pair,1,Delivered,Keep pair • one per motor,https://www.amazon.com/dp/B08SMDY3SQ
+WINSINN GT2 20T 4 mm bore,1,Delivered,Keep or reuse,https://www.amazon.com/dp/B07CXSSGF8
+GT2 60T 5 mm bore pair,1,Delivered,Keep or reuse,https://www.amazon.com/dp/B0FNDDCRM1
+160-2GT-6 belts,1,Delivered,Keep or reuse,https://www.amazon.com/dp/B0GVKC6DZJ
+625ZZ bearings,1,Delivered,Keep until both axes fit,https://www.amazon.com/dp/B0D1VXPC1X
+uxcell 5 mm stainless rod,1,Delivered,Compare with new shafts before returning extras,https://www.amazon.com/dp/B082ZNZ8G2
+5 mm collars,1,Delivered,Keep or reuse,https://www.amazon.com/dp/B0H28HB12R
+Metric fastener assortment,1,Delivered,Keep or reuse,https://www.amazon.com/dp/B0G8F366MV
+Kexcelled matte bone off white PLA,1,Delivered,Keep or reuse,https://www.amazon.com/dp/B0DLKNNYKX
+Elegoo black PETG,1,Delivered,Keep or reuse,https://www.amazon.com/dp/B0D41Y3WWZ
+Hosyond ESP32-S3 N16R8,1,Delivered,"Keep • three-pack, one needed",https://www.amazon.com/dp/B0F5QCK6X5
+Waveshare 0.71 inch dual eye module,1,Delivered,Return candidate • replaced by GC9A01,https://www.amazon.com/dp/B0DRHYF8ZS
+Panchroma matte earth bundle,1,Delivered,Keep or reuse,https://www.amazon.com/dp/B0HFJZYCTZ
+PAUTIX warm 5 V COB strip,1,Delivered,"Return if unused • separate USB light, A3 specifies a star LED",https://www.amazon.com/dp/B08X1QMRKK
+PWM MOSFET modules,1,Delivered,Return if unused • A3 has dedicated switching,https://www.amazon.com/dp/B07D3PZQ7P
+INMP441 and MAX98357A,1,Canceled,Canceled • voice needs new parts,https://www.amazon.com/dp/B0HKJFNBHM
+40 mm speaker 8 ohm 2 W,1,Delivered,"Return candidate • six 40 mm speakers, A3 specifies 28 mm",https://www.amazon.com/dp/B0G521GGM3
+REXQualis prototype kit,1,Delivered,Keep for bench tests,https://www.amazon.com/dp/B073ZC68QG
+KW12-3 switches,1,Delivered,Check two for NC operation and mounting,https://www.amazon.com/dp/B07X142VGC
+MT3608 converter modules,1,Canceled,Canceled • no return,https://www.amazon.com/dp/B089JYBF25
+HUSB238 power modules,1,Delivered,Return if unused • no USB PD input on A3,https://www.amazon.com/dp/B0G458HNSS
+TALIX USB-C data cable,1,Delivered,Keep or reuse,https://www.amazon.com/dp/B0GXYNFKHR
+Anker Nano 30 W,1,Delivered,"Optional return if bought solely for lamp • USB charger, unrelated to Arduino Nano",https://www.amazon.com/dp/B0B2MM1W65
+Flexible silicone wire 24 AWG,1,Delivered,Keep • 24 AWG pigtails,https://www.amazon.com/dp/B0C7T9YK2N
+Perfboard and terminal kit,1,Delivered,"Optional return if sealed • custom PCBs replace perfboard, useful for fixtures",https://www.amazon.com/dp/B0HDC8P4T5
+PATIKIL 6061 aluminum stock,1,Delivered,Retain until LED heat design is settled,https://www.amazon.com/dp/B0DGX1GZLS
+Betem acrylic markers,1,Delivered,Keep or reuse,https://www.amazon.com/dp/B09VCYS41G
+Adhesive rubber pads,1,Delivered,Keep or reuse,https://www.amazon.com/dp/B085HKSM45
+USB-C breakout,1,Delivered,Return if unused • USB breakout absent from A3,https://www.amazon.com/dp/B0HQ3WRNL7
+Fuse assortment and holder,1,Delivered,Check ratings before reuse • protection review pending,https://www.amazon.com/dp/B0813Q4S6P
+Heat shrink,1,Delivered,Keep or reuse,https://www.amazon.com/dp/B01MFA3OFA
+Lead free solder,1,Delivered,Keep or reuse,https://www.amazon.com/dp/B07XKHNN2Z
+100 uF 25 V capacitors,1,Delivered,Bench only • 6 mm diameter exceeds 5.1 mm modeled space,https://www.amazon.com/dp/B0D78PWGKJ
+Teyleten GC9A01 3 pack,1,Bench verified,Keep • two screens and one spare,https://www.amazon.com/dp/B0B7TFRNN1
+HirtuOtter M2 x 5,1,Delivered,Keep or reuse,https://www.amazon.com/dp/B0DKY77B3B
+Precrimp SM style connectors,1,Ordered,Optional return if unused • SM 2.5 mm cannot mate with PH 2 mm. Check other loom uses,https://www.amazon.com/dp/B0CLV48D6V
+Lesnlok 3 mm acrylic,1,Delivered,Keep or reuse,https://www.amazon.com/dp/B0G4JF22YK
+WWZMDiB 4-pack AS5600 encoders with magnets,1,Ordered,Hold • potential motion feedback study,https://www.amazon.com/dp/B0CM3C8KFT
+ProCircFix 3.3 V fixed buck converter 5-pack,1,Ordered,"Bench only • check before returning, no direct A3 footprint",https://www.amazon.com/dp/B0FP2TLXYW
+"MECCANIXITY 4.5 × 100 mm rods, 5 pack",1,Ordered,Return candidate • undersized for intended 5 mm bearings and pulleys,
+"Sutemribor 5 × 100 mm shafts, 5 pack",1,Ordered,Keep one working set after fit checks,
+"XiKe 625ZZ 5 × 16 × 5 mm bearings, 10 pack",1,Ordered,Compare to first bearings before returning extras,
+"SOFPLATE 5 × 100 mm rods, 10 pack",1,Ordered,Keep sealed until other 5 mm shafts tested,
+OSH Park A3 control PCB,3,Paid,Populate one and keep two bare spares,
+OSH Park A3 power PCB,3,Paid,Populate one and keep two bare spares,
+OSH Park A3 external cutoff pod PCB,3,Paid,Populate one and keep two bare spares,

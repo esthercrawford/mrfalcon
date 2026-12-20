@@ -1,0 +1,34 @@
+Ref,Description
+J1,Samtec SSW-122-01-G-S
+J2,Samtec SSW-122-01-G-S
+J3,Samtec SSW-108-01-G-S
+J4,Samtec SSW-108-01-G-S
+M1,JST B4B-PH-K-S
+C1,Rubycon 25YXJ100M5X11 positive 1
+C3,Kemet C315C104M5U5TA 100n
+J5,Samtec SSW-108-01-G-S
+J6,Samtec SSW-108-01-G-S
+M2,JST B4B-PH-K-S
+C2,Rubycon 25YXJ100M5X11 positive 1
+C4,Kemet C315C104M5U5TA 100n
+P1,JST B5B-PH-K-S
+H1,NPTH M2.5 nylon
+H2,NPTH M2.5 nylon
+U1,TI SN74HC32N
+C5,Kemet C315C104M5U5TA 100n
+R1,Yageo CFR-12JB-52-10K
+R2,Yageo CFR-12JB-52-10K
+R3,Yageo CFR-12JB-52-10K
+R4,Yageo CFR-12JB-52-10K
+R5,Yageo CFR-12JB-52-10K
+R6,Yageo CFR-12JB-52-10K
+R7,Yageo CFR-12JB-52-10K
+R8,Yageo CFR-12JB-52-100K
+W1,Eyes
+W2,Microphone
+W3,Amplifier
+W4,Tag light and NC home switches
+W5,Physical arm loop
+W6,Supervisor sense
+W7,Pitch sense
+W8,Yaw sense

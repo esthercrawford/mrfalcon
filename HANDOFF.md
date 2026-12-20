@@ -1,5 +1,7 @@
 # Project handoff
 
+See [A3 procurement](procurement/) for ordered hardware, parts still needed and return candidates. A2 is historical.
+
 ## Bench evidence
 
 The two round eye displays lit up. The pitch motor moved first with the belt off, then under belt load. A visible nod worked. Earlier bench trials also showed intermittent current limiting and reversed supply clips. Do not infer a wire's function from its color, reuse historical test settings blindly or treat old upload scripts as commissioning procedures.
@@ -15,9 +17,9 @@ The shaft and bearing fit remains important. The pitch clamp grips the shaft and
 
 ## Next evidence needed
 
-1. With power and USB disconnected, check module spans, base clearance and motor identification against the [fit guide](outputs/pcb/A2/Fit-check.pdf).
-2. Resolve the [A2 review findings](outputs/pcb/A2/Independent-review.md) on an instrumented fixture before any powered motion trial. Real enable levels, rail sequencing and loss of torque require measurements.
-3. Verify the complete wiring, enclosure, thermal behavior, Wi-Fi and acoustics. Obtain a current full-assembly quote and independent review before ordering.
+1. With power and USB disconnected, check module spans, base clearance and motor identification against the [fit guide](procurement/Fit-check.pdf).
+2. Resolve the [A3 review findings](procurement/Independent-review.md) on an instrumented fixture before any powered motion trial. Real enable levels, rail sequencing and loss of torque require measurements.
+3. Verify the complete wiring, enclosure, thermal behavior, Wi-Fi and acoustics. Before assembling further sets, validate one complete unit and review the results.
 
 ## Keeping a useful history
 
