@@ -1,0 +1,17 @@
+# Mr Falcon A2 independent engineering review
+
+**HOLD the order.** A2 makes meaningful progress on restart control. The unresolved question is what the machine actually does when something breaks. No order, upload, bench test or physical fit verification occurred in this review.
+
+## What checks out
+
+I traced the control W6 request, ground, GPIO17 heartbeat and SYS5 connections and W7/W8 voltage taps against the pod layout, pins and Harness.md. K1 follows the [Omron G5LE bottom view](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5le.pdf#page=3) with 3 normally open and 4 normally closed. Verify the [Nano orientation](https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf) on the actual socket with USB at the D13/D12 end. The reviewed pod reports show zero DRC violations, unconnected pads and ERC errors.
+
+The added separate return from C.W5.1 via 10 kΩ to J3.7 reaches Nano A6 with R28 to ground. In supervisor.hpp, open requires 490–720 counts before start. Live requires below 50 after five settling samples. This catches a grounded inhibit during preflight and failure to pull down on command, assuming intact sense wiring. The model requires an intentional reset cycle and 20 consecutive valid supply samples before GO. tests.txt records 3,200 transition samples, 19 live faults and 2,048 startup ADC cases. These are software results.
+
+## Order blockers in priority order
+
+1. **Measure the real enable and power paths.** RUN and LIVE report latch outputs. S_OFF improves coverage but cannot see a stuck PEN/YEN downstream or distinguish a broken sense wire from ground while live. W7/W8 sample shared copper. A missing driver can pass. A welded K1 can apply VM when ARM closes, before reset. A broken upper divider can mimic discharge. On a restrained, motor-free fixture inject each fault separately. Scope actual VM, OFF, PEN and YEN through ARM, reset, heartbeat loss, power cycling and release. Add independent isolation or feedback where a single failure produces hazardous motion. Confirm the head stays supported when torque drops.
+2. **Prove timing and power sequencing.** The test harness models hardware responses. It cannot measure the K1 flyback delay, capacitor discharge, regeneration, K2 timing, backfeeding from powered sensor lines into a dead pod, or brownout chatter. Check these across supply tolerances and ramp rates. Verify the application actually produces the healthy-only GPIO17 heartbeat and stops it on a stalled motion loop. Verify the real ADC channels, reference, watchdog and divider margins with noisy motors. Demonstrate branch fuse clearing with the current-limited adapter and check temperatures with lamp, audio and motors running together.
+3. **Close the build and integration gaps.** Verify switch and mating connector pin order, assembled module orientation, soldered divider locations, harness strain relief and clearance through full head travel. The CAD study does not establish installed external pod enclosure fit, cable bending, RF clearance or acoustics. Check the revised Part 03 against the physical assembly. Demonstrate wall-only cold boot, Wi-Fi reconnection, real-time conversation, mic mute and stable motion without USB.
+
+**Release requires recorded results and a second check of the exact corrected fabrication package.** No evidence here establishes that the physical interlock, moving assembly or standalone lamp has passed.

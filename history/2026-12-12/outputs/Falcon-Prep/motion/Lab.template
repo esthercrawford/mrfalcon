@@ -1,0 +1,94 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Mr Falcon · Motion lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ec;color:#1b3140;font:16px/1.48 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{width:min(1060px,94%);margin:3vh auto}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}h1{font-size:clamp(30px,4.2vw,46px);line-height:1.06;letter-spacing:-.045em;margin:5px 0 16px}h2{font-size:22px;letter-spacing:-.025em;margin:0 0 8px}small,.eyebrow{font-size:12px;font-weight:670;letter-spacing:.12em;color:#38776d}header span{padding:6px 14px;border-radius:32px;border:1px solid #bdc9c5;font-size:13px}article{display:grid;grid-template-columns:1.18fr 1fr;gap:16px}figure,section{border-radius:20px;padding:21px;background:white;margin:0}figure{background:#182f40;color:#f6f3ec;display:flex;flex-direction:column;justify-content:space-between}figure small{color:#acbec8}#views{width:100%;max-height:285px}#chart{width:100%;margin:7px 0}#chart polyline{stroke-linejoin:round;stroke-linecap:round}figure .row{font-variant-numeric:tabular-nums}#state{font-size:21px;font-weight:650}nav{justify-content:start;gap:7px;margin:10px 0}button,select{border:1px solid #c4ced0;background:white;color:inherit;border-radius:12px;font:inherit;padding:8px 13px;cursor:pointer;min-height:41px}button:hover:enabled,select:hover:enabled{border-color:#367973;background:#edf6f4;color:#142d2d}button:disabled,select:disabled{opacity:.42;cursor:default}button.hot{background:#216759;color:white;border-color:transparent;font-weight:600}#stop{background:#a0394b;color:white;border-color:transparent}#next{min-height:3em;margin:4px 0 10px}hr{border:0;border-bottom:1px solid #e3e7e6;margin:16px 0}select{width:100%;margin:6px 0 0}aside{margin:16px 0;border-radius:16px;background:#e7efea;padding:16px 20px}aside p{margin:4px 0}details{margin:16px 0}summary{cursor:pointer;font-weight:640}#log{margin:9px 0 0;padding:0;list-style:none;font-size:14px;font-variant-numeric:tabular-nums;color:#436070}#log li{margin:2px 0}footer{font-size:14px;color:#526975}#warn{color:#963445}#time{font:14px ui-monospace,monospace}b{font-weight:640}#counts{color:#b6cbd7;font-size:13px}#status{color:#5d706f;font-size:14px}#scene{min-height:200px;display:flex;align-items:center}
+@media(max-width:770px){article{grid-template-columns:1fr}figure,section{padding:16px}#views{max-height:210px}#scene{min-height:140px}#chart{max-height:92px}#next{min-height:0}header span{display:none}}
+</style>
+<main><header><div><small>MR FALCON &nbsp; / &nbsp; MOTION LAB</small><h1>Rehearse a head gesture</h1></div><span>Offline simulation &nbsp; · &nbsp; No hardware access</span></header>
+<article><figure>
+<div class=row><div id=state>Loading model…</div><div id=time>0.00 s</div></div>
+<div id=scene><svg id=views viewBox="0 0 500 255" role=img aria-label="Side view of Mr Falcon showing nod, and top view showing turn">
+<g transform="translate(138 120) scale(.97)">PROFILE</g>
+<g transform="translate(381 123)">
+<circle r="88" fill="#233e51" stroke="#416177"/><path d="M0 -103V103M-102 0H102" stroke="#5c798b" stroke-dasharray="2 5"/>
+<path d="M-27 -100L0 0 27 -100" stroke="#77d7bf" stroke-width="1.4" fill="#77d7bf" fill-opacity=".1"/>
+<g id=turn>
+<ellipse rx="55" ry="57" fill="#f5e6d3"/>
+<ellipse cy="-39" rx="34" ry="31" fill="#fff4df"/>
+<ellipse cy="-66" rx="11" ry="7" fill="#3e2924"/>
+<path fill="#a5806d" d="M-43 -28C-52 2 -82 8 -68 35S-19 42 -43 -28 M43 -28C52 2 82 8 68 35S19 42 43 -28"/>
+<path d="M0 -73V-99" stroke="#77d7bf" stroke-width="3" stroke-linecap="round"/>
+<circle r="4.5" fill="#253d51"/></g></g>
+</svg></div>
+<div class=row><b style="color:#ffcd8d" id=nod>Nod 0°</b><b style="color:#77d7bf" id=yaw>Turn 0°</b></div>
+<svg id=chart viewBox="0 0 500 103" role=img aria-label="Last six seconds of commands, nod in amber and turn in mint">
+<path d="M0 5H500 M0 51H500 M0 97H500 M83 5V97 M166 5V97 M250 5V97 M333 5V97 M416 5V97" fill="none" stroke="#385365"/>
+<polyline id=traceY stroke="#77d7bf" stroke-width="2.8" fill="none"/>
+<polyline id=traceP stroke="#ffcd8d" stroke-width="2.45" fill="none"/>
+</svg>
+<div class=row id=counts><span>6 s · ±16° scale</span><span id=ticks></span></div>
+</figure>
+<section><div class=row><small>01 &nbsp; / &nbsp; REFERENCE</small><button id=stop>Stop</button></div>
+<p id=next aria-live=polite></p><nav><button id=check class=hot>Check center</button><button id=arm>Arm simulation</button><button id=reset hidden>Reset to center</button></nav>
+<hr><small>02 &nbsp; / &nbsp; GESTURES</small><nav id=commands></nav>
+<div id=status>Start the reference check to unlock gestures.</div>
+<hr><label class=eyebrow for=fault>03 &nbsp; / &nbsp; INJECT A FAULT</label>
+<select id=fault><option>All signals healthy</option><option>Motor supply lost</option><option>Laptop link lost</option><option>Position signal missing</option><option>Head jammed</option><option>Turn switch stuck active</option><option>Nod switch stuck inactive</option><option>Controller misses a tick</option><option>Stale position sample</option></select>
+<div id=warn role=status></div>
+</section></article>
+<aside><b>Try a power cut</b><p>Check center, arm the simulation and press Poke poke. Select Motor supply lost during the gesture. Restore All signals healthy, then reset, check center and arm again. The interrupted move stays canceled.</p></aside>
+<section><h2>Session log</h2><ul id=log></ul></section>
+<details><summary>What the model assumes</summary><p>Start with the virtual fixture centered. Each axis moves 1.5° and back to confirm the simulated switch releases and returns. The model assumes an independent position reading with ideal tracking, a 3 to 1 reduction, 200 steps per motor revolution and 16 microsteps per step. Only one axis moves at a time. The chart shows commanded angle, including rounding to whole microsteps.</p><p>In a fault the last command stays on screen. A real head can still coast, drop or rebound. The simulator cannot predict how an unpowered mechanism settles. Reset represents a person returning the virtual head to its fixture. It never requests a powered return. The clock runs in virtual milliseconds and pauses on a hidden tab.</p></details>
+<footer>Desk study only. No serial, microphone, USB or network connection. Mechanical stops, sensors, actual motor response and passive support remain unverified.</footer></main>
+<script>
+const $=s=>document.getElementById(s);
+function run(){
+ const code=Uint8Array.from(atob('WASMBASE64'),c=>c.charCodeAt(0));
+ const module=new WebAssembly.Module(code);
+ const a=new WebAssembly.Instance(module,{wasi_snapshot_preview1:{random_get:()=>52}}).exports;
+ a._initialize();
+ const v=a.value,states=['Waiting for center','Checking reference','Reference verified','Ready','Moving','Stopped'];
+ const reasons=['','Stop pressed','Power lost','Link lost','Missing or stale position','Position mismatch','Switch mismatch','Missed controller tick','Travel limit','Timeout','Rate limit'];
+ const names=['Poke poke','Left','Right','Center','Read','Down','Up','Listen','Think'];
+ let last=-1,gesture='',history=[],stamp=0,carry=0;
+ function log(s){const li=document.createElement('li');li.textContent=(v(8)/1000).toFixed(3)+' s   ·   '+s;$('log').prepend(li);if($('log').children.length>7)$('log').lastChild.remove()}
+ function sample(){history.push([v(8),v(2),v(3)]);while(history.length&&history[0][0]<v(8)-6000)history.shift()}
+ function update(){
+  const m=v(0),s=v(1),y=v(2)*.0375,p=v(3)*.0375,fail=v(7);
+  const title=m===5?reasons[s]:m===4?gesture:states[m];
+  if(m!==last){log(title);last=m}
+  $('state').textContent=title;$('state').style.color=m===5?'#ffb2a8':'#f8f0df';
+  $('time').textContent=(v(8)/1000).toFixed(2)+' s';
+  $('next').textContent=['Begin with a centered virtual fixture. Both switches must change and return.',v(6)<3400?'Testing the turn reference. Watch the nose in the top view.':'Testing the nod reference. The nose dips slightly and returns.','The reference passed. Arm to permit a new command.',y||p?'Choose another pose or return to center for a double poke.':'Choose a gesture. Try Poke poke to see both dips.','Only the last command is shown. Actual head position is unknown. Reset represents manual recentering.'][m];
+  $('check').hidden=m===5;$('check').disabled=m!==0;$('arm').hidden=m===5;$('arm').disabled=m!==2;
+  $('arm').className=m===2?'hot':'';$('reset').hidden=m!==5;$('reset').disabled=!!fail;$('stop').disabled=m===5;
+  $('warn').textContent=m===5&&fail?'Restore healthy signals before resetting.':fail?'The selected fault is active. Some faults only appear during movement.':'';
+  $('status').textContent=m===3?(y||p?'Poke poke starts at center.':'Ready for one command.'):(m===5?'No automatic restart.':m===4?'One gesture at a time.':'Gestures unlock after the reference check and arming.');
+  Array.from($('commands').children).forEach((b,i)=>b.disabled=m!==3||i===0&&!!(y||p));
+  $('yaw').textContent='Turn '+y.toFixed(2)+'°';$('nod').textContent='Nod '+p.toFixed(2)+'°';
+  $('turn').setAttribute('transform','rotate('+y+')');$('head').setAttribute('transform','rotate('+p+')');
+  $('ticks').textContent=(v(4)+v(5))+' increments · total';
+  for(const [id,k] of [['traceY',1],['traceP',2]])$(id).setAttribute('points',history.map(r=>(500-(v(8)-r[0])/12).toFixed(1)+','+(51-2.875*.0375*r[k]).toFixed(2)).join(' '));
+ }
+ function send(n){
+  if(!a.action(n)){update();return;}
+  if(n===1)history=[];
+  if(n>=10)gesture=names[n-10];
+  sample();update()
+ }
+ for(const [id,n] of [['stop',0],['reset',1],['check',2],['arm',3]])$(id).onclick=()=>send(n);
+ names.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>send(10+i);if(!i)b.className='hot';$('commands').append(b)});
+ $('fault').onchange=()=>{a.fault($('fault').selectedIndex);log($('fault').selectedOptions[0].textContent);update()};
+ function frame(t){
+  const dt=stamp?Math.max(0,Math.min(80,t-stamp)):0;stamp=t;
+  if(!document.hidden&&v(0)>0&&v(0)<5){
+   carry+=dt;
+   while(carry>=1){let n=Math.min(Math.floor(carry),10);a.advance(n);carry-=n;sample();if(v(0)===5){carry=0;break}}
+   update()
+  }
+  requestAnimationFrame(frame)
+ }
+ sample();update();requestAnimationFrame(frame)
+}
+try{run()}catch(e){$('state').textContent='Simulator unavailable';$('next').textContent='Open this file in a browser that supports WebAssembly.';throw e}
+</script></html>

@@ -1,0 +1,52 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Mr Falcon · Assembly E</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#362d2c;font:15px/1.45 system-ui;background:#f8f5ef}main{min-height:100vh;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2vw}canvas{width:min(63vw,96vh);height:min(63vw,96vh);touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 48%,#ddcfbb 0%,transparent 68%)}aside{width:min(316px,90vw);padding:14px 6px}small{font:600 11px system-ui;color:#873448;letter-spacing:2px}h1{font:48px Georgia;margin:8px 0}p{color:#665e55}button{cursor:pointer;border:1px solid #cabfb1;background:transparent;color:#433738;padding:9px 10px;border-radius:20px;font:500 13px system-ui}button.on{background:#40536a;color:white;border-color:#40536a}section{display:flex;gap:5px;flex-wrap:wrap}label{display:block;margin:15px 0}input{width:100%;display:block;accent-color:#843951}output{float:right}footer{margin-top:18px;padding-top:12px;border-top:1px solid #d6cbbb;font-size:13px;color:#786957} @media(max-width:910px){canvas{width:95vw;height:95vw}}
+</style>
+<main><canvas id="cad" width=1600 height=1600></canvas><aside><small>ASSEMBLY E &nbsp; / &nbsp; DESIGN REVIEW</small><h1>Mr Falcon</h1>229 × 246 × 273 mm &nbsp;·&nbsp; Neutral pose
+<p>Drag to orbit. Select a view to see how the two drives fit inside.</p>
+<section><button class="on">Exterior</button><button>Cutaway</button><button>Frame</button><button>Exploded</button></section>
+<label>Turn <output id=yo></output><input id=yaw type=range min=-15 max=15 value=0></label>
+<label>Nod <output id=po></output><input id=pitch type=range min=-10 max=12 value=5></label>
+<label>Light preview <output id=lo></output><input id=dim type=range min=0 max=100 value=75></label>
+<label>Zoom<input id=zoom type=range min=60 max=260 value=100></label>
+<button id=reset>Reset</button> <button id=front>Front</button> <button id=side>Drive side</button>
+<footer id=note></footer></aside></main>
+<script>
+
+const gl=cad.getContext('webgl2',{antialias:true}),prog=gl.createProgram();
+function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\n'+src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(prog,s)}
+shader(gl.VERTEX_SHADER,`layout(location=0) in vec3 p;layout(location=1) in vec3 norm;out vec3 model;out vec3 nor;out vec3 pos;uniform vec4 angles; uniform vec3 view;
+mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+void main(){vec3 v=p*.01;model=v;v.y+=35.;v.z-=185.;v.yz=rot(angles.x)*v.yz;v.z+=185.;v.y-=35.;v.xy=rot(angles.y)*v.xy;v.z+=view.x-view.y;v.xy=rot(angles.z)*v.xy;v.yz=rot(angles.w)*v.yz;vec3 d=norm;d.yz=rot(angles.x)*d.yz;d.xy=rot(angles.y)*d.xy;d.xy=rot(angles.z)*d.xy;d.yz=rot(angles.w)*d.yz;nor=vec3(d.x,d.z,-d.y);pos=vec3(v.x,v.z,v.y);gl_Position=vec4(pos.xy/view.z,pos.z/800.,1.);}`)
+shader(gl.FRAGMENT_SHADER,`precision highp float;in vec3 pos;in vec3 model;uniform float mode;in vec3 nor;uniform vec3 rgb;out vec4 color;
+void main(){if(mode>0.5 && model.x>0.)discard;vec3 n=mode<-.5?normalize(cross(dFdx(pos),dFdy(pos))):normalize(nor);if(n.z<0.)n=-n;float f=.61+.39*max(dot(n,normalize(vec3(-.45,.7,.6))),0.)+.09*n.z;color=vec4(rgb*f,1.);}`)
+gl.linkProgram(prog);gl.useProgram(prog);gl.enable(gl.DEPTH_TEST)
+function buffer(str,type){let b=gl.createBuffer();gl.bindBuffer(type,b);gl.bufferData(type,Uint8Array.from(atob(str),c=>c.charCodeAt(0)),gl.STATIC_DRAW);return b}
+const meshes=DATA.map(([n,c,g,k,a,b,l])=>[n,c,g,k,buffer(a,gl.ARRAY_BUFFER),buffer(b,gl.ELEMENT_ARRAY_BUFFER),l])
+let az=-.64,el=.19,rad=Math.PI/180,mode=0
+const u=n=>gl.getUniformLocation(prog,n),buttons=document.querySelectorAll('section button')
+function draw(){
+gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+yo.value=yaw.value+'°';po.value=pitch.value+'°';lo.value=dim.value+'%'
+for(const [n,c,g,k,v,b,l] of meshes){
+ if(mode==2&&k)continue;
+ let t=mode===3?1:0;let lift=k?(g===2?206:0):(g===2?121:g===1?81:40)
+ gl.uniform4f(u('angles'),g===2?pitch.value*rad:0,g?yaw.value*rad:0,az,el)
+ gl.uniform3f(u('view'),t*lift,133+t*100,(166+t*100)*100/zoom.value)
+ gl.uniform1f(u('mode'),k?(mode===1||mode===3?1:0):-1)
+ gl.uniform3fv(u('rgb'),n==='Light'?[.45+.55*dim.value/100,.43+.54*dim.value/100,.39+.44*dim.value/100]:c)
+ gl.bindBuffer(gl.ARRAY_BUFFER,v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b)
+ gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.SHORT,false,12,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.SHORT,true,12,6)
+ gl.drawElements(gl.TRIANGLES,l,gl.UNSIGNED_INT,0)
+}}
+function show(i){
+ mode=i;buttons.forEach((b,j)=>b.className=j===i?'on':'')
+ note.textContent=['Exterior geometry with proposed 60 mm eye spacing. LED brightness is illustrative.','The right half of the skin is hidden. The neck needs a flexible guard.','Upper belt nods the head. Lower belt turns the fork. Green volumes reserve space for electronics.','Modules separated for inspection. This is not a removal path.'][i]
+ if(i)az=-1.08;draw()
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+cad.onpointerdown=e=>cad.setPointerCapture(e.pointerId)
+cad.onpointermove=e=>{if(cad.hasPointerCapture(e.pointerId)){az+=e.movementX*.011;el+=e.movementY*.011;draw()}}
+document.oninput=draw;reset.onclick=()=>{az=-.64;el=.19;pitch.value=5;yaw.value=0;zoom.value=100;dim.value=75;show(0)}
+front.onclick=()=>{az=el=0;draw()};side.onclick=()=>{az=-1.57;el=.05;draw()};show(0)
+</script>

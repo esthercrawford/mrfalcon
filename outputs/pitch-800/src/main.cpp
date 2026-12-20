@@ -1,0 +1,89 @@
+// Mr Falcon: one bounded, unloaded pitch-axis test. UART0, 115200 baud.
+#include <Arduino.h>
+#include <driver/gpio.h>
+#include <cstring>
+#include <cstdio>
+namespace {
+constexpr int en=8, step=15, dir=16, button=0;
+constexpr unsigned limit=800;
+enum State {idle, armed, pressing, running};
+State state=idle;
+uint32_t start, pressed, last;
+unsigned count;
+bool dry;
+void report(const char* reason);
+char input[16];
+size_t used=0;
+void halt() {
+  digitalWrite(en,HIGH);
+  digitalWrite(step,LOW);
+  state=idle;
+}
+void report(const char* reason) {
+  bool seen=state==pressing || state==running;
+  halt();
+  char line[96];
+  snprintf(line,sizeof(line),"%s BOOT=%d PULSES=%u END=%s IDLE",dry?"CHECK":"PITCH",int(seen),count,reason);
+  Serial.println(line);
+}
+void command(uint32_t now) {
+  input[used]=0;
+  used=0;
+  if ((!strcmp(input,"ARM PITCH 800") || !strcmp(input,"CHECK BOOT")) && state==idle && digitalRead(button)==HIGH) {
+    dry=!strcmp(input,"CHECK BOOT");
+    count=0;
+    start=now;
+    state=armed;
+    Serial.println(dry?"CHECK READY 5s":"ARMED 800 5s - hold BOOT");
+    return;
+  }
+  halt();
+  Serial.println("IDLE");
+}
+}
+void setup() {
+  // Preload disable before enabling output. External inhibit required through reset.
+  gpio_set_level(GPIO_NUM_8,1);
+  pinMode(en,OUTPUT);
+  digitalWrite(en,HIGH);
+  pinMode(step,OUTPUT); digitalWrite(step,LOW);
+  pinMode(dir,OUTPUT); digitalWrite(dir,LOW);
+  pinMode(button,INPUT_PULLUP);
+  Serial.begin(115200);
+  Serial.println("FALCON PITCH IDLE");
+}
+void loop() {
+  const uint32_t now=millis();
+  if (Serial.available()) {
+    // No serial output or waiting on UART with windings energized.
+    if (state==running || state==pressing) report("SERIAL");
+    const int c=Serial.read();
+    if (c=='\n' || c=='\r') {
+      if(used) command(now);
+    } else if(c<32 || c>126 || used>=sizeof(input)-1) {
+      halt(); input[0]='!'; used=1;
+    } else input[used++]=char(c);
+    return;
+  }
+  if (state==idle) return;
+  if(used) {report("SERIAL");return;}
+  if(state!=running && now-start>=5000) {report("EXPIRED");return;}
+  const bool down=digitalRead(button)==LOW;
+  if(state==armed) {
+    if(down) {pressed=now;state=pressing;}
+    return;
+  }
+  if(!down) {report(state==pressing?"SHORT_PRESS":"RELEASE");return;}
+  if(now-pressed>=5300) {report("TIMEOUT");return;}
+  if(state==pressing) {
+    if(now-pressed>=80) {
+      count=0; last=now;state=running;if(!dry) digitalWrite(en,LOW);
+    }
+    return;
+  }
+  if(now-last>=6) {
+    last=now;
+    digitalWrite(step,HIGH);delayMicroseconds(5);digitalWrite(step,LOW);
+    if(++count==limit) {report("LIMIT");}
+  }
+}

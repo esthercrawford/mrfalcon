@@ -1,0 +1,27 @@
+Ref,Description
+J1,ESP32 S3 socket 1x22 raised 11.2 mm candidate
+J2,ESP32 S3 socket 1x22 raised 11.2 mm candidate
+J3,BTT P control socket 1x8
+J4,BTT P power socket 1x8
+M1,JST B4B-PH-K-S motor P
+C1,100u 25V radial D5 H11 max positive first
+C3,100n 50V X7R axial spacing 2.54
+J5,BTT Y control socket 1x8
+J6,BTT Y power socket 1x8
+M2,JST B4B-PH-K-S motor Y
+C2,100u 25V radial D5 H11 max positive first
+C4,100n 50V X7R axial spacing 2.54
+P1,JST B5B-PH-K-S from protected harness
+U1,Traco TSR 1-2450
+U2,Traco TSR 1-2433
+U3,Traco TSR 1-2450
+H1,"Eyes solder tail, inline latch"
+A1,"Audio solder tail, inline latch"
+S1,"Tag, lamp control, homes solder tail, inline latch"
+LK1,"5V removable link, open for USB"
+LK2,arm link normally open
+R1,2.2k axial 1/8W
+R2,10k axial 1/8W
+R3,10k axial 1/8W
+R4,10k axial 1/8W
+R5,10k axial 1/8W

@@ -1,0 +1,24 @@
+PCB clear at +2 mm
+trimmed pins overlap at +2 mm with v78
+ESP radio overlap at +1.0 mm with v445
+pitch clear at +2 mm
+yaw overlap at +2 mm with v443
+speaker clear at +2 mm
+mic overlap at +2 mm with v78
+amp overlap at +2 mm with v78
+M1 clear at +2 mm
+C1 clear at +2 mm
+M2 clear at +2 mm
+C2 clear at +2 mm
+socket1.8 clear at +2 mm
+socket27.2 clear at +2 mm
+U1 clear at +2 mm
+U2 clear at +2 mm
+U3 clear at +2 mm
+P1 clear at +2 mm
+audio tails clear at +2 mm
+aux tails clear at +2 mm
+eye tails clear at +2 mm
+wire bend M1 clear at +2 mm
+wire bend P1 clear at +2 mm
+wire bend M2 overlap at +1.0 mm with v443

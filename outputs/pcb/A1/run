@@ -1,0 +1,5 @@
+set -e
+export PYTHONPATH=.:$PWD
+for d in control power;do
+(cd $d; $py -c 'from layout import *; print(name,len(nets))'; $py ../route.py > routing.log; tail -1 routing.log; $py ../verify.py > report.txt;cat report.txt)
+done

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mr Falcon · Desk companion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2eb;color:#34272b;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100svh;display:grid;place-items:center;padding:3vw}button,input,textarea,select{font:inherit;color:inherit;accent-color:#842f40}button,select{border-radius:40px;padding:10px 16px;background:#fffdfa;border:1px solid #dfd6ca;font-size:14px;font-weight:550;cursor:pointer}button:hover,select:hover{background:#f8eee4}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7297ad;outline-offset:2px}button:disabled{opacity:.5;cursor:default}button.primary{background:#812b40;color:white;border-color:transparent}button.primary:hover{background:#622338}button.flat{background:none;border:0;color:#784354;padding:6px 4px;font-size:13px}button.flat:hover{text-decoration:underline}
+[hidden]{display:none!important}main{width:min(1160px,100%);display:grid;grid-template-columns:1.22fr 1fr;background:#fffcf7;box-shadow:0 18px 60px #55311712;border-radius:32px;overflow:hidden;border:1px solid #eadfd1}
+.stage{position:relative;min-height:610px;isolation:isolate;background:linear-gradient(174deg,transparent 69.85%,#ecc7a2 70%,#f8e2c9 100%),radial-gradient(ellipse at 24% 15%,#fff4df,transparent 52%),linear-gradient(122deg,#f3dfc8,#d6a585)}
+.stage:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(112deg,#fffbe73d 17%,transparent 17% 22%,#fffbe731 22% 36%,transparent 36%);filter:blur(14px)}
+.art{position:absolute;inset:8% 1% 10%;cursor:pointer}canvas,svg{width:100%;height:100%;display:block}
+.status,.slider{position:absolute;display:flex;align-items:center;gap:12px;border-radius:24px;padding:10px 18px;background:#fffaf0df;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:550}.status{top:22px}.status:before{content:'';background:#638268;width:8px;height:8px;border-radius:50%}.status.hot:before{background:#be4545}.slider{bottom:22px;gap:10px}.slider input{width:clamp(90px,12vw,170px)}output{width:32px;text-align:right;font-variant-numeric:tabular-nums}
+article{padding:clamp(22px,3vw,48px);min-width:0;display:flex;flex-direction:column;gap:20px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.spread{justify-content:space-between}.kicker,small,footer{color:#76665e;font-size:12px}.kicker{letter-spacing:2px;text-transform:uppercase;font-weight:650;font-size:11px}select{font-size:13px;padding:8px 12px}h1{font:normal clamp(43px,4.6vw,68px)/1 Georgia,serif;letter-spacing:-2px;margin:0 0 6px}
+#thread{height:clamp(144px,20vh,230px);overflow:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;padding-right:4px}p{margin:0}#thread p{background:#f5ede3;padding:12px 18px;border-radius:20px 20px 20px 4px;font-size:17px;max-width:94%;align-self:start;white-space:pre-wrap;overflow-wrap:anywhere}#thread .you{align-self:end;background:#e7edf2;color:#354757;border-radius:20px 20px 4px 20px;font-size:15px}
+.actions{gap:7px}.actions button{font-size:13px;padding:8px 13px}.compose{border-radius:20px;border:1px solid #ddcfc1;padding:12px;background:white}textarea{resize:none;border:0;background:none;width:100%;padding:4px 6px;display:block;margin-bottom:12px}textarea::placeholder{color:#96847b}#note{font-size:13px;color:#822d40;margin-top:7px}footer{margin-top:auto}#privacy{margin:8px 0 0}.utility{gap:15px}#stop{color:#8a2538}.voice{gap:6px}
+@media(max-width:850px){body{padding:0}main{border-radius:0;grid-template-columns:1fr;border:0}.stage{min-height:330px;height:44svh}.art{inset:8% 0 10%}.status{left:14px;top:14px;transform:none;padding:6px 12px}.slider{bottom:10px;padding:5px 12px}.slider input{width:130px}article{padding:20px clamp(17px,5vw,44px);gap:13px}h1{font-size:39px}#thread{height:128px}#thread p{font-size:16px}.actions button{padding:8px 10px}.compose{padding:9px}textarea{margin-bottom:4px}header{order:0}.utility{gap:10px}}
+#try{border:1px solid #9c5260;color:#742b3a;padding:8px 13px;background:#fff6f1}
+#try:hover{background:#f8e5dc}
+details{border-top:1px solid #e3dacf;padding-top:9px;margin-top:12px}
+summary{cursor:pointer;color:#684952;font-size:13px;font-weight:550}details p{margin:7px 0}#eyeCue{color:#4f6e59}
+#linkEyes{font-size:13px;padding:7px 14px}.actions{row-gap:7px}
+@media(min-width:851px){article{gap:16px}#thread{height:clamp(132px,19vh,204px)}}
+#thread p a{display:block;color:#155965;font-size:14px;text-decoration:underline;overflow-wrap:anywhere;margin-top:6px}</style></head>
+<body><main>
+<section class="stage" aria-label="Animated desk preview"><div id="art" class="art" title="Click for a double poke"><canvas id="dog" aria-label="Mr Falcon, a cream puppy with brown ears and a blue collar"></canvas>
+<svg id="flat" style="display:none" viewBox="0 0 440 460" aria-hidden="true">
+<defs><radialGradient id="fur" cx=".4" cy=".28" r=".8"><stop stop-color="#fffaf1"/><stop offset="1" stop-color="#e9c9a7"/></radialGradient><radialGradient id="glow"><stop stop-color="#ffdc83"/><stop offset="1" stop-color="#ffd582" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="220" cy="406" rx="151" ry="27" fill="#764930" opacity=".22"/><ellipse id="pool" cx="234" cy="424" rx="130" ry="37" fill="url(#glow)"/>
+<g fill="url(#fur)"><ellipse cx="220" cy="316" rx="100" ry="96"/><ellipse cx="122" cy="358" rx="42" ry="54"/><ellipse cx="318" cy="358" rx="42" ry="54"/><ellipse cx="171" cy="384" rx="45" ry="36"/><ellipse cx="269" cy="384" rx="45" ry="36"/></g>
+<rect x="136" y="254" width="168" height="30" fill="#526880" rx="15"/><circle cx="220" cy="294" r="24" fill="#832739"/><text x="220" y="299" font-family="sans-serif" font-size="12" fill="white" text-anchor="middle">Falcon</text>
+<g id="face"><g fill="#a37d6a"><ellipse cx="85" cy="159" rx="44" ry="75" transform="rotate(27 85 159)"/><ellipse cx="355" cy="159" rx="44" ry="75" transform="rotate(-27 355 159)"/></g>
+<ellipse fill="url(#fur)" cx="220" cy="157" rx="132" ry="114"/><path fill="url(#fur)" d="M265 64Q232 7 169 36Q215 43 190 46L129 41Q164 83 265 64"/>
+<g id="lids" fill="#382320"><circle cx="164" cy="150" r="23"/><circle cx="276" cy="150" r="23"/><g fill="white"><circle cx="158" cy="143" r="6"/><circle cx="270" cy="143" r="6"/></g></g>
+<ellipse cx="220" cy="215" rx="94" ry="55" fill="#fff5e6"/><ellipse id="lip" cx="220" cy="227" rx="14" ry="2" fill="#402827"/><path d="M198 200Q189 180 220 181T242 200Q220 225 198 200" fill="#302122"/><ellipse cx="220" cy="261" rx="46" ry="8" fill="#ffdf99"/></g></svg></div>
+<span class="status" id="state">Ready</span>
+<label class="slider">Light <input type="range" id="lamp" value="65" min="0" max="100"><output id="value">65%</output></label>
+</section>
+<article><header class="row spread"><span class="kicker">Desk companion</span><select id="mode" aria-label="Conversation mode"><option value="demo">Offline demo</option><option value="live" id="online" disabled>Live · Standard</option><option id="astra" value="astra" disabled>Live · GPT-6.3 Astra</option></select></header>
+<div class="row spread"><h1>Mr Falcon</h1><button id="try">Try a conversation</button></div>
+<div id="thread" role="log" aria-live="polite" aria-label="Conversation"></div>
+<div class="row actions"><button data-act="poke">Poke poke</button><button data-act="drone">Drone!</button><button data-act="beef">Roast beef</button><button data-act="curious">Head tilt</button><button data-act="sleep">Goodnight</button><button data-act="wake">Wake up</button></div>
+<form id="form"><div class="compose"><textarea id="draft" rows="2" maxlength="600" aria-label="Message to Mr Falcon" placeholder="Ask me anything…"></textarea><div class="row spread"><div class="row voice"><button id="mic" type="button" hidden>Talk</button><button id="stop" type="button" hidden>Stop</button><button type="button" id="listen" class="flat" hidden>Hey Falcon</button></div><button id="submit" class="primary">Send</button></div></div><p id="note" role="status"></p></form>
+<footer><div class="row utility"><select id="speaker" aria-label="AI voice" hidden><option value="local">Local voice</option><option value="cedar">Cedar · paid</option><option value="marin">Marin · paid</option></select><button class="flat" id="replay">Hear his voice</button><button class="flat" id="mute" aria-pressed="false">Mute</button><button class="flat" id="reset">Clear chat</button></div>
+<p id="privacy"></p>
+<details><summary>Eye displays &nbsp;·&nbsp; <span id="eyeCue">Rest</span></summary>
+<p>Optional USB test. Use only the checked eyes-only controller. Disconnect lamp and motor drivers first. Close the bench console before connecting. Opening USB can reset the board.</p>
+<button id="linkEyes" disabled>Connect eyes</button>
+<p id="eyeLink" role="status">Screen preview. No USB device connected.</p>
+</details></footer></article></main>
+<script>/*MODEL*/</script><script>const samples=/*AUDIO*/;
+const eyeFrames=/*FRAMES*/;
+/*EXPRESSIONS*/
+/*APP*/</script></body></html>

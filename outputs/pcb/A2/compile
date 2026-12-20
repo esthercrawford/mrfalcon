@@ -1,0 +1,6 @@
+set -e
+root=$PWD
+cd ../../../work/a2avr
+source env
+avr-g++ -B "$PWD/$(echo avr-binutils/*/avr/bin)/" -std=c++14 -Os -mmcu=atmega328p -DF_CPU=16000000UL "$root/pod/src/main.cpp" -o supervisor.elf
+avr-size supervisor.elf

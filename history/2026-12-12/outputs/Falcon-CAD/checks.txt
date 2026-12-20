@@ -1,0 +1,13 @@
+Nominal centers 37.836781510399156 pitch length 160.0
+01-drive-plate [84. 42.  5.] 13633 mm3
+00-bearing-gauge [72. 26.  5.] 6220 mm3
+Min shaft available past motor recess floor 7.1
+Mount slot to opening nominal web 1.400129532809391
+03-eye-mask [64.  32.   4.8] 5218 mm3
+04-hole-pitch-gauge [60.  14.   2.4] 1324 mm3
+Small pulley wrap teeth 7.815078874635542
+Belt length limits 158.11990731584854 161.88645386735604
+05-outboard-support [36. 42.  5.] 6365 mm3
+Lowest moving envelope gap above body plane mm, part, degrees down (4.4524828469246955, 'Tray bounding box', 15.0)
+Reimported form solids 27
+07-finish-sample [53. 26.  7.] 3854 mm3

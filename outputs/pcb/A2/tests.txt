@@ -1,0 +1,3 @@
+PASS 3200 supervisor transition samples, held reset, intentional start, logic loss and stuck request. Model only.
+PASS 19 live faults and recovery, held reset, staged enable, 2048 ADC startup cases
+PASS heartbeat mock GPIO, explicit qualification, health loss, late call, clock wrap

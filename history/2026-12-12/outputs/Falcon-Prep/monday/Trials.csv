@@ -1,0 +1,7 @@
+Axis,Sensor ID,Trial,Mark degrees,Stationary span degrees,At plus mark,After first return,At minus mark,After second return,Warnings or gaps,CSV file,Mount and direction notes
+Turn,,1,15,,,,,,,,
+Turn,,2,15,,,,,,,,
+Turn,,3,15,,,,,,,,
+Nod,,1,8,,,,,,,,
+Nod,,2,8,,,,,,,,
+Nod,,3,8,,,,,,,,

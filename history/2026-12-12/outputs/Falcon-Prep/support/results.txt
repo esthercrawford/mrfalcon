@@ -1,0 +1,15 @@
+Head 445.24 g, y +0.078, z +5.484 mm
+Neutral force, small-angle net stiffness, equilibrium deg 1.22 37.01197015792957 -0.5257485254292862
+0 deg, mm, N, mN m at + and - 57.0 1.22 -0.3397 -0.3397
+8 deg, mm, N, mN m at + and - 57.4842 1.2684 -5.7499 5.0771
+13.74 deg, mm, N, mN m at + and - 58.4123 1.3612 -10.4064 9.7464
+Worst double poke release time ms and arc deg 1000 (-8.994496155091332, 8.000000000004885)
+All commanded poses bound incl peak speed 9.787710222889324
+32 corner cases. Worst bound deg, peak net mN m, absolute equilibrium deg 12.058668864451525 7.029671156603687 1.6374730398784487
+Peak required motor mN m with 2x screen 10.320745472536611
+Bias ± 0 mN m, bound deg 9.787710222889324
+Bias ± 0.6 mN m, bound deg 11.432627563828952
+Bias ± 1 mN m, bound deg 12.511120524491586
+Bias ± 1.5 mN m, bound deg 13.74
+Bias ± 2 mN m, bound deg 13.74
+Bias ± 3 mN m, bound deg 13.74

@@ -1,0 +1,54 @@
+Interface,Position,Base endpoint,Destination,Motion,Status,Check
+P1,1,Fused +5 V,Controller 5V header,Fixed,Wall mode only,No USB plug on controller
+P1,2,Logic star GND,Controller GND,Fixed,Wall mode only,Trace shared return
+T1,1,GPIO5,Tag NO,Fixed,Bench,Pull-up with dry switch only
+T1,2,Logic GND,Tag COM,Fixed,Bench,Closed on press
+T1,3,No contact,Key,Fixed,Unused,Leave empty
+L0,1,Fused +5 V,Lamp module input +,Fixed,Proposed,Verify board topology
+L0,2,Power star GND,Lamp module input −,Fixed,Proposed,Check low-side continuity while unpowered
+L0,3,GPIO4,Lamp module TRIG,Fixed,Lamp or optics,Off bias to GND external to MCU required
+L0,4,Logic GND,Lamp module signal GND,Fixed,Lamp or optics,Confirm if bonded to module power ground
+H1,1,Logic GND,Eye splitter clock return,Both,Eyes or optics,Twist with SCK
+H1,2,GPIO12,Both SCL or SCK,Both,Eyes or optics,Shared SPI clock
+H1,3,GPIO11,Both SDA or MOSI,Both,Eyes or optics,Write-only data
+H1,4,GPIO9,Both DC,Both,Eyes or optics,Data select
+H1,5,GPIO13,Both RST,Both,Eyes or optics,Reset pulse shared
+H2,1,Protected 3.3 V display supply,Both VCC,Both,Provisional,Check actual PCB rail and BL wiring
+H2,2,Display GND,Both GND,Both,Eyes or optics,Common with H1 return
+H2,3,GPIO10,Left screen CS,Both,Eyes or optics,Viewed from front
+H2,4,GPIO14,Right screen CS,Both,Eyes or optics,Viewed from front
+H3,1,Lamp module OUT+,Strip +5 V,Both,Lamp or optics,No inline dimmer in this path
+H3,2,Lamp module OUT−,Strip negative,Both,Lamp or optics,Switched pair return only
+HY,1,GPIO1,Yaw home NC,Fixed,Reserved,External pull-up required
+HY,2,Logic GND,Yaw home COM,Fixed,Reserved,Invalid on wire break until verified
+HY,3,No contact,Key,Fixed,Unused,Leave empty
+HP,1,GPIO2,Pitch home NC,Yaw,Reserved,External pull-up required
+HP,2,Logic GND,Pitch home COM,Yaw,Reserved,Invalid on wire break until verified
+HP,3,No contact,Key,Yaw,Unused,Leave empty
+U1,1,GPIO17 TX1,Isolator target input,Fixed,Reserved,Future UART1 firmware
+U1,2,GPIO18 RX1,Isolator target output,Fixed,Reserved,Future UART1 firmware
+U1,3,3.3 V logic,Isolator target VCC,Fixed,Reserved,Isolated target side only
+U1,4,Logic GND,Isolator target ground,Fixed,Reserved,No cross-barrier wire
+YDRV,J1.1,GPIO8 + hardware inhibit,Yaw EN,Fixed,Reserved,High disables
+YDRV,J1.7,GPIO6,Yaw STEP,Fixed,Reserved,Inactive on reset
+YDRV,J1.8,GPIO7,Yaw DIR,Fixed,Reserved,Confirm direction unloaded
+PDRV,J1.1,GPIO8 + hardware inhibit,Pitch EN,Fixed,Reserved,High disables
+PDRV,J1.7,GPIO15,Pitch STEP,Fixed,Reserved,Inactive on reset
+PDRV,J1.8,GPIO16,Pitch DIR,Fixed,Reserved,Confirm direction unloaded
+BOTH DRV,J1.2–6,Board-specific strap review,MS1 MS2 PDN PDN CLK,Fixed,Reserved,Resolve actual board defaults before use
+BOTH DRV,J2.1,Fused VM after kill switch,VM,Fixed,Reserved,Bulk and ceramic local bypass
+BOTH DRV,J2.2,Motor return,Power GND,Fixed,Reserved,Short loop to bypass
+BOTH DRV,J2.7,Protected 3.3 V logic,VCC_IO,Fixed,Reserved,Review power sequencing
+BOTH DRV,J2.8,Logic GND,Logic return,Fixed,Reserved,Common reference at source
+MY,1,Yaw J2.4 A1,Yaw coil A start,Fixed,Reserved,Pair by resistance
+MY,2,Yaw J2.3 A2,Yaw coil A finish,Fixed,Reserved,Twist A pair
+MY,3,No contact,Key,Fixed,Unused,Leave empty
+MY,4,Yaw J2.5 B1,Yaw coil B start,Fixed,Reserved,Pair by resistance
+MY,5,Yaw J2.6 B2,Yaw coil B finish,Fixed,Reserved,Twist B pair
+MY,6,No contact,Key,Fixed,Unused,Leave empty
+MP,1,Pitch J2.4 A1,Pitch coil A start,Yaw,Reserved,Pair by resistance
+MP,2,Pitch J2.3 A2,Pitch coil A finish,Yaw,Reserved,Twist A pair
+MP,3,No contact,Key,Yaw,Unused,Leave empty
+MP,4,Pitch J2.5 B1,Pitch coil B start,Yaw,Reserved,Pair by resistance
+MP,5,Pitch J2.6 B2,Pitch coil B finish,Yaw,Reserved,Twist B pair
+MP,6,No contact,Key,Yaw,Unused,Leave empty

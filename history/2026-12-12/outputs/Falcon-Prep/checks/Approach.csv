@@ -1,0 +1,45 @@
+Offset mm,Group,Number of contacts,Interferences,Trial
+1,Chest rear,20,0,Sampled
+1,Chest front,20,0,Sampled
+1,Face straight approach,15,0,Rejected path
+1,Head rear,0,0,Sampled
+2,Chest rear,20,0,Sampled
+2,Chest front,20,0,Sampled
+2,Face straight approach,15,0,Rejected path
+2,Head rear,0,0,Sampled
+3,Chest rear,20,0,Sampled
+3,Chest front,20,0,Sampled
+3,Face straight approach,19,0,Rejected path
+3,Head rear,0,0,Sampled
+4,Chest rear,20,0,Sampled
+4,Chest front,20,0,Sampled
+4,Face straight approach,17,0,Rejected path
+4,Head rear,0,0,Sampled
+14,Chest rear,16,0,Sampled
+14,Chest front,14,0,Sampled
+14,Face straight approach,9,5,Rejected path
+14,Head rear,0,0,Sampled
+24,Chest rear,0,0,Sampled
+24,Chest front,0,0,Sampled
+24,Face straight approach,0,3,Rejected path
+24,Head rear,0,0,Sampled
+34,Chest rear,0,0,Sampled
+34,Chest front,0,0,Sampled
+34,Face straight approach,0,0,Rejected path
+34,Head rear,0,0,Sampled
+44,Chest rear,0,0,Sampled
+44,Chest front,0,0,Sampled
+44,Face straight approach,0,0,Rejected path
+44,Head rear,0,0,Sampled
+54,Chest rear,0,0,Sampled
+54,Chest front,0,0,Sampled
+54,Face straight approach,0,0,Rejected path
+54,Head rear,0,0,Sampled
+64,Chest rear,0,0,Sampled
+64,Chest front,0,0,Sampled
+64,Face straight approach,0,0,Rejected path
+64,Head rear,0,0,Sampled
+74,Chest rear,0,0,Sampled
+74,Chest front,0,0,Sampled
+74,Face straight approach,0,0,Rejected path
+74,Head rear,0,0,Sampled

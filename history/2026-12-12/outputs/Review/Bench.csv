@@ -1,0 +1,19 @@
+Test,Target,Result,Status
+Bearing and shaft,Align by hand without rock or preload,,Pending
+Pitch balance,Gravity moment <= 0.007 Nm at every pose,,Pending
+Drive reserve,Running torque >= 2x worst measured load,,Pending
+Power loss,No unrestrained head drop,,Pending
+Control fault,No unrequested move or restart,,Pending
+Access,Replace both belts without cutting wires,,Pending
+Guarding,No accessible pinch or belt contact,,Pending
+Page center,Added lux >=300,,Pending
+Near left,Added lux >=150,,Pending
+Near right,Added lux >=150,,Pending
+Far left,Added lux >=150,,Pending
+Far right,Added lux >=150,,Pending
+Dimming,Smooth and no glare flicker whine or reset,,Pending
+Thermal,Stable within ratings and prototype PLA below 40 C,,Pending
+Power,Peak and sustained loads fit verified source,,Pending
+Noise,No idle buzz and <=3 dBA rise at 0.5 m,,Pending
+Repeatability,<=5 mm return error after 100 cycles,,Pending
+Tip resistance,>=2x restoring margin under measured use loads,,Pending

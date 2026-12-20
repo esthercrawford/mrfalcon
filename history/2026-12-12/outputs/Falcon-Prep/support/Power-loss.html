@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mr Falcon • What happens without power?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#193c48;font:16px/1.55 -apple-system,BlinkMacSystemFont,sans-serif}main{width:min(1010px,94%);margin:4vh auto}h1{font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-.04em;margin:10px 0}small{letter-spacing:2px;font-weight:700;color:#216f65}section{display:grid;grid-template-columns:1fr 1.15fr;gap:18px}article{min-width:0;background:#fffefa;border-radius:18px;padding:20px}figure{background:#193849;border-radius:18px;margin:0;color:#ffeedb;text-align:center;overflow:hidden;padding:14px}figure svg{max-height:305px}button{background:#f0eee6;border:0;font:inherit;color:inherit;padding:8px 14px;cursor:pointer;border-radius:25px}button[aria-pressed=true],#run{background:#136858;color:white}label{display:block;margin:16px 0 8px}input{width:100%;accent-color:#136858}output{float:right;font-weight:bold;font-variant-numeric:tabular-nums}nav{display:flex;gap:6px;flex-wrap:wrap}#note{margin:13px 0}#read{font-variant-numeric:tabular-nums}#run{margin-top:8px}#chart{width:100%;display:block}aside{font-size:14px}h2{margin:0;font-size:19px}.danger{color:#9d321b}a{color:#14665f}@media(max-width:720px){section{display:block}figure{margin-bottom:12px}figure svg{max-height:210px}}
+</style><main><small>MR FALCON &nbsp; / &nbsp; UNPOWERED MOTION STUDY</small><h1>What if the power cuts out?</h1>
+<p>Release the head from rest. Compare a free pivot, the proposed spring and an example with damping. This offline sketch never sends motor commands.</p>
+<section><figure><svg id="profile" style="display:block;width:100%;height:334px" viewBox="-125 -110 250 250" aria-label="Side sketch of whole head nod">
+<ellipse cx="-20" cy="119" rx="83" ry="6" fill="#192e41"/>
+<path fill="#f0deca" d="M-7 24 Q-91 42 -78 106 Q-75 118 -47 118 H34 Q54 112 29 95 L36 32Z"/>
+<ellipse cx="-49" cy="88" rx="32" ry="30" fill="#dac4ad"/>
+<rect x="3" y="98" width="44" height="21" rx="10" fill="#fff0de"/>
+<path d="M-47 45 Q0 60 37 45" fill="none" stroke="#829ec0" stroke-width="12"/>
+<circle cx="29" cy="57" r="10" fill="#a43545"/>
+<g id="head">
+<ellipse cx="-13" cy="-1" rx="69" ry="65" fill="#f8e8d6"/>
+<path d="M-25 -54 Q-55 -94 -3 -67 Q-16 -103 21 -55" fill="#fff3df"/>
+<path d="M-16 -43 C-47 -64 -52 -25 -83 -8 C-119 25 -53 51 -35 27 Q-11 5 -16 -43" fill="#a27d69"/>
+<ellipse cx="46" cy="27" rx="39" ry="29" fill="#ffefdf"/>
+<ellipse cx="85" cy="13" rx="10" ry="9" fill="#3d2926"/>
+<path id="closedEye" d="M21 -10 Q31 0 41 -10" stroke="#352219" stroke-width="4" fill="none" style="display:none"/><g id="openEye"><circle cx="31" cy="-10" r="10" fill="#70432b"/><g id="pupil"><circle cx="33" cy="-11" r="7" fill="#271f1c"/><circle cx="36" cy="-14" r="3" fill="white"/></g></g>
+<path d="M15 -25 Q26 -36 38 -28 M83 20 Q79 41 61 35" fill="none" stroke="#99715c" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse id="lamp" cx="54" cy="54" rx="18" ry="3" fill="#ffdb85" transform="rotate(-22 54 54)"/>
+</g></svg><div id="read" aria-live="off"></div></figure>
+<article><nav><button>Free pivot</button><button>Spring</button><button>Spring + damping</button></nav>
+<label>Starting nod <output id="q"></output><input id="nod" type="range" min="-8" max="8" value="8" step=".5"></label>
+<label>Extra pull from wires <output id="v"></output><input id="drag" type="range" min="-2" max="2" value="0" step=".1"></label>
+<button id="run">Cut power</button>
+<p id="note"></p>
+</article></section>
+<article style="margin-top:16px"><h2>Head angle over three seconds</h2>
+<svg viewBox="0 0 900 186" id="chart" role="img" aria-label="Simulated pitch trace. Positive is nose down. Red lines mark limits.">
+<path d="M72 18H865M72 155.4H865" stroke-dasharray="5 4" stroke="#ad4d38"/><path d="M72 86.7H865" stroke="#95adaf"/>
+<g font-size="14" fill="#455968" text-anchor="end"><text x="63" y="23">+13.74°</text><text x="63" y="91">0°</text><text x="63" y="160">−13.74°</text><text x="85" y="181">0 s</text><text x="345" y="181">1 s</text><text x="610" y="181">2 s</text><text x="875" y="181">3 s</text></g>
+<path id="trace" stroke="#167569" stroke-width="3.5" fill="none"/><circle id="here" r="5" fill="#ab542c" /></svg>
+<aside>Positive pitch lowers the nose. The model uses a 445 g moving assembly, an estimated inertia of 0.0011 kg·m², a neutral spring force of 1.22 N and a rate of 0.10 N/mm. The damping example assumes 7 mN·m per rad/s. No damper is selected. Wire pull is modeled as a constant signed torque in mN·m. The free case uses the same mass without spring force. Contact ends the calculation. Friction, driver behavior, impacts and mechanical play remain unmeasured.</aside></article></main>
+<script>
+const $=s=>document.getElementById(s),D=Math.PI/180;
+let mode=1,generation=0,track=[];
+function calc(){
+ generation++;
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)));
+ let q=+$('nod').value*D,v=0,bias=+$('drag').value;
+ $('q').textContent=(q/D).toFixed(1)+'°';$('v').textContent=bias.toFixed(1)+' mN·m';
+ track=[];let peak=0,hit=false;
+ for(let i=0;i<=3000;i++){
+  if(Math.abs(q)>=13.74*D){hit=true;q=Math.sign(q)*13.74*D}
+  track.push([i/1000,q/D]);peak=Math.max(peak,Math.abs(v/D));if(hit)break;
+  let L=Math.sqrt(57*57+2*32*89*(1-Math.cos(q)));
+  let tau=bias+.00980665*445.24*(5.484*Math.sin(q)-.0778*Math.cos(q));
+  if(mode)tau-=(1.22+.1*(L-57))*32*89*Math.sin(q)/L;
+  if(mode===2)tau-=7*v;
+  v+=tau/1100;q+=v*.001;
+ }
+ $('trace').setAttribute('d',track.map(([t,a],i)=>(i?'L':'M')+(72+t*793/3).toFixed(2)+' '+(86.7-a*5).toFixed(2)).join(''));
+ $('note').className=hit?'danger':'';
+ $('note').textContent=(hit?'Stop reached at '+track.at(-1)[0].toFixed(2)+' s. ':['No stop contact in this example. ','The spring returns the head but can keep it swinging. ','Damping slows the return in this example. '][mode])+'Peak speed '+peak.toFixed(1)+'°/s.';
+ display(0)
+}
+function display(i){let [t,q]=track[i];$('head').setAttribute('transform','rotate('+q+')');$('read').textContent=t.toFixed(2)+' s   /   '+q.toFixed(1)+'°';$('here').setAttribute('cx',72+t*793/3);$('here').setAttribute('cy',86.7-q*5)}
+function run(){const ticket=++generation,start=performance.now();function step(now){if(ticket!==generation)return;let i=Math.min(track.length-1,Math.max(0,Math.round(now-start)));display(i);if(i<track.length-1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{mode=i;calc()});$('run').onclick=run;$('nod').oninput=$('drag').oninput=calc;calc()
+</script></html>

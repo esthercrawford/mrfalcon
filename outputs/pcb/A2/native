@@ -1,0 +1,12 @@
+set -e
+cd pod
+export PYTHONPATH=.:..
+$py ../body.py
+$py ../verify.py >report.txt
+$py ../schema.py
+$ki sch erc -o erc.txt *.kicad_sch
+$ki sch export netlist -o circuit.net *.kicad_sch
+$ki sch export pdf -o Circuit.pdf *.kicad_sch
+$py ../kicad.py
+$ki pcb drc --schematic-parity --refill-zones --save-board -o drc.txt *.kicad_pcb
+head -16 drc.txt;head -12 erc.txt

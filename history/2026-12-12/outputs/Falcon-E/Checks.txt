@@ -1,0 +1,11 @@
+overlap count 0
+objects 107
+Nod -10 Yaw 0 []
+Nod 0 Yaw 0 []
+Nod 12 Yaw 0 [['REF_P_bearing', 'REF_P_shaft', 0.044], ['REF_P_left625', 'REF_P_shaft', 0.044]]
+Nod -10 Yaw -15 []
+Nod -10 Yaw 15 []
+Nod 12 Yaw -15 [['REF_P_bearing', 'REF_P_shaft', 0.044], ['REF_P_left625', 'REF_P_shaft', 0.044]]
+Nod 12 Yaw 15 [['REF_P_bearing', 'REF_P_shaft', 0.044], ['REF_P_left625', 'REF_P_shaft', 0.044]]
+Nod 6 Yaw 8 [['REF_Y_bearing', 'REF_Y_shaft', 0.049], ['REF_Y_upper625', 'REF_Y_shaft', 0.049]]
+Nod 6 Yaw -8 [['REF_Y_bearing', 'REF_Y_shaft', 0.049], ['REF_Y_upper625', 'REF_Y_shaft', 0.049]]

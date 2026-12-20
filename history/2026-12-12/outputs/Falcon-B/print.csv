@@ -1,0 +1,23 @@
+piece,motion,finish,up,X,Y,Z,CAD cm3
+08_switch_shelf,base,ink,Z,40.0,18.0,3.0,1.92
+01_tub,base,ivory,Z,143.99,144.0,42.0,117.21
+02_collar_lid,base,blue,-Z,143.99,143.99,27.0,115.11
+03_yaw_deck,base,ink,Z,143.99,143.99,5.0,71.42
+10_yaw_clamp,yaw,ink,Z,50.0,55.0,24.0,45.5
+12_idler_cheek,yaw,ink,-X,104.0,38.0,5.0,17.17
+11_motor_cheek,yaw,ink,X,104.0,38.0,5.0,15.85
+20_pitch_clamp,head,ink,-Z,34.0,28.0,47.6,42.68
+21_hood,head,ivory,-Z,128.0,104.0,83.0,91.86
+22_eye_bridge,head,ink,-Y,64.0,18.0,8.4,2.85
+04_tag,base,berry,Y,22.99,23.0,17.0,2.32
+05_button_keeper,base,ink,Y,14.0,14.0,3.0,0.3
+23_light_shoe,head,ink,-Y,52.0,26.0,18.0,16.82
+24_drop_L,head,ear,-X,65.0,54.0,18.0,32.24
+06_paw_L,base,ivory,Z,50.0,45.98,30.0,47.94
+07_leg_L,base,ivory,Z,30.3,74.0,46.0,53.48
+24_drop_R,head,ear,X,65.0,54.0,18.0,32.24
+06_paw_R,base,ivory,Z,50.0,45.98,30.0,47.94
+07_leg_R,base,ivory,Z,30.3,74.0,46.0,53.48
+25_muzzle,head,ivory,-Y,54.0,17.0,14.0,11.16
+26_nose,head,brown,-Y,18.0,11.0,8.0,1.26
+27_tuft,head,ivory,Z,26.0,27.0,8.0,4.18

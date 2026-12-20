@@ -1,0 +1,47 @@
+const fs=require('fs'),{JSDOM}=require('jsdom'),assert=require('assert').strict;
+const path=__dirname+'/';
+const dom=new JSDOM(fs.readFileSync(path+'Page.template','utf8'),{url:'http://127.0.0.1:8794/',runScripts:'outside-only',pretendToBeVisual:true});
+const w=dom.window,$=id=>w.document.getElementById(id),wait=()=>new Promise(r=>setImmediate(r));
+let active=false,stopped=0,requests=[],timer,fail=false,late,arm=false,recognition;
+w.Falcon3D={puppy:()=>()=>{}};w.requestAnimationFrame=()=>{};w.setTimeout=(f,ms)=>{if(ms===20000)timer=f};
+w.Audio=class{async play(){active=true}pause(){active=false}};
+w.navigator.mediaDevices={getUserMedia:async()=>{if(fail)throw Error();return {getTracks:()=>[{stop(){stopped++}}]}}};
+w.MediaRecorder=class{static isTypeSupported(){return true}start(){this.state='recording'}stop(){this.state='inactive';this.ondataavailable?.({data:new w.Blob(['VOICE'])});queueMicrotask(()=>this.onstop?.())}};
+w.SpeechRecognition=class{static async available(){return 'available'}start(){arm=this.processLocally;recognition=this}abort(){arm=false}};w.SpeechRecognition.prototype.processLocally=false;
+w.URL.createObjectURL=()=>"blob:preview";w.URL.revokeObjectURL=()=>{};
+w.fetch=async (url,o)=>{
+ if(url==='/status')return {json:async()=>({live:true})};
+ requests.push([url,o.body]);if(url==='/voice')return {ok:true,blob:async()=>new w.Blob(['test'])};if(url==='/ask'&&o.body.includes('delay'))await new Promise(r=>late=r);
+ return {ok:true,json:async()=>url==='/ask'?{reply:'Frog!' }:{text:'Voice in'}};
+};
+w.eval(fs.readFileSync(path+'index.html','utf8').split('<script>').at(-1).split('</script>')[0]+';window.poke=poke;window.intent=interpret;');
+const send=t=>{$('draft').value=t;$('submit').click()};
+(async()=>{
+ await wait();assert.equal($('mode').value,'live');assert(!active&&!arm&&stopped===0);
+ $('speaker').value='cedar';$('speaker').onchange();assert.equal(requests.length,0);
+ $('replay').click();await wait();assert(active);assert.equal(JSON.parse(requests[0][1]).voice,'cedar');
+ $('replay').click();await wait();assert.equal(requests.length,1);
+ $('speaker').value='marin';$('speaker').onchange();$('replay').click();await wait();assert.equal(JSON.parse(requests[1][1]).voice,'marin');
+ $('speaker').value='local';$('speaker').onchange();requests=[];
+ $('art').click();await wait();assert(active);$('stop').click();assert(!active);
+ assert.deepEqual([0,1000,2000,2105,3105,4100,4260,5260].map(t=>Math.round(180*w.poke(t)/Math.PI)),[0,8,-4,-4,6,-3,-3,0]);
+ $('mute').click();send('Goodnight');assert.equal($('value').textContent,'12%');send('Wake up!');assert.equal($('value').textContent,'65%');
+ send('dim the light to 32 percent');assert.equal($('lamp').value,'32');
+ assert.equal(w.intent('How does the lamp work?'),'');assert.equal(w.intent("don't go to sleep"),'');assert.equal(w.intent('do your double poke'),'poke');
+ await $('listen').onclick();assert(arm);recognition.onresult({results:[[{transcript:'Hey Falcon, meet Pickle'}]],resultIndex:0});assert(!arm);assert.equal($('draft').value,'meet Pickle');$('reset').click();
+ await $('mic').onclick();assert.equal($('state').textContent,'Recording');timer();await wait();assert.equal($('state').textContent,'Clip ready');assert(stopped===1);$('stop').click();assert(!requests.length);
+ await $('mic').onclick();$('mic').click();await wait();assert(stopped===2);assert.deepEqual(requests.map(x=>x[0]),['/transcribe','/ask']);assert($('thread').textContent.includes('Voice in'));
+ fail=true;await $('mic').onclick();assert($('note').textContent.includes('permission'));assert.equal($('state').textContent,'Ready');
+ send('delay');$('stop').click();let prev=$('thread').textContent;late();await wait();assert.equal(prev,$('thread').textContent);
+ for(let i=0;i<14;i++){send('Question '+i);await wait()}
+ assert.equal(JSON.parse(requests.at(-1)[1]).turns.length,25);
+ $('mode').value='astra';$('mode').onchange();send('Are you hungry?');await wait();
+ assert.equal(JSON.parse(requests.at(-1)[1]).frontier,true);
+ assert.equal(JSON.parse(requests.at(-1)[1]).turns.length,25);
+ $('mode').value='demo';$('mode').onchange();let len=requests.length;send('Hello!');send('wake up');send('Where are we?');assert.equal(requests.length,len);
+ send('Are you hungry?');assert.match($('thread').lastChild.textContent,/roast beef/);
+ send('Chase that drone!');assert.match($('thread').lastChild.textContent,/fly/);
+ send('Roast beef');assert.match($('thread').lastChild.textContent,/slice/);
+ assert.equal(requests.length,len);
+ console.log('PASS gestures, voice interruption, light, intent, wake draft, timeout, discard, send, permission denied, late reply, memory bounds, offline mode');w.close();
+})().catch(e=>{console.error(e);process.exit(1)});

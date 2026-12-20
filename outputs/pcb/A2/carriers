@@ -1,0 +1,4 @@
+set -e
+for d in power control;do
+(cd $d;export PYTHONPATH=.:..;$py ../body.py; $py ../compact.py >routing.log;tail -2 routing.log;$py ../verify.py > report.txt; $py ../schema.py; $ki sch export netlist -o circuit.net *.kicad_sch; $py ../kicad.py; $ki sch erc -o erc.txt *.kicad_sch; $ki sch export pdf -o Circuit.pdf *.kicad_sch; $ki pcb drc --schematic-parity --refill-zones --save-board -o drc.txt *.kicad_pcb)
+done

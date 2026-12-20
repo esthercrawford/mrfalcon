@@ -1,0 +1,50 @@
+Part,Basis,Solid cm3,Estimated g,X mm,Y mm,Z mm
+REF pitch pinch M3x16 -9,steel proxy,0.15243,1.19658,-9.0,-43.0,178.39489
+REF pitch pinch M3x16 9,steel proxy,0.15243,1.19658,9.0,-43.0,178.39489
+REF_P_60T,Al solid proxy,14.05941,37.96041,38.94268,-35.0,185.0
+REF_P_shaft,steel rod,1.9635,15.51161,-0.0,-35.0,185.0
+REF_P_left_lock,Al solid proxy,0.35343,0.95426,-33.0,-35.0,185.0
+REF_P_inner_lock,Al solid proxy,0.35343,0.95426,22.0,-35.0,185.0
+20_pitch_clamp,PETG 65% effective,40.3757,33.33014,0.04669,-34.43928,198.73808
+21_head_bridge,PETG 65% effective,3.53454,2.91776,-0.0,-29.0,225.1
+REF_Crown_M3_-1,steel proxy,0.1475,1.15791,-10.0,-29.0,228.39489
+REF_Crown_M3_1,steel proxy,0.1475,1.15791,10.0,-29.0,228.39489
+REF Rear M3x16 -1 170,steel proxy,0.1475,1.15791,-54.0,-1.45511,170.0
+REF Rear M3x16 -1 207,steel proxy,0.1475,1.15791,-54.0,-1.45511,207.0
+REF Rear M3x16 1 170,steel proxy,0.1475,1.15791,54.0,-1.45511,170.0
+REF Rear M3x16 1 207,steel proxy,0.1475,1.15791,54.0,-1.45511,207.0
+Left REF GC9A01 38 x 45.5,replace with weighed board,4.34735,10,-27.35277,-67.54649,197.61906
+Left REF header clearance,placeholder,1.54,0,-25.06123,-61.25055,217.0
+Left removable LCD strap,PETG 65% effective,0.75064,0.61965,-25.91527,-63.59701,201.5
+Left REF edge pad -1,pad estimate,0.00384,0.02,-11.91555,-71.03682,201.5
+Left REF LCD M3x8 -1,steel proxy,0.10823,0.84964,-4.36611,-70.76153,201.5
+Left REF edge pad 1,pad estimate,0.00384,0.02,-41.4219,-60.29739,201.5
+Left REF LCD M3x8 1,steel proxy,0.10823,0.84964,-47.02816,-55.23382,201.5
+Left pixels iris,placeholder,0.00995,0,-30.02201,-68.33086,194.0
+Left pixels pupil,placeholder,0.00515,0,-30.04253,-68.38724,194.45
+Left pixels glint,placeholder,0.00043,0,-32.50626,-67.55437,198.2
+Right REF GC9A01 38 x 45.5,replace with weighed board,4.34735,10,27.35277,-67.54649,197.61906
+Right REF header clearance,placeholder,1.54,0,25.06123,-61.25055,217.0
+Right removable LCD strap,PETG 65% effective,0.75064,0.61965,25.91527,-63.59701,201.5
+Right REF edge pad -1,pad estimate,0.00384,0.02,11.91555,-71.03682,201.5
+Right REF LCD M3x8 -1,steel proxy,0.10823,0.84964,4.36611,-70.76153,201.5
+Right REF edge pad 1,pad estimate,0.00384,0.02,41.4219,-60.29739,201.5
+Right REF LCD M3x8 1,steel proxy,0.10823,0.84964,47.02816,-55.23382,201.5
+Right pixels iris,placeholder,0.00995,0,30.02201,-68.33086,194.0
+Right pixels pupil,placeholder,0.00515,0,30.04253,-68.38724,194.45
+Right pixels glint,placeholder,0.00043,0,27.61985,-69.33287,198.2
+Face - crown mount,PLA 80% effective,117.28932,116.351,0.00038,-45.62401,196.01765
+Head - service cover,PLA solid,55.08266,68.3025,0.0072,23.82312,196.36766
+L Ear,PLA solid,21.6728,26.87427,-89.01356,-22.89845,191.94348
+L Brow,PLA 45% effective,3.35701,1.87321,-31.83779,-76.39524,219.19965
+R Ear,PLA solid,21.68278,26.88665,89.01367,-22.89806,191.94358
+R Brow,PLA 45% effective,3.35719,1.87331,31.838,-76.39508,219.19952
+Tuft 0,PLA 45% effective,10.0575,5.61209,-36.1074,-35.09925,249.04639
+Tuft 1,PLA 45% effective,14.62524,8.16089,-9.67563,-17.9205,261.36593
+Tuft 2,PLA 45% effective,0.86122,0.48056,34.11339,-26.43855,249.28794
+Muzzle,PLA solid,28.9587,35.90878,-0.00106,-89.31705,153.65863
+Nose,PLA 45% effective,5.88364,3.28307,6e-05,-109.99394,172.5045
+Mouth,PLA solid,0.04892,0.06066,0.0,-109.59914,157.38153
+REF Lens,3 mm acrylic estimate,8.76461,5,0.00031,-87.05017,125.99995
+Provisional light,"plate, LED",0,6,0,-79.05,134
+Provisional leads,moving wire,0,5,0,-56,177

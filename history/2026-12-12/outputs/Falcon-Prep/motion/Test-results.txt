@@ -1,0 +1,4 @@
+Double poke: 5260 ms, 1120 pitch increments, 31566 interruption cases
+Ordered gesture pairs: 74 completed, 7 refused away from center, longest second command 5260 ms
+Total timed interruptions including reference check: 65166. All assertions passed.
+Embedded WebAssembly · reference, arm, gestures, revised pacing, all eight fault inputs, stop and reset passed

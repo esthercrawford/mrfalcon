@@ -1,0 +1,7 @@
+Plate,Material,Check,Solid STL mm3,Solid raster mm3,Walls and skins mm3,Total with partial infill mm3,Expected g before waste
+1,PETG,00-bearing-gauge,6220.2,6218.8,4219.8,4819.5,6.1
+1,PETG,09_grip,15800.1,15792.0,9784.5,11586.7,14.7
+1,PETG,Eye-seat,15187.4,15186.9,8189.9,10289.0,13.1
+1,PETG,Eye-strap,750.6,751.6,718.7,728.6,0.9
+2,PLA,Eye-seat,15187.4,15186.9,8189.9,10289.0,12.8
+2,PLA,07-finish-sample,3853.6,3854.0,2689.4,3038.8,3.8

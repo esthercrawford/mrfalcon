@@ -1,0 +1,108 @@
+Part,Group,Motion,Geometry
+01_tray,core,Fixed,proposed
+02_upper_bearing,core,Fixed,proposed
+03_yaw_deck,core,Fixed,proposed
+REF_Y_motor,core,Fixed,envelope
+REF_Y_bearing,core,Fixed,envelope
+REF_Y_60T,core,Turn,envelope
+REF_Y_20T,core,Fixed,envelope
+REF_P_motor,core,Turn,envelope
+REF_P_bearing,core,Turn,envelope
+REF_P_60T,core,Nod + turn,envelope
+REF_P_20T,core,Turn,envelope
+REF_Y_upper625,core,Fixed,envelope
+REF_Y_shaft,core,Turn,envelope
+REF_Y_lock39,core,Turn,envelope
+REF_Y_lock77,core,Turn,envelope
+10_yaw_clamp,core,Turn,proposed
+REF_yaw_limit_pin,core,Fixed,envelope
+12_idler_cheek,core,Turn,proposed
+11_motor_cheek,core,Turn,proposed
+REF_P_left625,core,Turn,envelope
+REF_P_shaft,core,Nod + turn,envelope
+REF_P_left_lock,core,Nod + turn,envelope
+REF_P_inner_lock,core,Nod + turn,envelope
+REF_pitch_limit_pin,core,Turn,envelope
+20_pitch_clamp,core,Nod + turn,proposed
+REF_Y_belt-1,core,Fixed,envelope
+REF_P_belt-1,core,Turn,envelope
+REF_Y_belt1,core,Fixed,envelope
+REF_P_belt1,core,Turn,envelope
+21_head_bridge,core,Nod + turn,proposed
+REF_Crown_M3_-1,core,Nod + turn,envelope
+REF_Crown_M3_1,core,Nod + turn,envelope
+REF_Deck_M3_0,core,Fixed,envelope
+REF_Deck_M3_1,core,Fixed,envelope
+REF_Deck_M3_2,core,Fixed,envelope
+REF_Deck_M3_3,core,Fixed,envelope
+REF_Deck_M3_4,core,Fixed,envelope
+REF_Deck_M3_5,core,Fixed,envelope
+REF_Deck_M3_6,core,Fixed,envelope
+REF_Deck_M3_7,core,Fixed,envelope
+REF_Cheek_M3_-1-1,core,Turn,envelope
+REF_Motor_Y_M2_-1-1,core,Fixed,envelope
+REF_Motor_P_M2_-1-1,core,Turn,envelope
+REF_Cheek_M3_-11,core,Turn,envelope
+REF_Motor_Y_M2_-11,core,Fixed,envelope
+REF_Motor_P_M2_-11,core,Turn,envelope
+REF_Cheek_M3_1-1,core,Turn,envelope
+REF_Motor_Y_M2_1-1,core,Fixed,envelope
+REF_Motor_P_M2_1-1,core,Turn,envelope
+REF_Cheek_M3_11,core,Turn,envelope
+REF_Motor_Y_M2_11,core,Fixed,envelope
+REF_Motor_P_M2_11,core,Turn,envelope
+REF_Controller,core,Fixed,envelope
+REF_Driver_0,core,Fixed,envelope
+REF_Sink_0,core,Fixed,envelope
+REF_Driver_1,core,Fixed,envelope
+REF_Sink_1,core,Fixed,envelope
+REF_USB_power,core,Fixed,envelope
+REF_Port,core,Fixed,envelope
+REF_Switch,core,Fixed,envelope
+REF_Speaker,core,Fixed,envelope
+REF_Display_-1,core,Nod + turn,envelope
+REF_Display_1,core,Nod + turn,envelope
+REF_Heat_spreader,core,Nod + turn,envelope
+Neck sleeve,outer,Fixed,proposed
+Crown saddle,core,Nod + turn,proposed
+Tag,outer,Fixed,proposed
+Collar,outer,Fixed,proposed
+Chest,outer,Fixed,proposed
+Tail,outer,Fixed,proposed
+L Haunch,outer,Fixed,proposed
+R Haunch,outer,Fixed,proposed
+L Hind paw,outer,Fixed,proposed
+R Hind paw,outer,Fixed,proposed
+L Foreleg,outer,Fixed,proposed
+R Foreleg,outer,Fixed,proposed
+L Paw,outer,Fixed,proposed
+R Paw,outer,Fixed,proposed
+Crown,outer,Nod + turn,proposed
+L Ear,outer,Nod + turn,proposed
+L Brow,outer,Nod + turn,proposed
+L2 Socket,outer,Nod + turn,proposed
+L2 Eye,outer,Nod + turn,proposed
+L2 Iris,outer,Nod + turn,proposed
+L2 Pupil,outer,Nod + turn,proposed
+L2 Spark,outer,Nod + turn,proposed
+R Ear,outer,Nod + turn,proposed
+R Brow,outer,Nod + turn,proposed
+R2 Socket,outer,Nod + turn,proposed
+R2 Eye,outer,Nod + turn,proposed
+R2 Iris,outer,Nod + turn,proposed
+R2 Pupil,outer,Nod + turn,proposed
+R2 Spark,outer,Nod + turn,proposed
+Tuft0,outer,Nod + turn,proposed
+Tuft1,outer,Nod + turn,proposed
+Tuft2,outer,Nod + turn,proposed
+Nose,outer,Nod + turn,proposed
+Mouth,outer,Nod + turn,proposed
+Lip,outer,Nod + turn,proposed
+Light,outer,Nod + turn,proposed
+Muzzle,outer,Nod + turn,proposed
+LED bar,core,Nod + turn,proposed
+USB seat,core,Fixed,proposed
+Optical carrier,core,Nod + turn,proposed
+Luminaire cradle,core,Nod + turn,proposed
+Speaker bezel,core,Fixed,proposed
+Switch seat,core,Fixed,proposed

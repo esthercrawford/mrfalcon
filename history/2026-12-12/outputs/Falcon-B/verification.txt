@@ -1,0 +1,37 @@
+08_switch_shelf 1.92 True
+01_tub 117.21 True
+02_collar_lid 115.11 True
+03_yaw_deck 71.42 True
+10_yaw_clamp 45.5 True
+12_idler_cheek 17.17 True
+11_motor_cheek 15.85 True
+20_pitch_clamp 42.68 True
+21_hood 91.86 True
+22_eye_bridge 2.85 True
+04_tag 2.32 True
+05_button_keeper 0.3 True
+23_light_shoe 16.82 True
+24_drop_L 32.24 True
+06_paw_L 47.94 True
+07_leg_L 53.48 True
+24_drop_R 32.24 True
+06_paw_R 47.94 True
+07_leg_R 53.48 True
+25_muzzle 11.16 True
+26_nose 1.26 True
+27_tuft 4.18 True
+Reimport solids 48 48
+neutral checked 1128
+pitch -10 224
+pitch -5 224
+pitch 5 224
+pitch 10 224
+pitch 15 224
+yaw -15 252
+yaw -7.5 252
+yaw 7.5 252
+yaw 15 252
+lowest head Z -10 122.62356138179467
+lowest head Z 0 131.0
+lowest head Z 15 118.32268438564661
+max fixed Z 88.0

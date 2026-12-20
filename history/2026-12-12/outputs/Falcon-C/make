@@ -1,0 +1,3 @@
+set -e
+sh run sculpt.py
+/Applications/Blender.app/Contents/MacOS/Blender -b -t 6 -P studio.py > ../../work/c.log 2>&1

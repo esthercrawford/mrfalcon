@@ -1,0 +1,37 @@
+Mass model in g and mm, forward = negative Y
+fixed  mass  464.47  XYZ   -1.19   11.06   40.04
+fork   mass  209.65  XYZ    3.88   -3.13  130.75
+head   mass  437.35  XYZ    2.76  -35.02  191.33
+whole  mass 1111.47  XYZ    1.32   -9.75  116.68
+Tilt axis relative CoG Y -0.019, Z +6.334 mm
+Gravity mN m  +/-8 3.861, -10 to +12 5.728, target <=7
+Acceptable Y for +/-8 at current height  -0.758 through +0.758 mm
+Gravity destabilizes neutral. Provide passive retention.
+Equivalent Y pitch-axis shift to center the mass at neutral (mm)  -0.019
+Neutral gravity slope 0.02717 N m/rad
+Static sensitivity within +/-8, individual changes only
+Head - service cover     -3 g  5.529 mN m
+Face - crown mount       +5 g  4.452 mN m
+Muzzle                   +5 g  6.285 mN m
+Provisional light        +5 g  5.652 mN m
+Provisional light        +10 g  7.443 mN m
+Inertia in kg m^2  pitch 0.0010287  yaw max 0.0022493
+Assumptions  eta 0.75  output drag 3 mN m per axis  input inertia 1e-06 kg m^2
+Move              deg/s   rad/s2     rpm    J*a    load   motor for 2x reserve (torques mN m)
+Old poke return    46.9    5.248   23.44   5.40  12.26     10.93
+Quiet tilt         22.5    1.209   11.25   1.24   8.11      7.21
+Quiet turn         17.6    0.590    8.79   1.33   4.33      3.85
+Estimated one-axis inertial tipping allowance 10.34 mN m at 400 mm bounding radius
+Tray pad edge     gap mm  restoring mN m  force at tilt axis for 2x margin N
+front             14.80          161.26               0.377
+rear              55.45          604.40               1.565
+left              29.45          320.99               0.805
+right             26.93          293.57               0.732
+Rearward horizontal push at tag center (Z 86 mm) for 2x margin 3.336 N
+Belt and stops
+center 37.8368  span 35.6302  wrap 140.6714  teeth 7.8151  length 160.0000  low 158.1199  high 161.8865
+Nominal pitch stop 13.739 deg, yaw stop 20.106 deg
+Quiet tilt stop from peak at 50.0 ms assumed delay  4.78 deg
+Quiet turn stop from peak at 50.0 ms assumed delay  5.45 deg
+Spring study  k 0.04 N m/rad, small-angle critical damping 0.00727 N m s/rad, motor with reserve 7.99 mN m
+Planning estimates only. No motor release or confirmation of physical safety.

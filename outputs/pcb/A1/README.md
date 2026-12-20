@@ -1,0 +1,14 @@
+# Mr. Falcon A1 • Engineering review only • A1.1 system addendum
+**HOLD ALL ORDERS.** A1 supersedes A0 for design review. Retire the A0 calculator figure. Two new boards, new harnesses and modified mechanics require a new quotation. No production, test build or upload authorized by this package.
+
+1. Packaging — split power from control, removed both links, provided H1/H2 on each board, Rail and Arch, tie slots and connector exit envelopes. See A1-assembly.step. Trim solder tails to ≤1.15 mm projection. No insulation credit for air gaps until dry fit.
+2. Clearance — testfit.py compares component envelopes pairwise and checks against revision I with the proposed 03 cut. Structure allowance 1 mm, internal gap screen 0.49 mm excluding contact faces. cad.py checks actual mounting solids separately. These checks omit full wire sweeps, assembly tools and manufacturing variation. Measure socket spans, pin projection, antenna location and clearances on actual modules first.
+3. Standalone operation — one external DC adapter, protected distribution and controlled LED branch described in Harness.md. Remove ESP from unpowered socket for USB service. No USB with module installed.
+4. Motion — independent active-low requests gated by a physical arm loop and a separate switched VM pole. No automatic rearm allowed. No safety certification. Secure head against gravity before any fault test.
+5. Voice — local audio-test is a compiled diagnostic for the proposed wiring. Final application requires Wi-Fi provisioning, authenticated TLS to a hosted relay with the OpenAI credential kept server-side, [Realtime audio](https://developers.openai.com/api/docs/guides/voice-websockets), echo control and reconnect. No external computer or phone during normal use. No deployment or live audio test yet.
+6. Handoff — control and power have separate schematics, footprints, BOMs, pin tables and KiCad reports. Same-source generation can repeat a mistake across both files. Check orientation against supplier drawings, review returns and get a complete assembly quote only after design corrections.
+
+## Assembly study
+Rail mounts control via two M2.5 × 6 through the board into 2.1 mm pilot holes. Arch similarly retains power. Trial base fasteners M2.5 × 8 with washers through existing 5 mm tray slots, x38 at y9 and 28 for rail, x±7 at y28 for arch. Validate short thread engagement, edge wall, retention and clearance before committing. The 03 right clearance study changes structural geometry. Do not alter existing prints from this study. Test screw lands and stiffness under load. Check with cables installed, actual hardware tolerances and both axes at limits. Only envelope reservations exist for audio and lamp parts. A fully mounted assembly remains unproven.
+
+[System changes and verification requirements](Validation.md) • [Updated harness](Harness.md) • [Independent review](Independent-review.md)

@@ -1,0 +1,4 @@
+set -e
+for d in control power;do
+(cd $d; PYTHONPATH=.:.. $py ../kicad.py; f=Falcon-$d-A1; $ki pcb drc --schematic-parity --refill-zones --save-board -o drc.txt $f.kicad_pcb; grep '^\[' drc.txt|cut -d: -f1|sort|uniq -c|head -20)
+done

@@ -1,0 +1,12 @@
+control pin table, pin centers inside body envelopes, native reports passed
+power pin table, pin centers inside body envelopes, native reports passed
+Motor winding ordering, gate, power, audio, controller pin assignments match design intent
+ARM 0 P_REQ 0 Y_REQ 0 active [False, False]
+ARM 0 P_REQ 0 Y_REQ 1 active [False, False]
+ARM 0 P_REQ 1 Y_REQ 0 active [False, False]
+ARM 0 P_REQ 1 Y_REQ 1 active [False, False]
+ARM 1 P_REQ 0 Y_REQ 0 active [True, True]
+ARM 1 P_REQ 0 Y_REQ 1 active [True, False]
+ARM 1 P_REQ 1 Y_REQ 0 active [False, True]
+ARM 1 P_REQ 1 Y_REQ 1 active [False, False]
+Ideal static logic only. ARM rising with stale low requests immediately enables motion. No restart inhibit.

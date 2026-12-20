@@ -1,0 +1,181 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Mr Falcon · Encoder bench</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#19303c;font:16px/1.48 system-ui,sans-serif}main{width:min(960px,94%);margin:4vh auto}header,nav,.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:9px}nav{justify-content:start;margin:12px 0}small{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:650;color:#206453}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;line-height:1.1;margin:5px 0 16px}h2{font-size:21px;margin:0 0 8px}button,select{cursor:pointer;background:white;border:1px solid #bccbc7;padding:9px 14px;color:inherit;border-radius:12px;font:inherit}button:enabled:hover,select:hover{border-color:#1f665c}button:disabled{opacity:.42;cursor:default}#connect{color:white;background:#216759}article{display:grid;grid-template-columns:1fr 1.06fr;gap:15px}figure,section{border-radius:20px;background:white;padding:22px;margin:0}figure{background:#172f40;color:#faf7ed}figure small{color:#98dfcb}svg{width:100%;display:block;margin:auto;max-height:237px}#angle{font:600 34px ui-monospace,monospace;text-align:center;margin:-20px 0 12px}#field{font-size:24px;margin:10px 0 2px;font-weight:670;line-height:1.1}#explain{min-height:3em;margin:8px 0 15px}dl{display:grid;grid-template-columns:auto auto;gap:6px;margin:10px 0}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}aside{background:#e5eee9;padding:19px;border-radius:17px;margin:14px 0}textarea{width:100%;padding:10px;font:13px monospace}summary{cursor:pointer;font-weight:600}footer,details{font-size:14px;margin:14px 0;color:#465e65}#message{color:#8b3e34;margin:5px 0}p{margin:6px 0}#mode{font-size:14px}@media(max-width:700px){article{grid-template-columns:1fr}svg{max-height:185px}figure,section{padding:17px}}
+#guide{margin:15px 0}#mark{background:#216759;color:white}#guide table{width:100%;text-align:left;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #deded6}#result{font-weight:600;margin:8px 0}.hint{font-size:14px;color:#465e65}</style>
+<main><header><div><small>Mr Falcon &nbsp; / &nbsp; Monday bench</small><h1>Does the sensor follow?</h1></div><select id="unit" aria-label="Sensor label"><option>Turn</option><option>Nod</option><option>Spare A</option><option>Spare B</option></select></header>
+<nav><button id="connect">Read USB</button><button id="demo">Try sample data</button><button id="save" disabled>Save CSV</button><button id="reset" disabled>Clear session</button></nav>
+<p id=message role=status></p>
+<article><figure><div class=row><small>Angle from first sample</small><span id=mode>Offline</span></div>
+<svg viewBox="0 0 320 214" aria-label="Relative shaft rotation across a 40 degree arc"><path d="M40 165 A120 120 0 0 1 280 165" stroke="#415966" stroke-width="18" stroke-linecap="round" fill="none"/><g fill="#f2eee6" font-size="13" text-anchor="middle"><text x="40" y="194">−20°</text><text x="160" y="22">0°</text><text x="280" y="194">+20°</text></g><g id=ticks></g><g id=needle visibility="hidden"><path d="M160 165L160 45" stroke="#ffcb7f" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="165" r="9" fill="#ffcb7f"/></g></svg>
+<div id=angle>—</div>
+<div class=row><span id=raw>No sample</span><span>12 bit · ±20° dial</span></div></figure>
+<section><small>Signal check</small><div id=field>Waiting for a reading</div><p id=explain>Run the sample without hardware, or connect one board running the encoder test.</p>
+<dl><dt>Valid readings</dt><dd id=valid>0</dd><dt>Rejected readings</dt><dd id=bad>0</dd><dt>Sequence breaks</dt><dd id=gaps>0</dd><dt>Last 20 valid in a row</dt><dd id=range>—</dd></dl>
+<button id=zero disabled>Set local zero</button>
+</section></article>
+<section id="guide">
+<div class=row><small>Hand test · Drivers disconnected</small><button id="practice">Rehearse a trial</button></div>
+<h2 id="nextMark">Start at center</h2>
+<p id="guideText">Choose Turn or Nod before connecting. Hold the pointer at each mark and click Capture once it settles. Use a supported, unpowered fixture.</p>
+<nav><button id="mark" disabled>Capture center</button><button id="restart" disabled>Restart trial</button><button id="report" disabled>Save trials</button></nav>
+<div id="result" role="status"></div>
+<div style="overflow:auto"><table><thead><tr><th>Trial</th><th>Plus</th><th>Return 1</th><th>Minus</th><th>Return 2</th><th>Max span</th><th>Review</th></tr></thead><tbody id="log"></tbody></table></div>
+<p class="hint">Angles in degrees. Each capture uses the last 21 readings, about one second. Check the pointer yourself. This test cannot authorize powered motion.</p>
+</section>
+<aside><h2>Try the wraparound test</h2>Choose <b>Try sample data</b>. The first value is 4090. The last value is 6. The positive change is just 12 counts, about 1.05°. This tests the software. For real readings, hold the magnet still, set zero, rotate a little each way by hand and return to the mark.</aside>
+<details><summary>Paste a serial monitor capture instead</summary><p>Paste one FENC1 line per sample. Use a fresh session for each sensor. Only the first 12,000 records are stored.</p><textarea id=paste rows=5 aria-label="Paste sensor lines"></textarea><button id=load>Read pasted lines</button></details>
+<footer>Local only. The page requests no microphone or camera. Read USB opens the selected port at 115200 and may reset the ESP32. It sends no commands. Unplug the drivers and all other loads before using the dedicated sensor firmware. The dial clips outside ±20°. The number uses the shortest rotation from zero, within ±180°. Field status cannot prove calibration, direction, accuracy or mechanical retention.</footer></main>
+<script>
+const $=s=>document.getElementById(s),msg=t=>$('message').textContent=t;
+$('ticks').innerHTML=Array.from({length:9},(_,i)=>'<path transform="rotate('+(22.5*i-90)+' 160 165)" d="M160 36v13" stroke="#bcdbdb" stroke-width="2"/>').join('');
+let rows=[],recent=[],base=null,prior=null,good=0,bad=0,breaks=0,current=null,source='',port=null,reader=null,connecting=false,last=0,buffer='',overflow=false;
+const limit=12000,deg=(r,b)=>(((r-b+6144)%4096)-2048)*360/4096;
+const states={OK:['Magnet detected','Check both directions and return to zero. Hold still for 20 samples to estimate short-term spread.'],STRONG:['Field too strong','Increase spacing in the fixture.'],WEAK:['Field too weak','Check alignment, magnet type and spacing.'],ABSENT:['No magnet detected','Check that the target is centered and diametrically magnetized.'],FIELD:['Conflicting field flags','Inspect the part and restart the isolated test.'],INIT:['Bus did not start','Verify board and pin mapping before retrying.'],BUS:['No complete I²C read','Disconnect power before checking supply, pull-ups, ground, SDA and SCL.'],DATA:['Unexpected angle bytes','Verify the exact sensor type and register map.'],STALE:['No fresh reading','Data stopped. The previous angle is hidden.'],INVALID:['Unreadable frame','Verify 115200 baud and the dedicated sensor build.'],END:['USB disconnected','Save your data before starting another session.']};
+function show(k){
+ const active=k==='OK',v=active?deg(current,base):null;
+ $('mode').textContent=source||'Offline';$('field').textContent=states[k][0];$('explain').textContent=states[k][1];
+ $('angle').textContent=active?v.toFixed(2)+'°':'—';$('raw').textContent=active?'Raw '+current:'No valid angle';
+ $('needle').setAttribute('visibility',active?'visible':'hidden');$('needle').setAttribute('transform','rotate('+Math.max(-90,Math.min(90,v*4.5))+' 160 165)');
+ $('valid').textContent=good;$('bad').textContent=bad;$('gaps').textContent=breaks;
+ $('zero').disabled=!active||source!=='USB'||!reader;
+ let r=recent.map(x=>deg(x,recent[0]));
+ $('range').textContent=r.length===20?(Math.max(...r)-Math.min(...r)).toFixed(3)+'° span':'—';
+}
+function clearReading(k){invalidate(states[k][0]);current=base=null;recent=[];show(k);guide()}
+function buttons(){
+ guide();let busy=connecting||!!port,lock=busy||rows.length>0;
+ for(const k of ['unit','demo','load'])$(k).disabled=lock;
+ $('reset').disabled=busy||!rows.length;$('save').disabled=!rows.length;
+ $('connect').disabled=connecting||(!port&&rows.length>0);$('connect').textContent=port?'Disconnect':'Read USB';
+}
+function parse(line){
+ const a=line.replace(/\r$/,'').split(',');
+ if(a.length!==6||a[0]!=='FENC1'||!/^\d{1,10}$/.test(a[1])||!/^\d{1,10}$/.test(a[2])||
+ !/^(OK|ABSENT|STRONG|WEAK|FIELD|DATA|BUS|INIT)$/.test(a[3])||!/^(-1|\d{1,4})$/.test(a[4])||!/^(-1|\d{1,3})$/.test(a[5]))return null;
+ let [,n,t,k,x,h]=a;n=+n;t=+t;x=+x;h=+h;
+ if(n>4294967295||t>4294967295||h>255||(k==='OK'?(x<0||x>4095||h<0||(h&56)!==32):x!==-1))return null;
+ return {n,t,k,x,h};
+}
+function record(line){
+ if(rows.length>=limit)return;
+ let q=parse(line);
+ if(source==='USB'&&performance.now()-last>500&&current!==null)clearReading('STALE');
+ last=performance.now();
+ let issue=q&&prior!==null&&q.n!==((prior+1)>>>0);
+ if(issue){breaks++;recent=[];base=null}
+ let k=q?q.k:'INVALID';prior=q?q.n:null;
+ if(k==='OK'){good++;current=q.x;if(base===null){
+   base=current;
+   if(rows.length)msg('Reference restarted after an interruption. Recenter, then set local zero before comparing readings.');
+  }recent.push(current);if(recent.length>20)recent.shift()}
+ else{bad++;current=base=null;recent=[]}
+ rows.push([source,$('unit').value,q?.n??'',q?.t??'',k,q?.x??'',q?.h??'',base??'',current===null?'':deg(current,base).toFixed(5),issue?1:0]);
+ show(k);sampleGuide(q,issue,k);buttons();
+ if(rows.length===limit){msg('Log full. Save the CSV and start a fresh session.');reader?.cancel()}
+}
+function replay(s,kind){if(rows.length||port||connecting)return;source=kind;for(let l of s.trim().split('\n'))if(l.trim())record(l);if(!rows.length)msg('Paste sensor lines first.');else msg(kind==='Demo'?'Synthetic sample only. Clear session before connecting a board.':'Pasted capture. This is not a live reading.')}
+$('demo').onclick=()=>replay(Array.from({length:32},(_,i)=>'FENC1,'+i+','+(i*50)+',OK,'+((4090+Math.min(i,12))%4096)+',32').join('\n'),'Demo');
+$('load').onclick=()=>replay($('paste').value,'Paste');
+$('zero').onclick=()=>{if(current!==null&&reader){base=current;recent=[];windowRows=[];guide();msg('Local zero set. No change was sent to the sensor.');show('OK')}};
+$('reset').onclick=()=>{if(!port&&!connecting&&confirm('Discard this session? Save CSV first if you need it.'))location.reload()};
+$('save').onclick=()=>{let file=new Blob([['Source,Unit,Sequence,Board_ms,State,Raw,Status,Local_zero,Degrees,Sequence_break',...rows.map(r=>r.join(','))].join('\n')],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=filename();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+$('connect').onclick=async()=>{
+ if(connecting)return;
+ if(reader){await reader.cancel().catch(()=>{});return}
+ if(!navigator.serial)return msg('Use a Web Serial browser or paste lines below.');
+ connecting=true;buttons();msg('');
+ try{
+  port=await navigator.serial.requestPort();await port.open({baudRate:115200});
+  reader=port.readable.getReader();source='USB';connecting=false;buttons();last=performance.now();buffer='';overflow=false;
+  const dec=new TextDecoder();
+  while(true){
+   const {value,done}=await reader.read();if(done)break;
+   for(const c of dec.decode(value,{stream:true})){
+    if(c==='\n'){if(overflow||buffer.startsWith('FENC1,')||(rows.length&&buffer.trim()))record(overflow?'':buffer);buffer='';overflow=false}
+    else if(buffer.length<96)buffer+=c;else overflow=true;
+   }
+  }
+ }catch{msg('No live connection. Verify the selected USB serial port and close any other monitor.')}
+ finally{connecting=true;reader?.releaseLock();reader=null;if(port)await port.close().catch(()=>{});port=null;connecting=false;clearReading('END');buttons()}
+};
+setInterval(()=>{if(reader&&performance.now()-last>500)clearReading('STALE')},150);
+// Relative measurements in a supported hand fixture. Never writes to the serial device.
+let marks=[],attempts=[],windowRows=[],finished=0,notice='',practice=false,lastTime=null;
+const axis=()=>$('unit').value, size=()=>axis()==='Nod'?8:15;
+const fmt=x=>x==null?'—':x.toFixed(3);
+function logTrial(reason){
+ const p=marks.map(m=>m.angle), a=p[1], b=p[3];
+ const span=Math.max(...marks.map(m=>m.span));
+ const interrupted=!!reason;
+ const direction=interrupted?'Interrupted':a*b>=0?'Check reversal':a<0?'Reversed sign':'Follows marks';
+ const verdict=reason||direction;
+ const no=finished+1;
+ const row=[axis(),source,no,size(),fmt(span),...Array.from({length:4},(_,i)=>p[i+1]==null?'':fmt(p[i+1])),reason,filename(),direction,attempts.length+1,marks[0].first,rows.at(-1)?.[2]??'', ...Array.from({length:5},(_,i)=>marks[i]?.seq??'')];
+ attempts.push(row);
+ const tr=$('log').insertRow();
+ for(const value of [no,fmt(a),fmt(p[2]),fmt(b),fmt(p[4]),fmt(span),verdict])tr.insertCell().textContent=value;
+ if(interrupted||direction!=='Follows marks')tr.style.color='#8b3e34';
+ if(!interrupted)finished++;
+ marks=[];windowRows=[];
+ notice=interrupted?'Trial interrupted. Recenter and repeat. '+reason:'Trial '+no+' recorded. '+direction+'. Review the numbers against the pointer.';
+ $('result').textContent=notice;
+}
+function invalidate(reason){
+ if(marks.length)logTrial(reason);
+ windowRows=[];lastTime=null;
+}
+function guide(){
+ const live=source==='USB'&&!!reader,allowed=(live||practice)&&['Turn','Nod'].includes(axis());
+ const mark=['center','+'+size()+'°','center','−'+size()+'°','center'][marks.length];
+ const done=finished>=3;
+ $('practice').disabled=!!port||connecting||!!rows.length||!['Turn','Nod'].includes(axis());
+ $('nextMark').textContent=(practice?'Practice · ':'')+(done?'Three traces recorded':'Trial '+(finished+1)+' of 3 · Hold at '+mark);
+ $('mark').textContent='Capture '+mark;
+ $('mark').disabled=!allowed||done||windowRows.length!==21||((windowRows[20].t-windowRows[0].t)>>>0)<1000||current===null||rows.length>=limit;
+ $('restart').disabled=!marks.length;$('report').disabled=!attempts.length;
+ if(marks.length)$('zero').disabled=true;
+ if(done)$('guideText').textContent='Save trials and the raw CSV. Check both directions, all returns and the spreads. Resolve any discrepancy before integration.';
+ else if(practice)$('guideText').textContent='Synthetic readings only. Click Capture at each stop. The simulated pointer advances automatically.';
+ else if(allowed)$('guideText').textContent='Hold the pointer still at the indicated mark for at least a second. Click Capture only after it settles. '+Math.min(21,windowRows.length)+'/21 readings available.';
+ else $('guideText').textContent='Choose Turn or Nod before connecting. Use a supported, unpowered fixture. Guided capture requires live USB or rehearsal.';
+}
+function sampleGuide(q,issue,k){
+ if(issue||k!=='OK')invalidate(issue?'Sequence break':states[k][0]);
+ if(k==='OK'){
+  if(lastTime!==null&&(((q.t-lastTime)>>>0)>100||q.t===lastTime))invalidate('Board time gap');
+  lastTime=q.t;
+  windowRows.push(q);if(windowRows.length>21)windowRows.shift();
+ }
+ guide();
+}
+function fakeHold(){
+ const target=[0,size(),0,-size(),0][marks.length];
+ for(let i=0;i<21;i++){
+  const n=rows.length,x=(4090+Math.round(target*4096/360)+(i%7===2?1:0)+4096)%4096;
+  record('FENC1,'+n+','+n*50+',OK,'+x+',32');
+ }
+}
+$('practice').onclick=()=>{if($('practice').disabled)return;source='Practice';practice=true;fakeHold();msg('Practice only. Clear session before USB.')};
+$('mark').onclick=()=>{
+ if($('mark').disabled)return;
+ if(!practice&&performance.now()-last>500){clearReading('STALE');return}
+ const origin=marks.length?marks[0].raw:windowRows[0].x;
+ const values=windowRows.map(q=>deg(q.x,origin)).sort((a,b)=>a-b);
+ const median=values[10],raw=(origin+Math.round(median*4096/360)+4096)%4096;
+ if(!marks.length){base=raw;show('OK');msg('Trial center set to the median. Compare the two returns with this mark.')}
+ marks.push({raw,first:windowRows[0].n,angle:marks.length?median:0,span:values.at(-1)-values[0],seq:windowRows.at(-1).n});
+ windowRows=[];
+ if(marks.length===5)logTrial('');
+ if(practice&&finished<3)fakeHold();
+ guide();
+};
+$('restart').onclick=()=>{invalidate('User restart');if(practice)fakeHold();guide()};
+function filename(){return 'Falcon-'+source+'-'+axis()+'.csv'}
+$('report').onclick=()=>{
+ const header='Axis,Source,Trial,Mark degrees,Max stationary span degrees,At plus mark,After first return,At minus mark,After second return,Interruption,Raw CSV,Direction,Attempt,First sequence,Final sequence,Center seq,Plus seq,Return 1 seq,Minus seq,Return 2 seq';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[header,...attempts.map(r=>r.join(','))].join('\n')],{type:'text/csv'}));
+ a.download='Trials-'+filename();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+$('unit').onchange=guide;
+guide();
+</script></html>

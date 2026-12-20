@@ -1,0 +1,4 @@
+35 pads 0 vias 23 routed pairs
+copper min gap [(0.23163104090061715, 'GND', 'OPTO', 'line', 'K1.1'), (0.23243686707645816, 'GND', 'SYS5', 'line', 'P1.3'), (0.245, 'GND', 'SYS5', 'line', 'P1.3')]
+drill min gap 1.1
+connected 10 nets

@@ -1,0 +1,52 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Mr Falcon · Bench</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw 20px;max-width:980px;background:#f3f1eb;color:#252c39;font:16px/1.48 system-ui}header,nav,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}h1{font:44px Georgia;margin:0}h2{font:26px Georgia;margin:0 0 14px}small,label{display:block;color:#545f70;font-size:14px}main{display:grid;grid-template-columns:1fr 1.22fr;gap:15px;margin:24px 0}section,figure{margin:0;background:white;padding:24px;border-radius:23px;min-width:0}figure{background:#243d53;text-align:center;color:white;display:flex;flex-direction:column;justify-content:center}img{width:100%;height:334px;object-fit:contain}figcaption{font-size:13px;letter-spacing:1px}button,input{font:inherit;padding:9px 11px;border-radius:10px;border:1px solid #ced6da;background:white;color:inherit}button{cursor:pointer}button:hover{background:#f2ece2}button:disabled{opacity:.45}button.primary{background:#274b68;color:white}#stop{background:#892f45;color:white}input{width:100%;min-width:0}nav{justify-content:start;margin:13px 0}#grid{height:76px;position:relative;margin:15px 0;border:1px solid #ddd;border-radius:12px;background:linear-gradient(90deg,transparent 49.8%,#ddd 50%,transparent 50.2%),linear-gradient(transparent 49%,#ddd 50%,transparent 51%)}i{position:absolute;width:16px;height:16px;transform:translate(-50%,-50%);background:#a84931;border-radius:100%}#readout,#result{font-variant-numeric:tabular-nums;font-weight:600}#answer{white-space:pre-wrap}#eyes{font-size:24px;letter-spacing:8px;color:#ffca84}#balance label{width:30%}#balance{margin-bottom:16px}#msg{min-height:22px} @media(max-width:690px){main{grid-template-columns:1fr}img{height:195px}section,figure{padding:16px}h1{font-size:34px}}
+</style>
+<header><div><small>I &nbsp; / &nbsp; DESK LAB</small><h1>Mr Falcon</h1></div><button id="connect">Connect USB</button></header>
+<main><figure><figcaption>SIDE SKETCH · TILT</figcaption><svg id="profile" style="display:block;width:100%;height:334px" viewBox="-125 -110 250 250" aria-label="Side sketch of whole head nod">
+<ellipse cx="-20" cy="119" rx="83" ry="6" fill="#192e41"/>
+<path fill="#f0deca" d="M-7 24 Q-91 42 -78 106 Q-75 118 -47 118 H34 Q54 112 29 95 L36 32Z"/>
+<ellipse cx="-49" cy="88" rx="32" ry="30" fill="#dac4ad"/>
+<rect x="3" y="98" width="44" height="21" rx="10" fill="#fff0de"/>
+<path d="M-47 45 Q0 60 37 45" fill="none" stroke="#829ec0" stroke-width="12"/>
+<circle cx="29" cy="57" r="10" fill="#a43545"/>
+<g id="head">
+<ellipse cx="-13" cy="-1" rx="69" ry="65" fill="#f8e8d6"/>
+<path d="M-25 -54 Q-55 -94 -3 -67 Q-16 -103 21 -55" fill="#fff3df"/>
+<path d="M-16 -43 C-47 -64 -52 -25 -83 -8 C-119 25 -53 51 -35 27 Q-11 5 -16 -43" fill="#a27d69"/>
+<ellipse cx="46" cy="27" rx="39" ry="29" fill="#ffefdf"/>
+<ellipse cx="85" cy="13" rx="10" ry="9" fill="#3d2926"/>
+<path id="closedEye" d="M21 -10 Q31 0 41 -10" stroke="#352219" stroke-width="4" fill="none" style="display:none"/><g id="openEye"><circle cx="31" cy="-10" r="10" fill="#70432b"/><g id="pupil"><circle cx="33" cy="-11" r="7" fill="#271f1c"/><circle cx="36" cy="-14" r="3" fill="white"/></g></g>
+<path d="M15 -25 Q26 -36 38 -28 M83 20 Q79 41 61 35" fill="none" stroke="#99715c" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse id="lamp" cx="54" cy="54" rx="18" ry="3" fill="#ffdb85" transform="rotate(-22 54 54)"/>
+</g></svg><div id="eyes">● ●</div><div id="mode">Offline simulation</div></figure>
+<section><h2>Light &amp; gestures</h2><label>Brightness command <b id="pct">0%</b><input type=range id="level" min=0 max=100 value=0></label>
+<nav><button data-c="LIGHT 55">On</button><button data-c="LIGHT 0">Off</button><button data-c="BLINK">Blink</button><button id="stop" data-c="STOP">Stop + dark</button></nav>
+<div id="readout"></div><div id="grid"><i id="dot"></i></div>
+<nav><button class="primary" data-c="POKE">Poke poke</button><button data-c="LEFT">Left</button><button data-c="UP">Up</button><button data-c="CENTER">Center</button><button data-c="READ">Read</button><button data-c="DOWN">Down</button><button data-c="RIGHT">Right</button></nav>
+<nav><button data-c="LISTEN">Listen pose</button><button data-c="THINK">Think</button><button id="quiet">Quiet mode</button></nav>
+<details><summary>Offline routines</summary><nav><button data-c="MORNING">Morning</button><button data-c="SLEEPY">Sleepy</button><button data-c="NIGHT">Goodnight</button><button id="auto">Idle blinks off</button></nav></details>
+<small>Use Center before Poke poke. The dot shows both axes. Read lifts the beam toward the page. Pose preview only. Motors always disabled. USB can operate enabled light and eye outputs. USB data loss does not turn the light off. A board reset starts dark.</small><small id="msg" role=status></small></section></main>
+<section><h2>Watch the eyes</h2>
+<video controls muted playsinline preload="metadata" style="display:block;width:100%;border-radius:14px" src="Eyes.mp4" aria-label="16 second offline eye animation"></video>
+<small>Video uses firmware pixels on an illustrated face. USB controls below require checked panels and the updated eyes firmware. Leave the lamp and motors disconnected.</small>
+<nav><button id="eyeShow" disabled>Run eyes · 16 s</button><button id="eyeIdle" disabled>Start idle blinks</button><button id="eyeEnd" disabled>End eye effects</button></nav>
+<small id="eyeStats" role="status">Preview only. The video never sends commands.</small>
+</section>
+<section><h2>Check the eye fit</h2>
+<small id="fitInfo" role="status">Preview the display targets offline. In USB mode use the eyes build after checking the panels.</small>
+<nav><button id="align">Preview targets · 10 s</button><span id="linkState">No device connected</span></nav>
+<div id="targets" hidden>
+<svg viewBox="0 0 520 240" style="width:min(100%,460px);display:block;margin:8px auto" role="img" aria-label="Front view. Left turquoise and right gold alignment rings with upright arrows and center crosses.">
+<defs><g id="mark"><circle r="120" fill="#100c10"/><circle r="68.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="white" stroke-width="3" d="M-19 0H19 M0 -19V19"/><path fill="currentColor" d="M0 -57L-10 -41H10Z"/></g></defs>
+<g text-anchor="middle" font-size="22" font-family="monospace" font-weight="bold"><g transform="translate(120 120)" color="#58dbde"><use href="#mark"/><text y="48" fill="currentColor">L</text></g><g transform="translate(400 120)" color="#ffca38"><use href="#mark"/><text y="48" fill="currentColor">R</text></g></g></svg>
+<small>Face Mr Falcon. L should be on your left. Check both arrows point up and compare the ring margins around each opening. This diagram shows the intended pattern. It cannot detect a disconnected or rotated screen.</small></div></section>
+<section id="balance"><h2>Will the head balance?</h2>
+<small>Estimated I values. Enter the assembled mass and center of gravity relative to the tilt axis at neutral. Forward is negative Y. Up is positive Z.</small><br>
+<div class=row><label>Mass · g<input id="mass" type=number step=any value="437.35"></label><label>Y · mm<input id="y" type=number step=any value="-0.019"></label><label>Z · mm<input id="z" type=number step=any value="6.334"></label></div>
+<p id="result"></p><small>Static gravity only, −10° to +12°. Target ≤7 mN·m. Even a pass needs friction, cable, dynamic and power-loss tests.</small></section>
+<section><h2>Talk to Falcon</h2>
+<small>Local wake listens for “Hey Falcon” for up to 30 seconds on supported devices. It fills the text box and never sends automatically. Dictation may send audio to your browser’s speech provider. Review the transcript before sending. Send submits this turn to OpenAI via the local server. Replies have no hardware access.</small><br>
+<input id="question" maxlength=600 aria-label="Message" placeholder="Ask Mr Falcon a question">
+<nav><button id="wake">Local wake</button><button id="mute">Mic off</button><button id="dictate">Dictate once</button><button id="ask" class="primary">Send</button><button id="speak" disabled>Read aloud</button></nav><small id="notice"></small><div id="answer"></div></section>
+<script src="app.js"></script></html>

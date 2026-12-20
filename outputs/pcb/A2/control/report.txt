@@ -1,0 +1,4 @@
+170 pads 63 vias 103 routed pairs
+copper min gap [(0.20237758380952076, 'VIO', 'WS', 'via', 'J2.7'), (0.20237758380952076, 'VIO', 'WS', 'via', 'J2.7'), (0.20520968466330847, 'GND', 'VM', 'line', 'C2.1')]
+drill min gap 0.6100137361600648
+connected 37 nets

@@ -1,0 +1,40 @@
+from PIL import Image,ImageDraw,ImageFont
+im=Image.new('RGB',(1440,1050),'#f6f9fc');d=ImageDraw.Draw(im)
+ink='#152e46';l='#217b94';r='#674ca0';a='#b54a12';g='#ffad42';w='#f6f9fc';metal='#879bad'
+def t(x,y,s,n=30,c=ink):d.text((x,y),s,font=ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc',n,1),fill=c,anchor='mm')
+def b(x,y,X,Y,c,rad=0):d.rounded_rectangle((x,y,X,Y),rad,c)
+def circ(x,y,h,c):d.ellipse((x-h,y-h,x+h,y+h),fill=c)
+def arrow(x,X,y):
+ s=1 if X>x else -1
+ d.line((x,y,X,y),a,6);d.polygon([(X,y),(X-17*s,y-11),(X-17*s,y+11)],a)
+t(720,47,'11   /   Mount the motor before the pulley',42)
+t(350,122,'Outside of right bracket',31,r)
+b(90,165,608,430,r,30);b(350,400,571,507,r)
+circ(215,295,79,ink); circ(215,295,59,metal);circ(215,295,22,w)
+b(368,186,584,403,'#483372',10);circ(476,295,56,w)
+for x,y in [(476,218),(476,372),(399,295),(553,295)]:circ(x,y,13,g);circ(x,y,6,ink)
+t(215,386,'Bearing',24,w);t(476,295,'Shaft',21)
+t(463,463,'4 × M2 × 5 mm',25,w)
+t(1050,122,'Looking down at the motor',31)
+b(762,206,1042,392,ink,12);b(995,206,1042,392,'#43576a',8)
+b(1042,274,1282,322,metal,5);b(1042,184,1098,265,r);b(1042,331,1098,414,r)
+t(877,299,'Motor body',28,w);t(1195,298,'Shaft',24,ink)
+for y in [225,371]:
+ b(1015,y-6,1115,y+6,g);b(1100,y-15,1117,y+15,g);arrow(1230,1130,y)
+t(877,460,'Inside fork',26);t(1225,460,'Screws from outside',25,a)
+d.line((55,535,1385,535),'#bccdda',3)
+t(720,587,'Next   /   Test-fit the rod and collars',38)
+t(720,638,'Front view   •   The motor sits behind the clamp',25)
+b(480,697,539,1010,l);b(901,697,960,1010,r)
+b(300,840,1140,876,metal,8)
+for x in [505,930]:
+ b(x-30,800,x+30,916,ink,6);b(x-30,839,x+30,877,metal)
+for x in [445,879]:
+ b(x-21,817,x+21,899,g,6);circ(x,833,7,ink)
+b(595,680,845,939,'#277c72',7);b(678,754,794,814,ink,16);b(595,853,845,863,ink)
+t(720,718,'20',32,w);t(720,902,'Slit toward you',23,w)
+t(509,965,'12',28,w);t(930,965,'11',28,w)
+for x,y,X,Y in [(445,817,330,735),(879,817,1050,735)]:d.line((x,y,x,Y,X,Y),a,4)
+t(218,735,'Outer collar',30,a);t(1160,735,'Inner collar',30,a)
+t(720,996,'Leave collars loose',23)
+im.save('mount.png')

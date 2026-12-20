@@ -1,0 +1,6 @@
+set -e
+export py ki
+for d in control power; do (cd $d;PYTHONPATH=.:.. $py ../verify.py >report.txt);done
+bash erc >erc.log
+bash drc >native.log
+cat native.log

@@ -1,0 +1,4 @@
+set -e
+for d in control power;do
+(cd $d; PYTHONPATH=.:.. $py ../schema.py; $ki sch erc -o erc.txt *.kicad_sch; $ki sch export netlist -o circuit.net *.kicad_sch; head -9 erc.txt; $ki sch export pdf -o Circuit.pdf *.kicad_sch)
+done

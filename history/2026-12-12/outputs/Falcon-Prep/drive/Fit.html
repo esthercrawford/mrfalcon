@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mr Falcon · Drive access</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ec;color:#172e37;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:920px;width:93%;margin:4vh auto}h1{font-size:clamp(29px,4vw,44px);letter-spacing:-.045em;line-height:1.1;margin:.4em 0}small{color:#246660;font-weight:700;letter-spacing:.14em}article{display:grid;grid-template-columns:46% 1fr;gap:4%;align-items:center}svg{width:100%;height:min(68vh,610px);background:#142e3e;border-radius:18px}nav{display:flex;gap:8px}button{cursor:pointer;background:white;border:1px solid #93aaa5;color:inherit;border-radius:2em;font:inherit;padding:.45em 1em}button[aria-pressed=true]{background:#175c54;color:white}h2{font-size:25px;margin:.7em 0 0}p{margin:.45em 0 1em}label{display:flex;justify-content:space-between;align-items:center;margin-top:.8em}input{accent-color:#155e56;font:inherit}input[type=range]{width:100%}input[type=number]{width:6em;padding:.2em .5em;border:1px solid #a2b5b2;border-radius:6px}output,b{font-variant-numeric:tabular-nums}footer{margin-top:1.2em;border-top:1px solid #bfcac7;padding:.8em 0;color:#45616a;font-size:14px}@media(max-width:680px){article{display:block}svg{height:42vh;margin-bottom:10px}}
+</style><main><small>MR FALCON &nbsp; / &nbsp; 04 &nbsp; DRIVE STUDY</small>
+<h1>Can we tighten all four screws?</h1><article><svg id="scene" viewBox="-29 -24 58 88" role="img" aria-label="Pulley side of drive gauge with motor slots, two pulleys, belt and four driver paths"></svg>
+<section><nav><button id="old">Original</button><button id="now">Rotated 45°</button></nav>
+<h2 id="pass" aria-live="polite"></h2><p id="why"></p>
+<label for="slide">Motor adjustment <output id="pos"></output></label><input id="slide" type="range" min="-1" max="1" step=".05" value="0">
+<label for="tool">Driver diameter, mm <input id="tool" type="number" min="1" max="8" step=".1" value="3"></label>
+<label for="od">20T flange diameter, mm <input id="od" type="number" min="14" max="24" step=".1" value="16"></label>
+<p id="belt"></p><button id="reset">Restore nominal</button>
+</section></article>
+<footer>The dashed square shows the motor behind the gauge. Each colored circle represents the tool shaft. The gold line shows the 1.6 mm belt envelope. Both drives use this pattern. Compare with the actual screws and driver before fitting covers. This 2D check excludes the handle, hub depth, wiring and print variation. Adjusting the spacing changes the ideal path length. A 160 mm belt may be slack or too short at the extremes. Use the belt supplier’s tension guidance.</footer></main>
+<script>
+const $=id=>document.getElementById(id),C0=37.83678151,R=60/Math.PI,r=20/Math.PI,a=15.5;
+let rotated=true;
+function draw(){
+ $('old').setAttribute('aria-pressed',!rotated);$('now').setAttribute('aria-pressed',rotated);
+ const d=+$('slide').value,C=C0+d,t=+$('tool').value/2,f=+$('od').value/2;
+ $('pos').textContent=(d>0?'+':'')+d.toFixed(2)+' mm';
+ if(t<.5||t>4||f<7||f>12){$('scene').innerHTML='';$('pass').textContent='Check inputs';$('why').textContent='Use a 1–8 mm driver and 14–24 mm flange.';$('belt').textContent='';return}
+ const s=(R-r)/C,c=Math.sqrt(1-s*s),X=R*c,Y=R*s,x=r*c,y=C+r*s;
+ const points=rotated?[[0,-1],[1,0],[0,1],[-1,0]].map(([u,v])=>[u*a/Math.SQRT2,v*a/Math.SQRT2]):[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[u*a/2,v*a/2]);
+ const circle=(u,v,r,col)=>'<circle cx="'+u+'" cy="'+v+'" r="'+r+'" fill="'+col+'"/>';
+ const slot=(u,v,w)=>'<path d="M'+u+' '+(C0+v-1)+'v2" stroke="#142e3e" stroke-width="'+w+'" stroke-linecap="round"/>';
+ const label=(v,txt)=>'<text x="0" y="'+(v+1.1)+'" font-size="3.6" font-weight="600" text-anchor="middle" fill="white">'+txt+'</text>';
+ let svg='<rect x="-21" y="-15" width="42" height="74" rx="4" fill="#e4e1d7"/><rect x="-14" y="'+(C0-15)+'" width="28" height="30" fill="#becdcf"/><rect x="-10" y="'+(C-10)+'" width="20" height="20" fill="none" stroke="#567481" stroke-width=".35" stroke-dasharray="1" transform="rotate('+(rotated?45:0)+' 0 '+C+')"/>'+slot(0,0,14.4);
+ for(const [u,v] of points)svg+=slot(u,v,2.5);
+ svg+=circle(0,0,21,'#345468')+circle(0,C,f,'#345468')+'<path d="M'+X+' '+Y+' A'+R+' '+R+' 0 1 0 '+(-X)+' '+Y+' L'+(-x)+' '+y+' A'+r+' '+r+' 0 0 0 '+x+' '+y+' Z" fill="none" stroke="#f8c370" stroke-width="1.6"/>'+label(0,'60T')+label(C,'20T');
+ let gaps=[];
+ for(const [u,v] of points){
+ const V=C+v;
+ function segment(k){const dx=k*(x-X),dy=y-Y,h=Math.max(0,Math.min(1,((u-k*X)*dx+(V-Y)*dy)/(dx*dx+dy*dy)));return Math.hypot(u-k*X-dx*h,V-Y-dy*h)-.8}
+ const g=Math.min(Math.hypot(u,V)-21,Math.hypot(u,v)-f,segment(1),segment(-1))-t;
+ gaps.push(g);svg+=circle(u,V,t,g>0?'#18ad93':'#fa6055')+circle(u,V,.28,'white');
+ }
+ $('scene').innerHTML=svg;
+ const n=gaps.filter(g=>g<=0).length,m=Math.min(...gaps);
+ $('pass').textContent=(4-n)+' of 4 paths clear';
+ $('why').textContent=n?'Red marks contact or overlap. The tightest path needs '+(-m).toFixed(2)+' mm more room just to touch.':'At least '+m.toFixed(2)+' mm separates the driver from the pulleys and belt in this view.';
+ const L=2*C*c+Math.PI*(R+r)+2*(R-r)*Math.asin(s);
+ $('belt').textContent=C.toFixed(2)+' mm between shafts  ·  '+L.toFixed(2)+' mm ideal belt path';
+}
+$('old').onclick=()=>{rotated=false;draw()};$('now').onclick=()=>{rotated=true;draw()};$('reset').onclick=()=>{rotated=true;$('tool').value=3;$('od').value=16;$('slide').value=0;draw()};
+for(const k of ['slide','tool','od'])$(k).oninput=draw;draw();
+</script></html>

@@ -1,0 +1,57 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Mr Falcon · First light</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f2eb;color:#213a45;margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}main{width:min(1100px,94%);margin:3vh auto}small{font-size:.77rem;color:#25716e;font-weight:700;letter-spacing:2px}h1{font-size:clamp(30px,4.4vw,54px);letter-spacing:-.05em;margin:6px 0;line-height:1.14}h2{font-size:21px;margin:0 0 10px;letter-spacing:-.03em}nav,aside{display:flex;flex-wrap:wrap;align-items:center;gap:8px}a{color:#195d68;text-underline-offset:4px}nav a{margin-right:12px}section{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin-top:20px}article{padding:21px;background:#fffefa;border-radius:17px;min-width:0}svg{width:100%;display:block}button,select{font:inherit;border:1px solid #abbeb8;color:inherit;padding:9px 12px;border-radius:8px;background:#fff;cursor:pointer}button{background:#215957;color:white;border:0}input{font:inherit;color:inherit;display:block;padding:7px;border:1px solid #a3b6b6;border-radius:7px;max-width:96px;width:100%}table{font-size:15px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}td,th{padding:8px 3px;border-bottom:1px solid #e6e8e4}td:nth-child(4){font-weight:650}td:nth-child(5){text-align:right}tr{break-inside:avoid}th{font-size:13px}#status{background:#edf1ee;padding:10px;border-radius:8px;font-weight:550}.no{color:#a43925}.yes{color:#146457}p{margin:13px 0}.note{font-size:14px}#settings{width:100%;max-width:100%;margin-bottom:10px}#rig{width:100%}strong{font-weight:650}@media(max-width:900px){section{grid-template-columns:1fr}article{padding:13px}table{font-size:14px}}@media print{body{font-size:12px}nav,button{display:none}article{padding:12px}section{grid-template-columns:1fr 1.2fr}input{border:0;padding:3px}h1{font-size:27px}td{font-size:12px}}
+</style><main><small>MR FALCON   /   OPTICS STUDY</small><h1>First light</h1>
+<nav><a href="Trial-grid.svg">Print the trial grid</a><a href="../electrical/Grid.svg">Original strip grid</a><a href="../electrical/desk.html">Beam calculator</a><a href="../build/Toolpaths.html">Inspect the bezel</a></nav>
+<section><article><h2>01 &nbsp; Set up the stand</h2>
+<select aria-label="Optics configuration" id="rig"><option>Trial cartridge · 3° up</option><option>Original strip · 8° up</option></select>
+<p id="position"></p>
+<svg viewBox="0 0 458 224" role="img" aria-label="Lamp side view, measured from vertical turn axis toward notebook. Diagram represents calculated aim, not measured beam.">
+<rect width="458" height="224" fill="#163344" rx="12"/><path d="M35 15V171" stroke="#8bb4ba" stroke-dasharray="4 4"/>
+<path id="beam" fill="#f9ca72" opacity=".25"/><path id="axis" stroke="#ffd882" stroke-width="2" fill="none"/><g id="lamp"><rect x="-27" y="-13" width="54" height="13" rx="4" fill="#9dbbc2"/><rect x="-21" y="-3" width="42" height="6" rx="2" fill="#ffd882"/></g>
+<path d="M16 171H440" stroke="#97bfc0"/><path d="M175 171H385" stroke="#fff8e6" stroke-width="6"/><g font-size="13" text-anchor="middle" fill="#f1faf9"><text x="44" y="192">Pivot</text><text x="175" y="192">140</text><text x="280" y="192">245</text><text x="385" y="192">350</text><text x="280" y="212">Page distance in mm</text></g></svg>
+<p>Use the intact strip on its own controls first. For a comparable reading, isolate light from the intended segment. Keep the rig independent of the head and leave the motors disconnected.</p>
+<p class=note>Print the matching sheet at actual size. Verify the 100 mm bar. Maintain the specified height above the meter sensor, with the sensor facing up. Use a steady background and avoid casting a shadow.</p>
+</article><article><h2>02 &nbsp; Record five readings</h2>
+<label>Test notes<input id="settings" maxlength="180" placeholder="Optic, dimmer setting, temperature, time"></label>
+<table><thead><tr><th>Point</th><th>Off · lx</th><th>On · lx</th><th>Added</th><th>Goal</th></tr></thead><tbody></tbody></table>
+<p id="status" aria-live="polite"></p><aside><button id="save">Save readings as CSV</button><button id="print">Print</button></aside>
+<p class=note>Readings stay in this tab until it closes. Save each run before changing conditions. Repeat when temperatures stabilize. A light-level pass still needs glare, heat, weight and power checks.</p></article></section>
+<article style="margin-top:18px"><h2>03 &nbsp; Inspect the removable cartridge</h2><svg viewBox="0 0 940 285" role="img" aria-label="Dimensioned front view of bezel and enlarged axial section showing light stack, mechanical reference only.">
+<defs><g id="hole"><circle fill="#b99573" r="27.2"/><circle fill="#223f4c" r="14.4"/><path d="M-32 0H32M0 -32V32" stroke="#4e7578" stroke-dasharray="4 3"/></g></defs>
+<g stroke="#213a45" fill="none" stroke-width="1.4"><rect x="38" y="86" width="392" height="112" rx="16" fill="#ecdac1"/><rect x="118" y="110" width="232" height="64" fill="#ffd782"/><rect x="103.6" y="99.6" width="260.8" height="84.8" stroke-dasharray="6 4"/><use href="#hole" x="70.8" y="142"/><use href="#hole" x="397.2" y="142"/>
+<path d="M38 79V31M430 79V31M38 42H430M71 174V238M397 174V238M71 226H397M435 86H462M435 198H462M452 86V198"/>
+<path fill="#86a8b4" d="M514 58h190v20H514z"/><rect x="548" y="78" width="122" height="66" fill="#4c7d77"/><rect x="535" y="144" width="148" height="40" fill="#ffd782"/><path fill="#ecdac1" d="M514 78h18v106h10v13h-28zM704 78h-18v106h-10v13h28z"/>
+<path d="M616 68h113M616 110h113M616 165h113M697 191l32 21M609 200v36m-9-10 9 10 9-10"/></g>
+<g fill="#213a45" font-size="16"><g text-anchor="middle"><text x="234" y="30">49 mm</text><text x="234" y="148">29 × 8 opening</text><text x="234" y="249">40.8 mm centers</text><text x="234" y="273">Two M3 × 12 screws from below</text><text x="472" y="148">14</text><text x="609" y="28">Section</text><text x="609" y="264">Light out</text></g><text x="736" y="73">1.5 mm spreader</text><text x="736" y="115">5 mm module space</text><text x="736" y="170">3 mm window</text><text x="736" y="218">1 mm lip</text></g></svg>
+<p class=note>Section enlarged vertically. The module is a space reservation. Dry-fit with a dummy block. Check for rattling, lens pressure and cable trapping before installing real optics.</p></article></main>
+<script>
+const $=id=>document.getElementById(id),names=['Center','Near left','Near right','Far left','Far right'];
+const runs=[[],[]];let slot=0;
+function assess(){
+ let done=0,low=[];
+ const rows=names.map((n,i)=>{
+ const a=$('a'+i),b=$('b'+i),t=i?150:300,v=$('v'+i),valid=[a,b].every(e=>Number.isFinite(e.valueAsNumber)&&e.checkValidity()),delta=valid?Math.round((b.valueAsNumber-a.valueAsNumber)*10)/10:'';
+ v.textContent=valid?delta:'—';v.className=valid?delta<t?'no':'yes':'';
+ if(valid){done++;if(delta<t)low.push(n)}
+ return [n,a.value,b.value,delta,t,valid?delta<t?'low':'pass':'pending']
+ });
+ $('status').textContent=low.length?'Below target · '+low.join(', ')+(done<5?' · '+(5-done)+' pending':''):done===5?'All five light targets met. Check glare and heat next.':done+' / 5 measured · Enter both values for each point.';
+ return rows
+}
+function render(){
+ runs[slot]=[...document.querySelectorAll('input')].map(e=>e.value);slot=$('rig').selectedIndex;
+ document.querySelectorAll('input').forEach((e,i)=>e.value=runs[slot][i]||'');
+ let [d,h,angle,hit]=slot?[95,134,42,215]:[92,127.4,55,274];
+ $('position').textContent='Set the window center '+d+' mm forward of the pivot and '+h+' mm above the sensor. Aim '+angle+'° forward from straight down.';
+ $('lamp').setAttribute('transform','translate('+(35+d)+' '+(171-h)+') rotate(-'+angle+')');
+ $('axis').setAttribute('d','M'+(35+d)+' '+(171-h)+'L'+(35+hit)+' 171');$('beam').setAttribute('d','M'+(35+d)+' '+(171-h)+'L175 171H385Z');assess()
+}
+document.querySelector('tbody').innerHTML=names.map((n,i)=>'<tr><td>'+n+'</td>'+['a','b'].map(j=>'<td><input type=number min=0 max=999999 step=any aria-label="'+n+(j==='a'?' off':' on')+'" id="'+j+i+'"></td>').join('')+'<td id=v'+i+'></td><td>'+(i?150:300)+'</td></tr>').join('');
+document.querySelector('tbody').oninput=assess;$('rig').onchange=render;$('print').onclick=()=>window.print();render();
+$('save').onclick=()=>{
+ const note=$('settings').value.replace(/^([\s=+@-])/,"'$1").replaceAll('"','""');
+ const body='Setup,Notes,Point,Off lx,On lx,Added lx,Target lx,Status\r\n'+assess().map(r=>[$('rig').selectedOptions[0].textContent,'"'+note+'"',...r].join(',')).join('\r\n');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([body],{type:'text/csv'}));link.download='Falcon-'+(slot?'strip':'trial')+'-'+Date.now()+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+</script></html>

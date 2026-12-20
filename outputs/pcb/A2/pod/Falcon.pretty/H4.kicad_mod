@@ -1,0 +1,6 @@
+(footprint "H4" (version 20221018) (generator falcon) (layer "F.Cu") (attr through_hole board_only)
+(fp_rect (start -3.10000 -3.10000) (end 3.10000 3.10000) (layer "F.CrtYd") (width 0.05) (fill none))
+(fp_text reference "H4" (at 0 -1.6) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.13))))
+(fp_text value "NPTH M2.5 nylon" (at 0 0) (layer "F.Fab") hide (effects (font (size 0.75 0.75) (thickness 0.13))))
+(pad "" np_thru_hole circle (at 0 0) (size 2.8 2.8) (drill 2.8) (layers "*.Cu" "*.Mask"))
+)

@@ -1,0 +1,7 @@
+set -e
+zsh compile >compile.txt
+clang++ -std=c++17 -Ipod/src faults.cpp -o ../../../work/a2f && ../../../work/a2f >tests.txt
+clang++ -std=c++17 exercise.cpp -o ../../../work/a2x && ../../../work/a2x >>tests.txt
+cat tests.txt
+clang++ -std=c++17 health_test.cpp -o ../../../work/a2h
+../../../work/a2h >>tests.txt

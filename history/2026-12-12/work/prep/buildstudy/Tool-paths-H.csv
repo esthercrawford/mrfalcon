@@ -1,0 +1,40 @@
+Feature,X,Y,Z,axis X,axis Y,axis Z,shank diameter mm,Possible obstructions in assembled pose. Excludes handle. Verify in Onshape.
+Deck to tray,-32,-19,49.8,0,0,1,4.0,02_upper_bearing
+Deck to tray,-32,39,49.8,0,0,1,4.0,02_upper_bearing / Chest - rear access / Blue collar / Head - service cover
+Cap to deck,-32,-8,56.8,0,0,1,4.0,REF_Cheek_M3_-1-1
+Cap to deck,-32,26,56.8,0,0,1,4.0,Chest - rear access
+Cheek,-32.8,-10,101,-1,0,0,4.0,Chest - front / Blue collar
+Cheek,-32.8,10,101,-1,0,0,4.0,Chest - front / Chest - rear access / Blue collar
+Yaw motor,-7.75,30.087,46.2,0,0,1,3,02_upper_bearing / REF_Y_belt-1
+Pitch motor,29.2,-4.913,192.75,1,0,0,3,REF_P_belt-1 / Face - crown mount / Head - service cover / R Ear
+LCD,-3.217,-67.605,201.5,0.342,0.94,0,4.0,11_motor_cheek / 20_pitch_clamp
+Yaw motor,-7.75,45.587,46.2,0,0,1,3,Chest - rear access / Blue collar
+Pitch motor,29.2,10.587,192.75,1,0,0,3,Head - service cover
+LCD,-45.879,-52.077,201.5,0.342,0.94,0,4.0,12_idler_cheek
+Rear cover,-54,4.95,170,0,1,0,5,No screen hits
+Rear cover,-54,4.95,207,0,1,0,5,No screen hits
+Chest to tray,-26,-22,0.1,0,0,-1,5,No screen hits
+Chest to tray,-26,47,0.1,0,0,-1,5,No screen hits
+Crown,-10,-29,234.8,0,0,1,5,Tuft 1
+Pitch clamp proposed,-9,-43,172,0,0,-1,4.0,Chest - front / Blue collar / REF Lens
+Deck to tray,32,-19,49.8,0,0,1,4.0,02_upper_bearing
+Deck to tray,32,39,49.8,0,0,1,4.0,02_upper_bearing / Chest - rear access / Blue collar / Head - service cover
+Cap to deck,32,-8,56.8,0,0,1,4.0,REF_Cheek_M3_1-1
+Cap to deck,32,26,56.8,0,0,1,4.0,Chest - rear access
+Cheek,32.8,-10,101,1,0,0,4.0,Chest - front / Blue collar
+Cheek,32.8,10,101,1,0,0,4.0,Chest - front / Chest - rear access / Blue collar
+Yaw motor,7.75,30.087,46.2,0,0,1,3,02_upper_bearing / REF_Y_belt1
+Pitch motor,29.2,-4.913,177.25,1,0,0,3,REF_P_belt1 / Face - crown mount / Head - service cover / R Ear
+LCD,3.217,-67.605,201.5,-0.342,0.94,0,4.0,12_idler_cheek / 20_pitch_clamp
+Yaw motor,7.75,45.587,46.2,0,0,1,3,Chest - rear access / Blue collar
+Pitch motor,29.2,10.587,177.25,1,0,0,3,Head - service cover
+LCD,45.879,-52.077,201.5,-0.342,0.94,0,4.0,REF_P_60T / 11_motor_cheek / REF_P_belt-1
+Rear cover,54,4.95,170,0,1,0,5,No screen hits
+Rear cover,54,4.95,207,0,1,0,5,No screen hits
+Chest to tray,26,-22,0.1,0,0,-1,5,No screen hits
+Chest to tray,26,47,0.1,0,0,-1,5,No screen hits
+Crown,10,-29,234.8,0,0,1,5,Tuft 1
+Pitch clamp proposed,9,-43,172,0,0,-1,4.0,Chest - front / Blue collar / REF Lens
+Yaw clamp proposed,-11,-10,89,-1,0,0,4.0,Chest - front
+Yaw stop proposed,0,32,66,0,0,-1,4.0,01_tray / REF_Y_motor / REF_Y_20T
+Pitch stop proposed,-33,-35,205,-1,0,0,4.0,Face - crown mount / L Ear

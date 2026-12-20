@@ -1,0 +1,80 @@
+from xml.sax.saxutils import escape
+from pathlib import Path
+s=['''<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1070" viewBox="0 0 1320 1070" role="img" aria-labelledby="ttl desc">
+<title id="ttl">Mr Falcon · wiring and service breaks</title>
+<desc id="desc">Proposed lamp-side wall feed, isolated optional laptop connection and independent motor bench power with controller port groups and eleven head conductors.</desc>
+<rect width="1320" height="1070" fill="#f6f4ee"/>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#243347}.h{font-size:34px;font-weight:600}.zone{font-size:16px;font-weight:600;letter-spacing:1.6px}.t{font-size:18px;font-weight:600}.n{font-size:16px;fill:#415266}.s{font-size:15px;fill:#526278}</style>''']
+colors=['#a44232','#1b6287','#336d54','#636f7c']
+for i,c in enumerate(colors):
+ s.append(f'<defs><marker id="tip{i}" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 0 1 L 11 6 L 0 11 Z" fill="{c}"/></marker></defs>')
+for i,c in enumerate(colors):
+ s.append(f'<defs><marker id="start{i}" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="1" refY="6" orient="auto"><path d="M 11 1 L 0 6 L 11 11 Z" fill="{c}"/></marker></defs>')
+def box(x,y,w,h,fill='#fff',stroke='#cad1d3',r=12):
+ s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}"/>')
+def text(x,y,l,style='n',anchor='start',c=''):
+ s.append(f'<text x="{x}" y="{y}" class="{style}" text-anchor="{anchor}" style="fill:{c or "#243347"}">{escape(l)}</text>')
+def block(x,y,w,h,lines,fill='#fff'):
+ box(x,y,w,h,fill)
+ for i,l in enumerate(lines):text(x+w/2,y+(h-24*(len(lines)-1))/2+6+i*24,l,'t' if not i else 'n','middle')
+def line(pts,c=1,dub=False,arrow=True):
+ mark=(f'marker-end="url(#tip{c})"' if arrow else '')+(f' marker-start="url(#start{c})"' if dub else '')
+ s.append(f'<polyline points="{" ".join(f"{x},{y}" for x,y in pts)}" fill="none" stroke="{colors[c]}" stroke-width="2.6" stroke-linejoin="round" {mark}/>')
+text(44,52,'Mr Falcon    /    Wiring and service breaks','h')
+text(44,84,'Revision I   •   Functional diagram   •   Verify actual board labels and protection before connecting power.','n')
+for x,c,t in [(760,0,'DC power'),(916,1,'Data / logic'),(1092,2,'Motor phases')]:
+ line([(x,44),(x+34,44)],c);text(x+43,49,t,'s',c=colors[c])
+box(27,108,1266,477,'#e7edf0','#e7edf0',18)
+text(48,141,'01    WALL LAMP    /    ONBOARD USB PORTS EMPTY','zone')
+text(1265,141,'Head plugs    •    11 conductors through both joints','n','end')
+block(48,167,190,78,['Wall USB-C','Verify 5 V'])
+block(286,167,234,78,['Sink + protection','Verify all profiles'])
+block(590,167,215,78,['Lamp switch L0','Off bias at reset'])
+block(1052,167,213,78,['Strip or rig','H3   •   2 wires'])
+block(48,329,190,78,['Tag T1','Dry NO to GND'])
+block(286,307,234,122,['ESP32-S3','P1   •   5 V input','UART0 USB empty'],'#fef7e5')
+block(590,307,215,122,['Shared display bus','H1   •   5 wires','H2   •   4 wires'])
+block(1052,307,213,122,['Head splitter','L + R displays','Separate CS'])
+block(590,479,215,75,['Display regulator','3.3 V proposed'])
+block(1052,479,213,75,['Both screens','Check backlights'])
+line([(238,206),(286,206)],0);line([(520,206),(590,206)],0);line([(805,206),(1052,206)],0)
+text(928,193,'5 V and switched return','s','middle')
+line([(403,245),(403,307)],0)
+line([(552,206),(552,517),(590,517)],0)
+s.append('<circle cx="552" cy="206" r="4" fill="#a44232"/>')
+for mark in [276,337]: s.append(f'<rect x="546" y="{mark-4}" width="12" height="8" fill="#e7edf0"/>')
+line([(238,368),(286,368)]);line([(520,337),(590,337)])
+line([(456,307),(456,276),(682,276),(682,245)])
+text(618,268,'GPIO4 PWM','s','middle')
+line([(805,366),(1052,366)])
+text(930,345,'SCK · MOSI · D/C · RST','s','middle');text(930,390,'L_CS · R_CS · returns','s','middle')
+line([(805,516),(1052,516)],0)
+text(930,504,'Via H2.1 and H2.2','s','middle')
+line([(1158,429),(1158,479)])
+text(48,460,'H1 uses GPIO12, 11, 9 and 13 plus the clock return.','n')
+text(48,488,'H2 carries GPIO10, 14, display power and return.','n')
+text(48,516,'H3 keeps lamp current out of signal returns.','n')
+text(48,544,'Tag input uses GPIO5. Number both halves.','n')
+box(27,604,1266,148,'#e8eee9','#e8eee9',18)
+text(48,636,'02    OPTIONAL LAPTOP LINK    /    SEPARATE HARDWARE AND FIRMWARE','zone')
+block(48,650,190,76,['Laptop','USB'])
+block(286,650,234,76,['USB to UART','3.3 V logic'])
+block(590,650,215,76,['Data isolator','Two local supplies'])
+block(1052,650,213,76,['ESP32-S3','UART1   •   U1'])
+for a,b in [(238,286),(520,590),(805,1052)]:line([(a,688),(b,688)],1,True)
+text(930,672,'TX17  /  RX18','s','middle')
+text(930,715,'No supply bridge','s','middle')
+box(27,770,1266,240,'#f1e6df','#f1e6df',18)
+text(48,803,'03    MOTION BENCH    /    KEEP DISCONNECTED UNTIL RELEASE','zone')
+block(48,829,190,78,['Separate VM','Current limited'])
+block(286,829,234,78,['Protection + cutoff','Accessible switch'])
+block(590,829,215,78,['Two TMC2209s','VM bypass each'])
+block(1052,829,213,78,['MY + MP','4 wires per motor'])
+line([(238,868),(286,868)],0);line([(520,868),(590,868)],0);line([(805,868),(1052,868)],2)
+text(930,853,'One pair per winding','s','middle')
+text(930,892,'Only MP crosses yaw','s','middle')
+text(48,939,'Controller → drivers     •     STEP / DIR   6 / 7 yaw, 15 / 16 pitch     •     GPIO8 enable with independent hardware inhibit     •     3.3 V VCC_IO','n')
+text(48,966,'Home inputs   HY GPIO1 and HP GPIO2     •     HP adds two conductors through yaw when mounted on the yoke.','n')
+text(48,993,'Check motor current and carrier settings before enabling. Support the head whenever power or holding torque could be lost.','n',c=colors[0])
+text(45,1042,'Returns and bypass details are simplified. Use wiring.csv for logical endpoints and README.md for release conditions.','n')
+Path('wiring.svg').write_text('\n'.join(s)+'\n</svg>\n')

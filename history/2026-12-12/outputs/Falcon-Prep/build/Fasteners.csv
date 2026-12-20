@@ -1,0 +1,14 @@
+Joint,Qty,Under-head target,From,Entry plane mm,Free stack to thread mm,Nominal purchase mm,Nominal pilot reserve mm,Inspect before final fit
+Yaw motor to deck,4,M2x5,Top,Recess floor Z44.4,2.4,2.6,Measure motor,Measure thread and bottom depth. Fastener proxy is head only. Install before pulley.
+Pitch motor to right cheek,4,M2x5,Right,Recess floor X27.4,2.4,2.6,Measure motor,Test all four holes and dry-fit with a reliable grip on the motor body. Install before pulley.
+Deck to tray posts,4,M3x12,Top,Z47,5,7,7,Four posts at X±32 Y−19/39. Fasten before upper plate.
+Upper bearing plate to deck,4,M3x12,Top,Z54,7,5,Through,Ø7 well through Z74 means a 20 mm recess. Need straight bit and slim socket head. Test break-through and bearing seating.
+Cheeks to yaw clamp,4,M3x12,Sides,X±30,5,7,6,At Z101 Y±10. Check parallelism before full torque.
+Tray to chest,4,M3x12,Underside,Z3.5,4,8,Through lug,At X±22 Y−22/47. Check head below desk plane risk. Verify underside gap after tightening.
+LCD straps to face,4,M3x8,Inside face,Strap outer surface,3,5,0.9 on gauge,Gauge only. Test effective tapped depth in actual face. Verify free glass and flex at both ends.
+Rear cover to face,4,M3x16,Rear,Y2.15,6.4,9.6,4.2,Includes 0.4 seam. Verify separation control and use fitted shim lands to avoid closing seam under torque.
+Crown to bridge and pitch clamp,2,M3x16,Top,Z232,9.4,6.6,5,Two access wells X±10 Y−29. Test driver before tuft placement.
+Pitch clamp pinch,2,M3x16,Underside,Z175,11,5,6.5,Ø3.5 clearance cutter through Z186 before pilot so effective thread starts 186. Count only 5 mm as engaged. Check clamping by witness mark.
+Yaw clamp pinch,1,M3x16,Left,X−8,9,7,5,Clearance cutter through X1 leaves effective 7 mm purchase. Below left cheek.
+Pitch stop,1,M3x16,Left,X−30,0,5,Through,Projects 11 mm inside. Stop shank must enter clamp window without touching end wall. Use no stop as a homing method.
+Yaw stop,1,M3x16,Underside,Z69,0,5,Through,Projects 11 mm above bearing plate. Fit this before the plate. Confirm contact overlap and pulley clearance.

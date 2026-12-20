@@ -1,0 +1,27 @@
+Interface,Nominal mm,Illustrative worst case mm,Screen calculation or pending inputs,What to do with actual parts
+625 seat diametral gap,0.20,0.03 to 0.37,16.20 ±0.15 minus 16.00 ±0.02,Select from printed samples. Verify alignment and separate axial restraint. Reject creep or rock.
+5 mm split clamp diametral gap,0.05,-0.12 to 0.22,5.05 ±0.15 minus 5.00 ±0.02,Fit by orientation. Check slip under representative torque. Never wedge bearing with force.
+Rod inside 625 bore,0,Unknown,5.00 minus 5.00 nominal. Supplier fits required,Measure rod and bearing individually. Deburr and reject shafts that bind or rock.
+Axial bearing retention,0,Unknown,Collars modeled flush to faces. Combined width and axial float unknown,Check shields clear. Verify runout and endplay. Prefer measured spacers to preload through the shields.
+M3 through clearance radial,0.25,-0.125,(3.50 − 0.15 − 3.00) / 2 − 0.30 center mismatch,Check all hole patterns on assembled mates. Resolve location interference before applying torque.
+Crown M3 clearance radial,0.30,-0.075,(3.60 − 0.15 − 3.00) / 2 − 0.30 center mismatch,Confirm X±10 fasteners engage freely through both layers before tightening.
+Tray head to desk,0.50,-0.25,3.50 seat height minus 3 head minus 0.15 height error minus 0.10 screw variation minus 0.50 local warp,Fit matched pads. Check every corner and screw against a flat plate under load.
+Tray post to new front rib,0.80,0.20,32 minus 4.5 minus 22 minus 4.7. Deduct 0.30 registration plus 0.30 surface error,Confirm both halves slide on with no scraping and pad access remains clear.
+Tray Ø7 well to Ø5.6 head radial,0.70,0.225,0.70 minus 0.075 diameter budget minus 0.05 head radius variation minus 0.30 center mismatch minus 0.05 coating,Measure actual head and tool clearance. Leave bores bare.
+Yaw plate screw engagement,5.00,4.50 to 5.50,12 ±0.20 under head minus 7 ±0.30 free stack,Check protrusion under deck. Verify tools reach through 20 mm well before assembly.
+Tray to shell engagement,8.00,7.50 to 8.50,12 ±0.20 minus 4 ±0.30 reduced floor,Verify accessible lug length. No visible breakthrough into wiring.
+Cheek and deck engagement,7.00,6.65 to 7.35,12 ±0.20 minus 5 ±0.15,Check pilot depths and screw head fouling before assembling belts.
+Motor screw engagement,2.60,2.25 to 2.95,5 ±0.20 minus 2.4 ±0.15 floor,Verify against measured usable tapped depth and minimum stated by manufacturer. Check washer thickness if used.
+Yaw pinch effective engagement,7.00,6.50 to 7.50,16 ±0.20 minus 9 ±0.30 through clearance including split,Test assembled clamp grip with realistic loads. Recheck after settling.
+Pitch pinch effective engagement,5.00,4.50 to 5.50,16 ±0.20 minus 11 ±0.30 through clearance including split,Use temporary alignment fixture. Confirm preload does not crack split or contact web pocket.
+Stop protrusion,11.00,10.65 to 11.35,16 ±0.20 minus 5 ±0.15 cheek or plate,Check motion by hand. Check lock and load rating independently.
+Yaw stop engagement into tongue,3.00,Unverified,85 pin end minus 82 tongue lower edge,Measure tongue height after locating yaw clamp and squaring it to yaw axis.
+Rear cover effective engagement,9.60,8.95 to 10.25,16 ±0.20 minus 6 ±0.15 lug minus 0.4 ±0.30 split,Fit measured shim lands. Do not pull shell seam closed with fasteners.
+Crown effective engagement,6.60,5.95 to 7.25,16 ±0.20 minus 5 ±0.15 bridge minus 4.4 ±0.30 crown,Measure from shoulder and inspect well for trapped support.
+Eyes strap engagement,5.00,4.65 to 5.35,8 ±0.20 minus 3 ±0.15 strap,Compare with measured tapped depth before placing screen.
+Test seat blind hole reserve,0.90,0.40 before runout,5.9 nominal less 0.15 hole error minus 5.35 maximum screw reach,Insufficient if tap runout or debris consumes reserve. Select shorter engagement or revise pilot after test.
+LCD radial clearance,0.45,0.275,(38.90 − 0.15 − 38.00 − 0.20) / 2,Check actual tab and component protrusion. Do not force ribbon or glass.
+LCD rear pad space,0.80,0.30 to 1.30,4.0 ±0.30 seat-to-strap gap minus 3.20 ±0.20 board envelope,Select insulating pad only after checking safe lands with the actual board.
+LCD pad outer edge to PCB,0.205,-0.245 before part variation,19 minus square root of 16.5 squared plus 9 squared then subtract 0.45 board float,Pad footprint can cross edge or land over unsupported glass. Verify contact pattern and move pad in CAD if needed.
+Eye assemblies at closest approach,1.172,-0.028 if both entire envelopes shift,1.172 − 2 × (0.45 radial shift + 0.15 locating error),Conservative envelope. Identify actual closest pair and verify both assembled clear.
+Chest and head split gap,0.40,0.00,0.40 minus two 0.15 edge errors minus two 0.05 coating layers,Leave mating edges unpainted. Check on flat plate and fit measured hard stops.
