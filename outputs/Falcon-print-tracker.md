@@ -1,6 +1,6 @@
 # Mr. Falcon • Print and assembly tracker
 
-Updated Dec 20, 2026 at 14:18 Pacific from Bambu Studio Print History and the P1S Device screen. This is a snapshot. A successful job counts the pieces on its plate. A broken, lost or unusable piece needs a separate adjustment.
+Updated Dec 22 from the bench record, Print History and Device. A successful plate counts all its pieces. Record losses separately. Historical entries below retain their original dates.
 
 ## Enclosure finish • design requirement
 
@@ -10,9 +10,9 @@ Compare orientations and use [Bambu Studio variable layer height](https://csm.bb
 
 For all exterior components, prioritize continuous curves and smooth finish over speed and weight savings. Align part lines along natural boundaries, keep visible gaps even, and check seams in preview. Remove excess internal material where finish, fit and strength permit.
 
-### Curved eye sample only · prepared, unsent
+### Curved eye samples · finished
 
-[Editable project](face/finish/Falcon-Eye-Light-PLA.3mf) · Sliced plate. One revision I right eye cutaway, face up, P1S 0.4 mm Bambu PLA Basic textured PEI. Adaptive 0.08–0.12 mm after first layer, rear seam, 45 mm/s outer walls, 40 mm/s monotonic top lines. Two walls and 6% gyroid preserve CAD dimensions. Estimated 1 h 42 min and 26.75 g total versus 29.32 g draft. Supersedes draft-slice. Check Studio PLA bed heat advisory before printing. No physical finish or fit result yet.
+[Editable project](face/finish/Falcon-Eye-Light-PLA.3mf) · Sliced plate. One revision I right eye cutaway, face up, P1S 0.4 mm Bambu PLA Basic textured PEI. Adaptive 0.08–0.12 mm after first layer, rear seam, 45 mm/s outer walls, 40 mm/s monotonic top lines. Two walls and 6% gyroid preserve CAD dimensions. Estimated 1 h 42 min and 26.75 g total versus 29.32 g draft. Supersedes draft-slice. Check Studio PLA bed heat advisory before printing. Original sample fit, post broke at the base. R2 had edge damage but the reinforced posts passed the strap trial. Both are samples.
 
 ## Photo check
 
@@ -23,9 +23,9 @@ Bracket identification • The bench photo shows one 12 with a bearing and cap o
 
 ## PETG inventory check · Dec 20
 
-Revision I lists 10 PETG pieces. Adding the two later caps gives 12 required pieces. Successful plates cover eight distinct pieces (01, 10–14, 20, 21), plus one usable LCD strap. One strap broke after printing. 02 and one replacement are in progress together. 03 A1 is sliced for a physical fit check, unsent. Check 02 against the bearing outer diameter and thickness. All remaining exterior parts in the list use PLA.
+Revision I lists 10 PETG pieces. Adding the two later caps gives 12 required pieces. Successful jobs cover 01, 02, 03 A1, 10–14, 20, 21 and two straps after the replacement. Check strap condition and 03 fit. All remaining exterior parts in the list use PLA.
 
-**Submitted to P1S, in progress** · [02 plus one replacement strap](part02/Falcon-02-Plus-One-Strap-PETG.3mf) · P1S slice · 25.05 g PETG, 1 h 5 min 10 s, 135 layers. Same bed heat advisory. Both straps share the same local CAD dimensions and hole locations. Use this combined file once. It supersedes the solo 02 slice.
+**Finished 135/135** · [02 plus one replacement strap](part02/Falcon-02-Plus-One-Strap-PETG.3mf) · P1S slice · 25.05 g PETG, 1 h 5 min 10 s, 135 layers. Same bed heat advisory. Both straps share the same local CAD dimensions and hole locations. Combined file already printed. It supersedes the solo 02 slice.
 
 ## Next assembly
 
@@ -34,8 +34,8 @@ Revision I lists 10 PETG pieces. Adding the two later caps gives 12 required pie
 | Part | Purpose | Need | Successful plate copies | In progress | Decision |
 |---|---|---:|---:|---:|---|
 | [01](part01/Falcon-01-Tray-PETG.3mf) | Base tray | 1 | 1 | 0 | FalconDrive.fs, posts up. Check flatness and post alignment after cooling. The older 01-PETG sample plate contains gauges only. |
-| [02](part02/Falcon-02-Upper-Bearing-PETG.3mf) | Upper bearing plate | 1 | 0 | 1 | Superseded solo slice Dec 20. FalconDrive v28–45, posts up, 16.2 mm through seat as specified. Verify physical bearing retention during dry fit. P1S Generic PETG, textured PEI, 0.4 nozzle, 135 layers, 24.14 g, 1 h 2 min 58 s. Studio bed heat advisory at 70 °C as on straps. |
-| [03](part03/Falcon-03-Yaw-A1-PETG.3mf) | Yaw deck | 1 | 0 | 0 | A1 slice unsent. One fit candidate, 26.42 g PETG, 1 h 2 min 39 s. [Clearance checks](part03/README.md). Verify dry fit before counting as usable. |
+| [02](part02/Falcon-02-Upper-Bearing-PETG.3mf) | Upper bearing plate | 1 | 1 | 0 | 02 plus one strap finished 135/135. Bearing fitted. |
+| [03](part03/Falcon-03-Yaw-A1-PETG.3mf) | Yaw deck | 1 | 1 | 0 | A1 finished. One fit candidate, 26.42 g PETG, 1 h 2 min 39 s. [Clearance checks](part03/README.md). Verify dry fit before counting as usable. |
 | [10](part10/README.md) | Yaw clamp that joins the brackets | 1 | 1 | 0 | Dry-fit with 11 and 12 |
 | [11](part11/11-Motor.stl) | Motor bracket | 1 | 1 | 0 | Use existing |
 | 12 | Opposite bracket | 1 | 2 | 0 | One potential spare |
@@ -43,9 +43,15 @@ Revision I lists 10 PETG pieces. Adding the two later caps gives 12 required pie
 | [14](part11/14-Cap.stl) | Sliding cap for 11 | 1 | 1 | 0 | Use existing |
 | 20 | Pitch clamp | 1 | 1 | 0 | Dry-fit with 21 |
 | 21 | Head bridge | 1 | 1 | 0 | Pilot centers match 20 mm head screw spacing | 
-| [Face](face/Falcon-Face-PLA.stl) | PLA front with crown mount | 1 | 0 | 0 | Validate eye and support removal first |
+| Face R3B | Cream PLA | 1 | 1 | 0 | R3 canceled after lift. R3B finished 1189/1189. Eye samples and broken sample posts excluded. |
 | [Back](face/Falcon-Back-PLA.stl) | PLA service cover | 1 | 0 | 0 | Trial split plane down |
-| LCD straps | Left and right PETG | 2 | 2 | 1 | One broken, one usable. Replacement included with 02. [One of each](face/Falcon-LCD-Straps-PETG.3mf) submitted together. The Dec 18 PLA-profile strap is a test piece. Paired slice has 15 layers, 1.93 g, 12 min 18 s. Same Generic PETG profile as 01. Observe Studio bed heat advisory. |
+| v463/478 | Cream forelegs | 2 | 2 | 0 | Dec 22 Falcon-Forelegs-I-PLA finished 738/738. 25.36 g total, one left and one right. Reuse for H1. |
+| v455/470 | Cream haunches | 2 | 0 | 0 | Revision I solo and pair slices retired unsent. H1 on hold. |
+| v459/474, v467/482 | Ivory hind and front paws | 4 | 0 | 0 | H1, two of each. Await trial. |
+| v443/445 | Chest | 2 | 0 | 0 | H1 rear and front. Hold for fit, access and A3 packaging. |
+
+[H1 attachment changes](mounts/) • No new print submitted. The receiver and socket gauges are unprinted samples, excluded from the counts.
+| LCD straps | PETG | 2 | 3 | 0 | One broken, replacement printed with 02. Inspect both before use. |
 
 The Dec 18 Eyes-Grip plate contained one sample eye seat, one test strap and one grip gauge with a PLA Basic profile. The Bezel plate was a separate optical sample. Neither is a finished face. The [curved eye cutaway](face/README.md) is a new unsent test section from the actual face. No additional prototype seat is needed.
 
@@ -57,7 +63,7 @@ Times are Bambu job timestamps. Count a plate once for each part it contains.
 
 | Date and time | Bambu job | Contents | Result |
 |---|---|---|---|
-| Dec 20, ~14:18 submission | Falcon-02-Plus-One-Strap-PETG | 02 × 1 and replacement LCD strap × 1 | Studio sent 100%, P1S downloading. Completion pending. |
+| Dec 20, ~14:18 submission | Falcon-02-Plus-One-Strap-PETG | 02 × 1 and replacement LCD strap × 1 | Finished 135/135. |
 | Dec 20, ~13:55 submission | Falcon-LCD-Straps-PETG | Left × 1 and right × 1 | Device finished 15/15. The builder reported one broken after printing, leaving one usable. |
 | Dec 20, 12:08 | Falcon-01-Tray-PETG | 01 × 1 | Device shows Finished at 100%, 197/197. Plate cleared before straps. History still starts at Dec 19. 197 layers, 37.72 g PETG, 1 h 34 min estimate. |
 | Dec 19, 19:34 | Falcon-20-21-PETG | 20 × 1 and 21 × 1 | Success, 170/170 layers, collected Dec 20 |

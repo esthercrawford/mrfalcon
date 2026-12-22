@@ -1,0 +1,16 @@
+# Mr. Falcon change record
+
+For each revision, record the reason, affected parts, dependencies, old files to retire, reusable stock, tests and remaining release conditions. Link the merged PR. A merge records a design decision. Physical test results and print counts belong in the [tracker](outputs/Falcon-print-tracker.md).
+
+## 2026-12-22 · H1 · Hidden limb mounts · [PR #1](https://github.com/esthercrawford/mrfalcon/pull/1)
+
+The original cosmetic shapes had no fasteners. [H1 geometry, fit checks and assembly order](outputs/mounts/) add direct attachments for all four paws and both haunches. Keep the existing smooth cream forelegs. Their original paw recess trapped the leg on the way in. The new socket allows an angled approach.
+
+| Change | Affected parts | Consequence |
+|---|---|---|
+| Front shell bonding ports and pin seats | v445, v463/478, v467/482 | Reuse both legs. Replace the paw and front shell designs together. Dry-fit before bonding. |
+| Removable paired pins | v455/470 to v443, v459/474 to v445 | Retire both old haunch plates unprinted. Remove hind paws before haunches. Keep the split clear. |
+| Hardware and packaging | Ten 3 × 8 mm pins, eight soft sleeves, adhesive, A3 internals | Test retention and verify access and internal clearances before release. No hardware ordered here. |
+| Print records | 02, 03, straps, face and forelegs | Reconcile successful jobs, one broken strap and canceled face job. Keep sample pieces out of production counts. |
+
+The archived revision I assembly and its exploded views still show the old interfaces. The H1 files take precedence for these eight parts. Recheck them if the chest contour, split plane, base rails, electronics envelope or paw placement changes.

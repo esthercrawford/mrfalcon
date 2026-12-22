@@ -1,0 +1,31 @@
+L leg-paw 0.0 0
+L haunch-rear 0.0 0
+L haunch-front 0.0 0
+L hind-haunch 0.0 0
+L hind-front 0.0 0
+L hind-rear 0.0 0
+L hind-forepaw 0.0 0
+L hind-leg 0.0 0
+L paw-front 0.0 0
+L leg-front 0.0 0
+R leg-paw 0.0 0
+R haunch-rear 0.0 0
+R haunch-front 0.0 0
+R hind-haunch 0.0 0
+R hind-front 0.0 0
+R hind-rear 0.0 0
+R hind-forepaw 0.0 0
+R hind-leg 0.0 0
+R paw-front 0.0 0
+R leg-front 0.0 0
+L haunch 42 28 cap mm 3.47
+L haunch 51 56 cap mm 8.8
+L hind -23 13 cap mm 12.45
+L hind -11 13 cap mm 8.99
+R haunch 42 28 cap mm 3.47
+R haunch 51 56 cap mm 8.8
+R hind -23 13 cap mm 12.45
+R hind -11 13 cap mm 8.99
+PASS
+L forepaw pin path and blind seat pass
+R forepaw pin path and blind seat pass

@@ -6,6 +6,8 @@ A desk lamp with two animated eyes, a belt-driven nod and a planned second axis 
 
 ## Where to start
 
+[Design changes and affected parts](CHANGELOG.md) · [H1 hidden attachments](outputs/mounts/)
+
 | Task | Files |
 |---|---|
 | Explore the mechanism | [Interactive assembly](history/2026-12-12/outputs/Falcon-Prep/Explore.html) · [Assembly sequence](history/2026-12-12/outputs/Falcon-Prep/build/Build.md) |
