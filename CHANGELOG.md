@@ -10,7 +10,7 @@ The original cosmetic shapes had no fasteners. [H1 geometry, fit checks and asse
 |---|---|---|
 | Front shell bonding ports and pin seats | v445, v463/478, v467/482 | Reuse both legs. Replace the paw and front shell designs together. Dry-fit before bonding. |
 | Removable paired pins | v455/470 to v443, v459/474 to v445 | Retire both old haunch plates unprinted. Remove hind paws before haunches. Keep the split clear. |
-| Hardware and packaging | Ten 3 × 8 mm pins, eight soft sleeves, adhesive, A3 internals | Test retention and verify access and internal clearances before release. No hardware ordered here. |
+| Hardware and packaging | Ten 3 × 8 mm pins, eight soft sleeves, adhesive, A3 internals | Test retention and verify access and internal clearances before release. Dec 22 • pins and tubing ordered. Verify actual fit before releasing the trim. |
 | Print records | 02, 03, straps, face and forelegs | Reconcile successful jobs, one broken strap and canceled face job. Keep sample pieces out of production counts. |
 
 The archived revision I assembly and its exploded views still show the old interfaces. The H1 files take precedence for these eight parts. Recheck them if the chest contour, split plane, base rails, electronics envelope or paw placement changes.
