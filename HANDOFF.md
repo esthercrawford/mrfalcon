@@ -4,7 +4,7 @@ See [A3 procurement](procurement/) for ordered hardware, parts still needed and 
 
 ## Bench evidence
 
-The two round eye displays lit up. The pitch motor moved first with the belt off, then under belt load. A visible nod worked. Earlier bench trials also showed intermittent current limiting and reversed supply clips. Do not infer a wire's function from its color, reuse historical test settings blindly or treat old upload scripts as commissioning procedures.
+Both eyes worked earlier. After installation only front right lit. See the [A3 eye review and harness acceptance checks](procurement/Eye-review.md) before assembly. The pitch motor moved first with the belt off, then under belt load. A visible nod worked. Earlier bench trials also showed intermittent current limiting and reversed supply clips. Do not infer a wire's function from its color, reuse historical test settings blindly or treat old upload scripts as commissioning procedures.
 
 The shaft and bearing fit remains important. The pitch clamp grips the shaft and moves with it. The bearings provide the rotation. Confirm actual diameters and play before selecting a replacement shaft. Keep the head supported when torque is removed.
 

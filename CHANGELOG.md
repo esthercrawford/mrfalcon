@@ -14,3 +14,7 @@ The original cosmetic shapes had no fasteners. [H1 geometry, fit checks and asse
 | Print records | 02, 03, straps, face and forelegs | Reconcile successful jobs, one broken strap and canceled face job. Keep sample pieces out of production counts. |
 
 The archived revision I assembly and its exploded views still show the old interfaces. The H1 files take precedence for these eight parts. Recheck them if the chest contour, split plane, base rails, electronics envelope or paw placement changes.
+
+## A3 · Eye harness review · [PR #7](https://github.com/esthercrawford/mrfalcon/pull/7)
+
+The left screen went dark during a breadboard retest. [Eye harness checks](procurement/Eye-review.md) add accessible measurement contacts and one-set acceptance criteria. The ordered boards and printed face are unchanged.
