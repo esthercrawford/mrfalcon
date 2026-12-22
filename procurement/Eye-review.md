@@ -1,0 +1,35 @@
+# A3 eye circuit review
+
+**Keep the ordered bare boards. Qualify one set before populating the other two.** All earlier release restrictions in [Independent review](Independent-review.md) still apply.
+
+## Evidence
+
+Both screens previously worked. In the assembled face on the USB breadboard, front right blinked and showed R during alignment. Front left stayed dark after reseating. One difficult probe reading across its VCC and GND was 1.79 V. The working screen voltage and source continuity remain unknown. A poor contact, missing return, unintended power through signal lines, display damage or measurement error remain possible. Neither the cause nor the voltage on A3 has been established.
+
+## What the board supplies
+
+Power U2 ([TSR 1-2433](https://www.tracopower.com/products/tsr1.pdf), nominal 3.3 V, rated 1 A) feeds both screens through P1.5 and control W1.6. The ESP supply is separate. W1 is a row of solder pads. The harness must split power and shared signals in the head. Use the screen labels, never jumper colors.
+
+| Control W1 pad | Front left | Front right | Source |
+|---|---|---|---|
+| 1 | GND | — | Common ground |
+| 2 | SCL | SCL | GPIO12 |
+| 3 | SDA | SDA | GPIO11 |
+| 4 | DC | DC | GPIO9 |
+| 5 | RST | RST | GPIO13 |
+| 6 | VCC | VCC | DISP3 |
+| 7 | — | GND | Common ground |
+| 8 | CS | — | GPIO10 |
+| 9 | — | CS | GPIO14 |
+
+Run `python3 tools/check-eye-pins.py` from the repository root to check exported pin tables. The paired eye firmware uses these signals. The A3 health diagnostic alone does not exercise the displays. A completed write cannot confirm a visible image.
+
+## First prototype acceptance
+
+1. Incorporate accessible, separately insulated VCC and local ground test contacts at each display connector. Label the branches by front view and strain-relieve the split. Leave both screens removable.
+2. With the harness disconnected at both ends, verify every path, including both returns and independent chip selects. Check for unintended shorts while gently flexing the harness.
+3. Follow the existing [power and harness restrictions](Harness.md). Keep motion isolated. Before connecting screens, verify polarity and nominal 3.3 V at each endpoint with signal drivers inactive. Check that startup and shutdown cannot drive signals into an unpowered panel. Resolve sequencing or isolation problems before connecting displays.
+4. With power removed between changes, test one screen at a time and then both. Measure each VCC against its own ground during startup and animation. Compare with W1.6 to local board ground. Stop for abnormal readings. Check for brief dips with a scope and verify both visible alignment letters and cold restarts.
+5. If one side fails with correct power, swap identical modules with power disconnected. A fault following the module points to the screen. A fault staying on one branch calls for checking its wiring and signals. Repeat under Wi-Fi and audio load before closing the shell. Motor-load checks await independent motion clearance.
+
+No copper, fabrication archive, order or printed part changed.
