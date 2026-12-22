@@ -4,7 +4,7 @@ Updated Dec 22 from the bench record, Print History and Device. A successful pla
 
 ## Dec 22 · R3B eye dry fit
 
-Both displays seated with headers toward the crown. Photos show centered openings. Retention and powered alignment still unchecked. Inspect the outer post by the left display in the interior view for residual support before threading. Use four M3 × 8 mm total, two per PETG strap, relief toward the board. M2 × 5 was incorrect for this interface. Check for clearance over components and wires. Never bow a strap to take up the nominal 0.8 mm pad gap.
+Both displays seated with headers toward the crown. Photos show centered openings. Both straps installed per builder. Earlier photo suggested debris in the outer left pilot. Actual hardware, post condition, retention, wire clearance and powered alignment remain unverified. Use four M3 × 8 mm total, two per PETG strap, relief toward the board. M2 × 5 was incorrect for this interface. Check for clearance over components and wires. Never bow a strap to take up the nominal 0.8 mm pad gap.
 
 ## Enclosure finish • design requirement
 
