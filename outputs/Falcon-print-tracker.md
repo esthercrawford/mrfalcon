@@ -2,6 +2,10 @@
 
 Updated Dec 22 from the bench record, Print History and Device. A successful plate counts all its pieces. Record losses separately. Historical entries below retain their original dates.
 
+## Dec 22 · R3B eye dry fit
+
+Both displays seated with headers toward the crown. Photos show centered openings. Retention and powered alignment still unchecked. Inspect the outer post by the left display in the interior view for residual support before threading. Use four M3 × 8 mm total, two per PETG strap, relief toward the board. M2 × 5 was incorrect for this interface. Check for clearance over components and wires. Never bow a strap to take up the nominal 0.8 mm pad gap.
+
 ## Enclosure finish • design requirement
 
 Prioritize a visibly round, smooth exterior on the face, rear cover and body. Before sending a shell, research the installed nozzle, actual filament and current Bambu Studio settings. Prepare and save separate sliced P1S projects for the visible parts. The existing face STLs are fit drafts made from the study mesh. Check for flat facets against the original CAD and export finer geometry if needed. Preserve all functional openings, mating edges and mounting features.
