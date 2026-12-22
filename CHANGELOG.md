@@ -2,7 +2,7 @@
 
 For each revision, record the reason, affected parts, dependencies, old files to retire, reusable stock, tests and remaining release conditions. Link the merged PR. A merge records a design decision. Physical test results and print counts belong in the [tracker](outputs/Falcon-print-tracker.md).
 
-## 2026-12-22 · H1 · Hidden limb mounts
+## 2026-12-22 · H1 · Hidden limb mounts · [PR #1](https://github.com/esthercrawford/mrfalcon/pull/1)
 
 The original cosmetic shapes had no fasteners. [H1 geometry, fit checks and assembly order](outputs/mounts/) add direct attachments for all four paws and both haunches. Keep the existing smooth cream forelegs. Their original paw recess trapped the leg on the way in. The new socket allows an angled approach.
 
