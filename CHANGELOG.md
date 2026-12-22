@@ -18,3 +18,7 @@ The archived revision I assembly and its exploded views still show the old inter
 ## A3 · Eye harness review · [PR #7](https://github.com/esthercrawford/mrfalcon/pull/7)
 
 The left screen went dark during a breadboard retest. [Eye harness checks](procurement/Eye-review.md) add accessible measurement contacts and one-set acceptance criteria. The ordered boards and printed face are unchanged.
+
+## 2026-12-22 · Rear cover R3 · [PR #8](https://github.com/esthercrawford/mrfalcon/pull/8)
+
+[Detailed rear shell](outputs/face/Rear/) replaces the coarse print draft. Reuse the R3B front, eye mounts and four existing screw locations. CAD clearance checked. Confirm the seam, wire routing and trim clearance on the physical print before fastening.

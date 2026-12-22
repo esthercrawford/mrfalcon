@@ -40,7 +40,7 @@ Revision I lists 10 PETG pieces. Adding the two later caps gives 12 required pie
 | [01](part01/Falcon-01-Tray-PETG.3mf) | Base tray | 1 | 1 | 0 | FalconDrive.fs, posts up. Check flatness and post alignment after cooling. The older 01-PETG sample plate contains gauges only. |
 | [02](part02/Falcon-02-Upper-Bearing-PETG.3mf) | Upper bearing plate | 1 | 1 | 0 | 02 plus one strap finished 135/135. Bearing fitted. |
 | [03](part03/Falcon-03-Yaw-A1-PETG.3mf) | Yaw deck | 1 | 1 | 0 | A1 finished. One fit candidate, 26.42 g PETG, 1 h 2 min 39 s. [Clearance checks](part03/README.md). Verify dry fit before counting as usable. |
-| [10](part10/README.md) | Yaw clamp that joins the brackets | 1 | 1 | 0 | Dry-fit with 11 and 12 |
+| [10](part10/README.md) | Yaw clamp that joins the brackets | 1 | 1 | 0 | Dry-fit with 11 and 12. Dec 22 replacement rods and bearings fit per builder. Verify diameter, bracket alignment and retention before drive assembly. |
 | [11](part11/11-Motor.stl) | Motor bracket | 1 | 1 | 0 | Use existing |
 | 12 | Opposite bracket | 1 | 2 | 0 | One potential spare |
 | 13 | Sliding cap for 12 | 1 | 2 | 0 | One potential spare |
@@ -48,13 +48,13 @@ Revision I lists 10 PETG pieces. Adding the two later caps gives 12 required pie
 | 20 | Pitch clamp | 1 | 1 | 0 | Dry-fit with 21 |
 | 21 | Head bridge | 1 | 1 | 0 | Pilot centers match 20 mm head screw spacing | 
 | Face R3B | Cream PLA | 1 | 1 | 0 | R3 canceled after lift. R3B finished 1189/1189. Eye samples and broken sample posts excluded. |
-| [Back](face/Falcon-Back-PLA.stl) | PLA service cover | 1 | 0 | 0 | Trial split plane down |
+| [Back R3](face/Rear/README.md) | PLA service cover | 1 | 0 | 1 | Dec 22 15:19 PST · Falcon-Rear-R3-PLA submitted once. No prior or pending cover found. P1S confirmed active at layer 0/762, ETA 00:42 Dec 23. External cream PLA, textured PEI, leveling on. 9 h 23 min, 148.39 g. Outcome pending. |
 | v463/478 | Cream forelegs | 2 | 2 | 0 | Dec 22 Falcon-Forelegs-I-PLA finished 738/738. 25.36 g total, one left and one right. Reuse for H1. |
 | v455/470 | Cream haunches | 2 | 0 | 0 | Revision I solo and pair slices retired unsent. H1 on hold. |
 | v459/474, v467/482 | Ivory hind and front paws | 4 | 0 | 0 | H1, two of each. Await trial. |
 | v443/445 | Chest | 2 | 0 | 0 | H1 rear and front. Hold for fit, access and A3 packaging. |
 
-[H1 attachment changes](mounts/) • Dec 22, 14:07 PST · [Falcon-H1-Gauges-PLA](mounts/Falcon-H1-Gauges-PLA.3mf) submitted once. P1S downloaded 100% and started at layer 0 of 116. ETA 14:35. One test-receiver and one test-socket only, excluded from production counts. No prior H1 plate or active duplicate in History or Device. External cream PLA, textured PEI, auto leveling, 0.12 mm layers, horizontal bores, 6 mm brims, no supports. 3.35 g, 27 min 48 s estimate. Esther has both printed test pieces in hand. Fit and retention remain untested. Production haunches still on hold. Dec 22 • 3 × 8 mm pins and 3 mm ID × 5 mm OD silicone tubing ordered. Await delivery and test one sleeve in the middle receiver hole first.
+[H1 attachment changes](mounts/) • Dec 22, 14:07 PST · [Falcon-H1-Gauges-PLA](mounts/Falcon-H1-Gauges-PLA.3mf) submitted once. P1S downloaded 100% and started at layer 0 of 116. ETA 14:35. One test-receiver and one test-socket only, excluded from production counts. No prior H1 plate or active duplicate in History or Device. External cream PLA, textured PEI, auto leveling, 0.12 mm layers, horizontal bores, 6 mm brims, no supports. 3.35 g, 27 min 48 s estimate. P1S finished 116/116. Esther has both printed test pieces in hand. Fit and retention remain untested. Production haunches still on hold. Dec 22 • 3 × 8 mm pins and 3 mm ID × 5 mm OD silicone tubing ordered. Await delivery and test one sleeve in the middle receiver hole first.
 | LCD straps | PETG | 2 | 3 | 0 | One broken, replacement printed with 02. Inspect both before use. |
 
 The Dec 18 Eyes-Grip plate contained one sample eye seat, one test strap and one grip gauge with a PLA Basic profile. The Bezel plate was a separate optical sample. Neither is a finished face. The [curved eye cutaway](face/README.md) is a new unsent test section from the actual face. No additional prototype seat is needed.
