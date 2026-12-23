@@ -1,5 +1,7 @@
 # Mr. Falcon · A3 shopping list
 
+**[L1 bench revision](Lighting.md)** supersedes the original lamp drawings, old carts and power board labels. W5 is DIM only. Never connect power to it. The bare copper is unchanged.
+
 One build requires one control board, one power board and one external cutoff pod. Three of each bare board are ordered and paid. Populate a single set first. Keep the other six boards unpopulated until testing is complete.
 
 [Filament shelf](Filament.md) · [Main lamp status](Lighting.md) · [Purchase snapshot](inventory.csv) · [Filterable parts list](shopping.csv) · [Wiring details](Harness.md) · [Assembly drawing](Assembly.pdf)
@@ -57,8 +59,9 @@ C = control, P = power, S = supervisor pod. Quantities are required counts for o
 | 2 | [CFR-12JB-52-100K](https://www.digikey.com/en/products/result?keywords=CFR-12JB-52-100K) | C.R8, P.R2 | Yageo miniature 1/6 W axial, 5.08 mm hole spacing. |
 | 3 | [TSR 1-2450](https://www.digikey.com/en/products/result?keywords=TSR%201-2450) | P.U1, P.U3, S.U7 | TRACO 5 V converter. Two on power, one on pod. |
 | 1 | [TSR 1-2433](https://www.digikey.com/en/products/result?keywords=TSR%201-2433) | P.U2 | TRACO 3.3 V converter. |
-| 2 | [AQY212EH](https://www.digikey.com/en/products/result?keywords=AQY212EH) | P.K1, S.K2 | Panasonic PhotoMOS DIP-4. One on each of power and pod. |
-| 1 | [CFR-12JB-52-330R](https://www.digikey.com/en/products/result?keywords=CFR-12JB-52-330R) | P.R1 | Yageo miniature 1/6 W axial, 5.08 mm hole spacing. |
+| 1 | AQY212EH | S.K2 | Pod only |
+| 1 | AQY412EH | P.K1 | L1 normally closed DIP4. Remove old W5 feed before fitting |
+| 1 | CFR-12JB-52-150R | P.R1 | L1 power board only |
 | 1 | [Arduino Nano A000005](https://www.amazon.com/dp/B0097AU5OU) | S.A1 | Classic 5 V ATmega328P Nano with downward headers. Check for two straight 15-pin rows. |
 | 1 | [CD74HCT123E](https://www.digikey.com/en/products/result?keywords=CD74HCT123E) | S.U1 | PDIP-16 dual timer. Preserve HCT family. |
 | 1 | [SN74HC74N](https://www.digikey.com/en/products/result?keywords=SN74HC74N) | S.U2 | Through-hole DIP-14. Preserve exact logic family. |
@@ -125,8 +128,10 @@ C = control, P = power, S = supervisor pod. Quantities are required counts for o
 | 1 | PUI AS02808MS-LWC100 | Speaker and gasket | 40 mm pack delivered. Check 28 mm enclosure before purchase. |
 | 1 | Break-before-make DPDT switch, LED and 1k resistor | Mic mute and live indicator | Verify shell, power and existing stock first. |
 | 1 | Momentary button | Tag | Verify shell, power and existing stock first. |
-| 1 | LDD-350LW | Light driver | Verify shell, power and existing stock first. |
-| 1 | 350 mA LED star, heatsink and thermal interface | Light source | Verify shell, power and existing stock first. |
+| 1 | LDD-300LW | L1 external driver | 300 mA. See Lighting.md before assembly |
+| 1 | LT-4060 | L1 emitter | 10 mm Square 10. Check shipping |
+| 1 | 3M 8810 | Bench interface | 0.25 mm sheet if needed |
+| 1 | 910-40-2-23-2-B-0 | External bench only | If needed. Does not fit head |
 
 ### Hold
 

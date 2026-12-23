@@ -10,8 +10,9 @@ Source,7,CFR-12JB-52-10K,"C.R1, C.R2, C.R3, C.R4, C.R5, C.R6, C.R7","Yageo minia
 Source,2,CFR-12JB-52-100K,"C.R8, P.R2","Yageo miniature 1/6 W axial, 5.08 mm hole spacing.",,https://www.digikey.com/en/products/result?keywords=CFR-12JB-52-100K
 Source,3,TSR 1-2450,"P.U1, P.U3, S.U7","TRACO 5 V converter. Two on power, one on pod.",,https://www.digikey.com/en/products/result?keywords=TSR%201-2450
 Source,1,TSR 1-2433,P.U2,TRACO 3.3 V converter.,,https://www.digikey.com/en/products/result?keywords=TSR%201-2433
-Source,2,AQY212EH,"P.K1, S.K2",Panasonic PhotoMOS DIP-4. One on each of power and pod.,,https://www.digikey.com/en/products/result?keywords=AQY212EH
-Source,1,CFR-12JB-52-330R,P.R1,"Yageo miniature 1/6 W axial, 5.08 mm hole spacing.",,https://www.digikey.com/en/products/result?keywords=CFR-12JB-52-330R
+Source,1,AQY212EH,S.K2,Pod only,,https://www.digikey.com/en/products/result?keywords=AQY212EH
+Bench only,1,AQY412EH,P.K1,L1 normally closed DIP4. Remove old W5 feed before fitting,,https://www.digikey.com/en/products/result?keywords=AQY412EH
+Bench only,1,CFR-12JB-52-150R,P.R1,L1 power board only,,https://www.digikey.com/en/products/result?keywords=CFR-12JB-52-150R
 Source,1,Arduino Nano A000005,S.A1,Classic 5 V ATmega328P Nano with downward headers. Check for two straight 15-pin rows.,https://www.amazon.com/dp/B0097AU5OU,https://www.digikey.com/en/products/result?keywords=A000005
 Source,1,CD74HCT123E,S.U1,PDIP-16 dual timer. Preserve HCT family.,,https://www.digikey.com/en/products/result?keywords=CD74HCT123E
 Source,1,SN74HC74N,S.U2,Through-hole DIP-14. Preserve exact logic family.,,https://www.digikey.com/en/products/result?keywords=SN74HC74N
@@ -63,8 +64,10 @@ Check fit,1,PUI AS02808MS-LWC100,Speaker and gasket,40 mm pack delivered. Check 
 Check fit,1,"Break-before-make DPDT switch, LED and 1k resistor",Mic mute and live indicator,"Verify shell, power and existing stock first.",,
 Check stock,2,Normally closed home switches,One per axis,KW12-3 pack delivered. Verify physical fit and NC contacts.,,
 Check fit,1,Momentary button,Tag,"Verify shell, power and existing stock first.",,
-Check fit,1,LDD-350LW,Light driver,"Verify shell, power and existing stock first.",,
-Check fit,1,"350 mA LED star, heatsink and thermal interface",Light source,"Verify shell, power and existing stock first.",,
+Bench only,1,LDD-300LW,L1 external driver,300 mA. See Lighting.md before assembly,,https://www.digikey.com/en/products/result?keywords=LDD-300LW
+Bench only,1,LT-4060,L1 emitter,10 mm Square 10. Check shipping,,https://www.led-tech.de/en/3x-Samsung-LM301B-on-Square-10-3000K
+Bench only,1,3M 8810,Bench interface,0.25 mm sheet if needed,,https://www.digikey.com/en/products/result?keywords=3M%208810
+Bench only,1,910-40-2-23-2-B-0,External bench only,If needed. Does not fit head,,https://www.digikey.com/en/products/result?keywords=910-40-2-23-2-B-0
 Hold,1,"GST60A15-P1J, matching jack and regional cord",Proposed 15 V adapter for A3 only. Never use on existing breadboard.,Pending protection and mechanical review.,,
 Hold,1,"SB540, DC fuse holders and fuses","Main plus four branches. Trip curves, inrush and temperature unresolved.",Existing BOJACK fuses need rating and trip-curve review.,,
 Hold,1,Two-pole ARM switch,Check both load current and low-level contact ratings.,Pending protection and mechanical review.,,

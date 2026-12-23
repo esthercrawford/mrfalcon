@@ -22,3 +22,7 @@ The left screen went dark during a breadboard retest. [Eye harness checks](procu
 ## 2026-12-22 · Rear cover R3 · [PR #8](https://github.com/esthercrawford/mrfalcon/pull/8)
 
 [Detailed rear shell](outputs/face/Rear/) replaces the coarse print draft. Reuse the R3B front, eye mounts and four existing screw locations. CAD clearance checked. Confirm the seam, wire routing and trim clearance on the physical print before fastening.
+
+## 2026-12-23 · L1 lamp and N1 nose
+
+[Lighting and sourcing](procurement/Lighting.md) · [Nose, muzzle and fit checks](outputs/lamp/). Retain the face and bare boards. Retire the old lamp harness, W5 power feed, power K1 and R1 selections, v776 and prior muzzle print. Pod unchanged. Independent review allows bench sourcing only. Reduced module allowance to 4.25 mm after catching a 0.25 mm overlap with the thermal tape. Print counts remain in the tracker.
