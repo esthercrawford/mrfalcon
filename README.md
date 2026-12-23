@@ -6,6 +6,8 @@ A desk lamp with two animated eyes, a belt-driven nod and a planned second axis 
 
 ## Where to start
 
+[Filament shelf and color plan](procurement/Filament.md) · [Main lamp status](procurement/Lighting.md)
+
 [Design changes and affected parts](CHANGELOG.md) · [H1 hidden attachments](outputs/mounts/)
 
 | Task | Files |

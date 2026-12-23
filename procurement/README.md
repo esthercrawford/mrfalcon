@@ -2,7 +2,7 @@
 
 One build requires one control board, one power board and one external cutoff pod. Three of each bare board are ordered and paid. Populate a single set first. Keep the other six boards unpopulated until testing is complete.
 
-[All purchases](inventory.csv) · [Filterable parts list](shopping.csv) · [Wiring details](Harness.md) · [Assembly drawing](Assembly.pdf)
+[Filament shelf](Filament.md) · [Main lamp status](Lighting.md) · [Purchase snapshot](inventory.csv) · [Filterable parts list](shopping.csv) · [Wiring details](Harness.md) · [Assembly drawing](Assembly.pdf)
 
 [Control BOM](control/BOM.csv) · [Power BOM](power/BOM.csv) · [Pod BOM](pod/BOM.csv) · [Paper fit check](Fit-check.pdf) · [Independent review](Independent-review.md)
 
