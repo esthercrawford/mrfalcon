@@ -8,8 +8,8 @@ P1,JST B5B-PH-K-S
 W1,Protected fused inlet
 W2,Amp power
 W3,Light control
-W4,LDD-350LW input pair
-W5,Lamp protected feed
-K1,Panasonic AQY212EH
-R1,CFR-12JB-52-330R
+W4,L1 pin 1 driver negative reference only. Leave pin 2 unused
+W5,L1 DIM ONLY never supply voltage
+K1,Panasonic AQY412EH
+R1,CFR-12JB-52-150R
 R2,CFR-12JB-52-100K

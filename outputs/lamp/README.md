@@ -1,0 +1,13 @@
+# N1 nose and L1 cartridge
+
+[Single nose plate](Falcon-Nose-N1.3mf) · [Flat-back STL](Falcon-Nose-N1.stl) · [Revised muzzle study](Muzzle-L1.step) · [Cartridge envelopes](Stack-study.step) · [Electrical changes](../../procurement/Lighting.md)
+
+**N1** retains the visible front of v776, trimmed at Y −110 mm. Place the flat back on the plate. The R3 muzzle now has a 20 × 12 mm elliptical bonding pad centered at X 0, Z 171, front plane Y −109.8. Nominal bond line 0.2 mm. Exact solid checks showed zero nose overlap and zero revised muzzle interference with the face. Original overlap was 554.5 mm³. Hold bonding until dry fit and thermal checks. Retire v776 and the earlier muzzle plate as a pair. Keep the printed R3B face.
+
+The plate contains one closed body, 28.48 × 20.64 × 9.55 mm. Desktop Studio preview used the P1S, textured PEI, 0.4 mm nozzle, black PLA Basic profile, 0.20 first layer then 0.08 mm, no supports. Match the spool before sending. No job submitted.
+
+**L1** remains a fit study. Local stack Z points inward. Rotate −52° about X then translate (0, −88.95, 124.5) mm to align with the revised muzzle. Reuse the existing sample bezel for inspection. Its outside face is at local Z −2.5 and the lip ends at −1.5. The clear opening is 29 × 8. The 32 × 10 × 3 window occupies Z −1.5 to 1.5. Allow 0.5 mm minimum air space then up to 4.25 mm for the module, solder, shim and any extra interfaces. The 0.25 mm bond ends at 6.5. The 49 × 14 × 1.5 spreader ends at 8. Use the two existing 40.8 mm centers with Ø3.6 clearance, M3 × 12 nominal 5.2 mm engagement. Confirm head clearances, thread strength and window retention. The 10.6 mm pocket leaves only 0.3 mm per side on a 10 mm board. Route leads along the long dimension and through the relief. Check actual wire bends before cutting metal.
+
+[Fit script](check.py) uses CadQuery, trimesh and manifold3d. The reference bezel, plate, window, tape and module envelope cleared the modeled muzzle and the inserts cleared the bezel. STEP boxes represent space reservations. No lead or cooling clearance is implied.
+
+At 55° from down (52° cartridge plus 3° chin lift in the stationary test), 127.4 mm above the sensor and 48 mm to the A5 near edge, a 168 lm Lambertian point source predicts 860 / 1328 / 249 lux at center / near / far corners before losses. The far corner needs about 60.3% throughput. A center ray to the near edge clips beyond 5.85 mm setback ignoring refraction. Target 4.5–5 mm by choosing a thermally bonded metal shim after measuring the emitting plane. Account for all bond layers. Verify all three emitters and the installed window on the test grid. Final heatsink, cutoff and retention remain unresolved. Do not print the muzzle or install a powered cartridge yet.

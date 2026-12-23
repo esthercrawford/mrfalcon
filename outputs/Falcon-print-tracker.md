@@ -2,6 +2,10 @@
 
 Updated Dec 23 from the bench record, Print History and Device. A successful plate counts all its pieces. Record losses separately. Historical entries below retain their original dates.
 
+## Dec 23 · N1 black PLA nose · Staged only
+
+One required. No prior usable nose or queued copy found in history or Device. One nose on Falcon-Nose-N1.3mf replaces v776, paired with L1 muzzle only. P1S desktop preview 118 layers, 2.06 g, 22 min 29 s, no supports. Not sent. Hold muzzle for thermal and optical tests. The earlier bezel remains a sample.
+
 ## Dec 23 · H1 rear torso · Hold
 
 [Review](mounts/Rear-review.md) · One needed, zero finished or queued. Resolve microphone path, cable exit, board mounting, tail and haunch retention before production. Device showed outer tufts and tail still printing at 82%. No torso submitted.
@@ -10,7 +14,7 @@ Updated Dec 23 from the bench record, Print History and Device. A successful pla
 
 09:28 PST · Falcon-Cream-Outer-Tufts-Tail submitted once. One each of v755 and v761 (outer tufts) and v452 (tail) required, zero usable copies or pending duplicates found before sending. History still listed the forelegs first. Device showed the rear cover finished at 762/762. The new plate contains only these three parts. Keep v758 (center tuft), both brows and muzzle for ivory. Skip combined crown and trim plates to avoid duplicates.
 
-P1S 0.4 mm, textured PEI, external face cream PLA, leveling and timelapse on. Desktop Studio slice passed after command-line export failed. 0.08 mm layers after first layer, 420 layers, 28.58 g including 9.04 g supports, estimated 2 h 58 min. Device confirmed full download and startup at layer 0 of 420, bed target 55 °C, estimated finish 12:25 PST. Count each part as pending until inspected.
+P1S 0.4 mm, textured PEI, external face cream PLA, leveling and timelapse on. Desktop Studio slice passed after command-line export failed. 0.08 mm layers after first layer, 420 layers, 28.58 g including 9.04 g supports, estimated 2 h 58 min. Device confirmed full download and startup at layer 0 of 420, bed target 55 °C, estimated finish 12:25 PST. Device confirmed Finished 420/420, 2 h 57 min 37 s, 28.58 g. Both outer tufts and the tail are covered pending inspection. Print History still showed forelegs first. No duplicates needed.
 
 ## Dec 22 · R3B eye dry fit
 
