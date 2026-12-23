@@ -20,3 +20,21 @@ The trim removes 3.3% of deck volume. The full contact areas of the eight posts 
 ## Unpowered fit check
 
 Dry-fit to 01 and 02. Confirm flat seating, no cracks or flex around the right posts, free bearing rotation, motor screw seating and belt alignment. Check real pin lengths, fasteners, harness movement and access with the final board mockup before installing electronics. The cable exits were checked as boxes only. Neither stiffness under load nor the final wiring and PCB mounts have been validated. Keep the [A1 review hold](../pcb/A1/Independent-review.md).
+
+## Future Part 03 study · on hold
+
+Both yaw bearings slipped downward under the neck's weight. The round motor boss was hard to seat in A1, although the builder got it seated and the screws fit. Keep the four motor screw slots identical to A1. Part 02 still needs its own retention review because it supports the upper collar.
+
+[CadQuery study](future_seat.py) uses the released A1 STEP as its input. Run `python outputs/part03/future_seat.py` from the repo root with CadQuery installed. It checks an in-memory solid only. All dimensions below are in mm.
+
+| Feature | A1 | Future candidate |
+|---|---|---|
+| Four motor screw slots | 2.5 × 4.5, 15.5 square rotated 45° | Identical centers, orientation, profile and 2.4 floor |
+| Center opening for the round boss | 14.4 × 16.4 | 15.0 × 16.3, wider across the short axis |
+| Bearing seat | 16.2 through | Same seat plus underside lip, OD 20, ID 14.6, height 1.6 |
+
+The nominal 16 × 5 bearing stays at Z42–47. The lip overlaps its perimeter by 0.7 radially when centered. The 10 OD collar clears the opening. The lip only limits downward movement. Check the actual outer race width and shield clearance before release.
+
+The oval uses ±0.65 center travel to leave 0.56 of plastic at the closest screw slots. A 15-wide oval with ±1 would leave only 0.21. The screw slots themselves retain their full travel. Check the actual boss diameter and required belt tension range before choosing final dimensions. The test uses a hypothetical 14.4 boss. It checks four unchanged slot profiles with a 0.4 border against A1, plus screw and boss fit at center and both trial offsets. Minimum modeled screw head contact is 2.298 mm².
+
+Keep this study on hold until the wall survives slicing, the motor seats flat, the belt tracks across the required adjustment range, and the bearing remains seated and spins freely under load. Recheck PCB, sensor and tool clearance below the deck. No new plate, job or replacement is scheduled.
