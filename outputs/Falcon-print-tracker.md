@@ -2,6 +2,10 @@
 
 Updated Dec 23 from the bench record, Print History and Device. A successful plate counts all its pieces. Record losses separately. Historical entries below retain their original dates.
 
+## Dec 23 · H1 rear torso · Hold
+
+[Review](mounts/Rear-review.md) · One needed, zero finished or queued. Resolve microphone path, cable exit, board mounting, tail and haunch retention before production. Device showed outer tufts and tail still printing at 82%. No torso submitted.
+
 ## Dec 23 · Cream outer tufts and tail
 
 09:28 PST · Falcon-Cream-Outer-Tufts-Tail submitted once. One each of v755 and v761 (outer tufts) and v452 (tail) required, zero usable copies or pending duplicates found before sending. History still listed the forelegs first. Device showed the rear cover finished at 762/762. The new plate contains only these three parts. Keep v758 (center tuft), both brows and muzzle for ivory. Skip combined crown and trim plates to avoid duplicates.
