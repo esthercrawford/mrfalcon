@@ -48,7 +48,7 @@ Revision I lists 10 PETG pieces. Adding the two later caps gives 12 required pie
 | 20 | Pitch clamp | 1 | 1 | 0 | Dry-fit with 21 |
 | 21 | Head bridge | 1 | 1 | 0 | Pilot centers match 20 mm head screw spacing | 
 | Face R3B | Cream PLA | 1 | 1 | 0 | R3 canceled after lift. R3B finished 1189/1189. Eye samples and broken sample posts excluded. |
-| [Back R3](face/Rear/README.md) | PLA service cover | 1 | 0 | 1 | Dec 22 15:19 PST · Falcon-Rear-R3-PLA submitted once. No prior or pending cover found. P1S confirmed active at layer 0/762, ETA 00:42 Dec 23. External cream PLA, textured PEI, leveling on. 9 h 23 min, 148.39 g. Outcome pending. |
+| [Back R3](face/Rear/README.md) | PLA service cover | 1 | 1 | 0 | Dec 22 15:19 PST · Falcon-Rear-R3-PLA submitted once. No prior or pending cover found. P1S confirmed active at layer 0/762, ETA 00:42 Dec 23. External cream PLA, textured PEI, leveling on. 9 h 23 min, 148.39 g. Dec 23 · Device confirmed Finished 762/762. Esther reports excellent appearance. Fit pending. Studio History still showed the forelegs as the latest Falcon job. Count this single cover once. |
 | v463/478 | Cream forelegs | 2 | 2 | 0 | Dec 22 Falcon-Forelegs-I-PLA finished 738/738. 25.36 g total, one left and one right. Reuse for H1. |
 | v455/470 | Cream haunches | 2 | 0 | 0 | Revision I solo and pair slices retired unsent. H1 on hold. |
 | v459/474, v467/482 | Ivory hind and front paws | 4 | 0 | 0 | H1, two of each. Await trial. |
