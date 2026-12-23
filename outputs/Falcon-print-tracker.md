@@ -1,6 +1,12 @@
 # Mr. Falcon • Print and assembly tracker
 
-Updated Dec 22 from the bench record, Print History and Device. A successful plate counts all its pieces. Record losses separately. Historical entries below retain their original dates.
+Updated Dec 23 from the bench record, Print History and Device. A successful plate counts all its pieces. Record losses separately. Historical entries below retain their original dates.
+
+## Dec 23 · Cream outer tufts and tail
+
+09:28 PST · Falcon-Cream-Outer-Tufts-Tail submitted once. One each of v755 and v761 (outer tufts) and v452 (tail) required, zero usable copies or pending duplicates found before sending. History still listed the forelegs first. Device showed the rear cover finished at 762/762. The new plate contains only these three parts. Keep v758 (center tuft), both brows and muzzle for ivory. Skip combined crown and trim plates to avoid duplicates.
+
+P1S 0.4 mm, textured PEI, external face cream PLA, leveling and timelapse on. Desktop Studio slice passed after command-line export failed. 0.08 mm layers after first layer, 420 layers, 28.58 g including 9.04 g supports, estimated 2 h 58 min. Device confirmed full download and startup at layer 0 of 420, bed target 55 °C, estimated finish 12:25 PST. Count each part as pending until inspected.
 
 ## Dec 22 · R3B eye dry fit
 
