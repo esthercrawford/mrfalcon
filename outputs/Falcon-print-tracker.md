@@ -38,8 +38,8 @@ Revision I lists 10 PETG pieces. Adding the two later caps gives 12 required pie
 | Part | Purpose | Need | Successful plate copies | In progress | Decision |
 |---|---|---:|---:|---:|---|
 | [01](part01/Falcon-01-Tray-PETG.3mf) | Base tray | 1 | 1 | 0 | FalconDrive.fs, posts up. Check flatness and post alignment after cooling. The older 01-PETG sample plate contains gauges only. |
-| [02](part02/Falcon-02-Upper-Bearing-PETG.3mf) | Upper bearing plate | 1 | 1 | 0 | 02 plus one strap finished 135/135. Bearing fitted. |
-| [03](part03/Falcon-03-Yaw-A1-PETG.3mf) | Yaw deck | 1 | 1 | 0 | A1 finished. One fit candidate, 26.42 g PETG, 1 h 2 min 39 s. [Clearance checks](part03/README.md). Verify dry fit before counting as usable. |
+| [02](part02/Falcon-02-Upper-Bearing-PETG.3mf) | Upper bearing plate | 1 | 1 | 0 | 02 plus one strap finished 135/135. Bearing fitted. **Hold under load.** Bearing slipped downward with neck installed. Keep existing part for fit checks. |
+| [03](part03/Falcon-03-Yaw-A1-PETG.3mf) | Yaw deck | 1 | 1 | 0 | A1 finished. One fit candidate, 26.42 g PETG, 1 h 2 min 39 s. [Clearance checks](part03/README.md). **Hold under load.** Bearing slipped downward with neck installed. Motor seated after a tight fit. [Future study](part03/README.md) only. Keep existing part for fit checks. |
 | [10](part10/README.md) | Yaw clamp that joins the brackets | 1 | 1 | 0 | Dry-fit with 11 and 12. Dec 22 replacement rods and bearings fit per builder. Verify diameter, bracket alignment and retention before drive assembly. |
 | [11](part11/11-Motor.stl) | Motor bracket | 1 | 1 | 0 | Use existing |
 | 12 | Opposite bracket | 1 | 2 | 0 | One potential spare |
