@@ -12,6 +12,12 @@ The completed DigiKey packing slip lists two Adafruit 6357 sensors and two 4397 
 
 [Control BOM](control/BOM.csv) · [Power BOM](power/BOM.csv) · [Pod BOM](pod/BOM.csv) · [Paper fit check](Fit-check.pdf) · [Independent review](Independent-review.md)
 
+## A3 CTRL module alignment · first sample
+
+Unpowered visual check only. The spare ESP32-S3 appeared aligned with both 22-hole rows (J1 and J2), USB ports toward USB. One TMC2209 appeared aligned over both PITCH (J3 and J4) and YAW (J5 and J6), matching EN and VS to the board labels. The two inner pins extend over solid PCB. Keep them intact and avoid pressing the module into the bare board.
+
+Use the [specified sockets](control/BOM.csv). On each driver, verify both outer rows seat evenly and the inner pins clear the board with the sockets installed. The nominal clearance estimate is 2.51 mm from the [8.51 mm socket height](https://suddendocs.samtec.com/prints/ssw-1xx-xx-xxx-x-xx-xxx-xx-mkt.pdf) less the [6 mm modeled pin projection](https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/master/TMC2209/V1.3/3D). Actual clearance, contact and electrical operation remain unverified.
+
 ## Amazon first
 
 These exact listings were checked on December 20, 2026. Prices and stock can change. Check the tool drawer before ordering supplies.
