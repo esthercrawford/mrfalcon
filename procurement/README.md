@@ -2,9 +2,11 @@
 
 **[L1 bench revision](Lighting.md)** supersedes the original lamp drawings, old carts and power board labels. W5 is DIM only. Never connect power to it. The bare copper is unchanged.
 
-One build requires one control board, one power board and one external cutoff pod. Three of each bare board are ordered and paid. Populate a single set first. Keep the other six boards unpopulated until testing is complete.
+One build requires one control board, one power board and one external cutoff pod. Three of each bare board have arrived. Inspection and continuity checks are pending. Populate a single set first. Keep the other six boards unpopulated until testing is complete.
 
 [Filament shelf](Filament.md) · [Main lamp status](Lighting.md) · [Purchase snapshot](inventory.csv) · [Filterable parts list](shopping.csv) · [Wiring details](Harness.md) · [Assembly drawing](Assembly.pdf)
+
+The confirmed DigiKey sensor order covers two Adafruit 6357 angle sensors and two 4397 cables. Two sensor packets are visible. Check the cable count. This order does not cover the component list for populating the boards. Check for a separate order and reconcile stock against the L1 revision before buying.
 
 [Control BOM](control/BOM.csv) · [Power BOM](power/BOM.csv) · [Pod BOM](pod/BOM.csv) · [Paper fit check](Fit-check.pdf) · [Independent review](Independent-review.md)
 

@@ -2,7 +2,7 @@
 
 A desk lamp with two animated eyes, a belt-driven nod and a planned second axis for turning. The goal is a single wall plug and live voice conversations over Wi-Fi, with no computer or phone permanently attached.
 
-**A3 bare boards ordered.** [Shopping list and inventory](procurement/README.md) · [A3 review](procurement/Independent-review.md). A belt-driven nod worked on the bench. Assembly, power-up and motion on the new hardware still require validation. Keep the 12 V bench prototype separate from the proposed 15 V system.
+**A3 bare boards received.** [Shopping list and inventory](procurement/README.md) · [A3 review](procurement/Independent-review.md). A belt-driven nod worked on the bench. Assembly, power-up and motion on the new hardware still require validation. Keep the 12 V bench prototype separate from the proposed 15 V system.
 
 ## Where to start
 
