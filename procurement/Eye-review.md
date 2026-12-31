@@ -8,7 +8,7 @@ Both screens previously worked. In the assembled face on the USB breadboard, fro
 
 ## Bare control board · first sample
 
-One unpowered A3 CTRL board passed these ten continuity checks as reported at the bench. The meter beeped with its tips touching. W1 is the nine-pad EYES row. Pad numbers follow the [control pin table](control/Pins.csv).
+One unpowered A3 CTRL board passed these twelve continuity checks as reported at the bench. The meter beeped with its tips touching. W1 is the nine-pad EYES row. Pad numbers follow the [control pin table](control/Pins.csv).
 
 | Test | Black probe | Red probe | Path | Expected and observed |
 |---|---|---|---|---|
@@ -22,8 +22,10 @@ One unpowered A3 CTRL board passed these ten continuity checks as reported at th
 | 8 | J1.17 | W1.3 | Data | Beep |
 | 9 | J1.15 | W1.4 | Data/command | Beep |
 | 10 | J1.19 | W1.5 | Reset | Beep |
+| 11 | P1.2 | W1.1 | First power connector ground to EYES | Beep |
+| 12 | P1.4 | W1.1 | Second power connector ground to EYES | Beep |
 
-These observations cover only the listed pad pairs at the meter's continuity threshold. Check the ground return to P1 separately. Harness integrity, operating voltage under load and the cause of the dark left display remain open.
+These observations cover only the listed pad pairs at the meter's continuity threshold. Harness integrity, operating voltage under load and the cause of the dark left display remain open.
 
 ## What the board supplies
 
