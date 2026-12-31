@@ -6,6 +6,25 @@
 
 Both screens previously worked. In the assembled face on the USB breadboard, front right blinked and showed R during alignment. Front left stayed dark after reseating. One difficult probe reading across its VCC and GND was 1.79 V. The working screen voltage and source continuity remain unknown. A poor contact, missing return, unintended power through signal lines, display damage or measurement error remain possible. Neither the cause nor the voltage on A3 has been established.
 
+## Bare control board · first sample
+
+One unpowered A3 CTRL board passed these ten continuity checks as reported at the bench. The meter beeped with its tips touching. W1 is the nine-pad EYES row. Pad numbers follow the [control pin table](control/Pins.csv).
+
+| Test | Black probe | Red probe | Path | Expected and observed |
+|---|---|---|---|---|
+| 1 | W1.1 | W1.7 | Eye grounds | Beep |
+| 2 | W1.1 | W1.6 | Ground to display supply | Silent |
+| 3 | P1.5 | W1.6 | Display supply | Beep |
+| 4 | J1.16 | W1.8 | Left select | Beep |
+| 5 | J1.20 | W1.9 | Right select | Beep |
+| 6 | J1.20 | W1.8 | Right to left select | Silent |
+| 7 | J1.18 | W1.2 | Clock | Beep |
+| 8 | J1.17 | W1.3 | Data | Beep |
+| 9 | J1.15 | W1.4 | Data/command | Beep |
+| 10 | J1.19 | W1.5 | Reset | Beep |
+
+These observations cover only the listed pad pairs at the meter's continuity threshold. Check the ground return to P1 separately. Harness integrity, operating voltage under load and the cause of the dark left display remain open.
+
 ## What the board supplies
 
 Power U2 ([TSR 1-2433](https://www.tracopower.com/products/tsr1.pdf), nominal 3.3 V, rated 1 A) feeds both screens through P1.5 and control W1.6. The ESP supply is separate. W1 is a row of solder pads. The harness must split power and shared signals in the head. Use the screen labels, never jumper colors.
