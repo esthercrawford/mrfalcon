@@ -1,6 +1,6 @@
 # N1 · Pitch sensor bench fixture
 
-**Measured revision · dry fit only.** One unpowered, supported bench prototype for the sliding-cap 12/13 cheek. No change to the stop screw, collar, bearing retainer or printed cheek. No yaw changes. The STL is unsliced. The temporary pad is for alignment only. Keep the head off and motors disconnected.
+**Measured revision · dry fit only.** One unpowered, supported bench prototype for the sliding-cap 12/13 cheek. No change to the stop screw, collar, bearing retainer or printed cheek. No yaw changes. One H2D fit sample submitted Dec 31. See the [print tracker](../Falcon-print-tracker.md). The temporary pad is for alignment only. Keep the head off and motors disconnected.
 
 ![Top view](placement.png)
 
@@ -16,4 +16,4 @@ In [build.py](build.py), update reach, compressed pad (0.5), board thickness (1.
 
 The first web struck the board and the original arm crossed the face mounting tower. The stepped revision moves around the cap and narrows at the tower. From this directory run Python 3 with manifold3d, numpy and trimesh on build.py. It checks the archived sliding cap, release path, cheek, shaft and simplified hardware envelopes. It samples Revision I shell and adjacent geometry every degree from −25° to +25° about the nod axis. Closest sampled gap was 1.513 mm at the face. This is a nominal mesh check with an explicit 0.6 mm screening threshold. It excludes real print error, bearing movement, pad creep and cable flex.
 
-**Cable interference remains open.** The old straight cable clash improves to 0.323 mm clearance at −5° for a 5 mm straight extension with a 5 × 2 mm section. This falls below the 0.6 mm screen. Test a gentle inward bend with slack, away from the latch. If the wire needs a sharp bend, redesign. Verify complete routing, screw and plug access, cap release and actual travel before enclosure. Secure the magnet and provide positive bracket retention before motion. The yaw bearing issue remains open. The mesh lies bridge down and needs support beneath the offset foot and step. No slicing or job submission.
+**Cable interference remains open.** The old straight cable clash improves to 0.323 mm clearance at −5° for a 5 mm straight extension with a 5 × 2 mm section. This falls below the 0.6 mm screen. Test a gentle inward bend with slack, away from the latch. If the wire needs a sharp bend, redesign. Verify complete routing, screw and plug access, cap release and actual travel before enclosure. Secure the magnet and provide positive bracket retention before motion. The yaw bearing issue remains open. The mesh lies bridge down and needs support beneath the offset foot and step.
