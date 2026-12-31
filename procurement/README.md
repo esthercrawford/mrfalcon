@@ -2,7 +2,7 @@
 
 **[L1 bench revision](Lighting.md)** supersedes the original lamp drawings, old carts and power board labels. W5 is DIM only. Never connect power to it. The bare copper is unchanged.
 
-One build requires one control board, one power board and one external cutoff pod. Three of each bare board have arrived. Inspection and continuity checks are pending. Populate a single set first. Keep the other six boards unpopulated until testing is complete.
+One build requires one control board, one power board and one external cutoff pod. Three of each bare board have arrived. One bare control board passed the [14 eye circuit checks](Eye-review.md#bare-control-board--first-sample). Other circuits and boards still need inspection and testing. Populate a single set first. Keep the other six boards unpopulated until testing is complete.
 
 [Filament shelf](Filament.md) · [Main lamp status](Lighting.md) · [Purchase snapshot](inventory.csv) · [Filterable parts list](shopping.csv) · [Wiring details](Harness.md) · [Assembly drawing](Assembly.pdf)
 
