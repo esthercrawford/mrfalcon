@@ -20,7 +20,7 @@ neck=root/'outputs/Falcon-Prep/neck'
 cheek=solid(tr.load(neck/'12-Idler.stl'))
 cap=solid(tr.load(neck/'13-Cap.stl')).translate((0,52,6.4))
 # Measure from the flat cheek outside the raised cap to outermost magnet face
-reach=23
+reach=20.97
 pad=0.5
 gap=2
 chip=1.7
@@ -53,19 +53,31 @@ def check(a,b):
 unit=part+board+hardware+plug
 for obstacle in (cheek,cap,axle):
     check(unit,obstacle)
+# Vary only the shaft reach, keeping the printed bracket fixed.
+for delta in (-.5,0,.5):
+    magnet=rod(0,0,tip+delta-3,3.5,3)
+    distance=unit.min_gap(magnet,5)
+    assert abs(distance-(gap-delta))<.001
+    print("reach",reach+delta,"gap",round(distance,3))
 for item in (hardware,board,plug):
     check(part,item)
 for y in range(32):
     check(unit,cap.translate((1.1,y,0)))
 print('fixture',part.bounding_box(),part.volume())
-world=unit.transform(np.array([[0.,0,-1,-25],[-1,0,0,-35],[0,1,0,185]]))
+def to_world(obj):
+    return obj.transform(np.array([[0.,0,-1,-25],[-1,0,0,-35],[0,1,0,185]]))
+world=to_world(unit)
+lead=to_world(box(23.8,0,back-pcb-1.6,5,5,2))
 for k,n,c,i,v,f in json.loads((root/'work/prep/buildstudy/I/model.json').read_text()):
     if k not in ('v686','v553','v608','v624','v514','v528','v742','v644','v745','v772'):continue
     shell=solid(tr.Trimesh(v,f))
     distances=[]
+    cable=[]
     for deg in range(-25,26):
         a=shell.translate((0,35,-185)).rotate((deg,0,0)).translate((0,-35,185))
+        cable.append((a.min_gap(lead,5),deg,(a^lead).volume()))
         distances.append(a.min_gap(world,5))
+    if min(cable)[0]<5: print('Straight lead',k,min(cable),max(v for _,_,v in cable))
     assert min(distances)>.6,(k,min(distances))
     print(k,n,round(min(distances),3),"mm (capped at 5)")
 assert 0 < pad <= 1 and 18 < reach < 30
