@@ -1,6 +1,10 @@
 # Mr. Falcon • Print and assembly tracker
 
-Updated Dec 23 from the bench record, Print History and Device. A successful plate counts all its pieces. Record losses separately. Historical entries below retain their original dates.
+Updated Dec 31 from the bench record, Print History and Device. A successful plate counts all its pieces. Record losses separately. Historical entries below retain their original dates.
+
+## Dec 31 · N1 black PLA nose · In progress
+
+10:50 PST · One required, zero usable or pending before submission after checking History and Device. Sent Falcon-Nose-N1 once from the flat-back STL, sliced for H2D 1 with the right 0.4 mm nozzle, black PLA A2, textured PEI, auto leveling, 0.08 mm layers after 0.20 mm first layer. Device confirmed chamber cooling at 0/118, 1.70 g, 16 min 53 s estimate, ETA 11:06. Top cover reported open. One pending, completion and inspection unconfirmed. Do not repeat the P1S plate. Keep for L1 only and hold bonding.
 
 ## Dec 23 · N1 black PLA nose · Staged only
 
