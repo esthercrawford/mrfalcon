@@ -45,3 +45,12 @@ Allow ten 3 × 8 mm smooth pins total and eight soft sleeves for the removable t
 Run from this directory with Python 3.12 and the versions in requirements.txt. Run `python build.py`, `python gauge.py`, `python check.py` and `python feet.py`. The source solids come from the archived I study. The files here supersede its cosmetic interfaces only. Keep the shell changes when integrating later audio, A3 and wiring work.
 
 [Checks](checks.txt) report peak interference volume in cubic mm and the corresponding sampled travel in mm, then blind cap measurements. The insertion tests use discrete mesh positions. They do not certify printed tolerances, glue strength, flexible retention, tipping, cable access or full A3 clearance. Reconfirm the electronics, speaker and service path before releasing either shell.
+
+### H1 curved two-pin trial
+
+[One P1S sample pair](Falcon-H1-TwoPin-PLA.3mf) · [Generate and check](two_pin.py) with the H1 environment from this folder. The script clips the actual H1 rear and right haunch at Y 35–58 and Z 20–62 mm. It preserves both mating surfaces, both pin depths, the 0.60 mm nominal gap and the X insertion direction. The two centers differ by 9 mm in Y and 28 mm in Z (29.41 mm apart). Production geometry is unchanged.
+
+1. Remove the brims. Keep both textured bottom edges down and bring the pieces together in the same orientation as printed. The thin receiver is on the left. Its two through holes take the silicone. The thick right piece has two blind seats for the pins.
+2. Dry fit first. Use two 3 × 8 mm pins and two trial lengths of 3 mm ID × 5 mm OD tubing. Start with 3 mm sleeves and trim to the local curve. Aim for 3.75 mm of pin projecting from the local surface at each centerline. The 4.60 mm blind holes include 0.35 mm extra depth. Do not bottom out the pins. Check alignment straight along X without forcing the pair.
+3. For retention testing, bond the pins only in the thick sample using adhesive proven on this PLA and metal. Keep the receiver separate until fully cured. Keep glue off the exposed pins and sleeves. The first dry gauge let go at the pin anchor.
+4. Insert and remove together ten times. Reject loose pins, sleeve movement, splitting, binding or wobble. Check sustained retention at twice the measured full trim weight before release. Record the load and duration. This small sample alone cannot validate full shell access or the final print orientation.
