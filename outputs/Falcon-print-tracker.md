@@ -2,6 +2,10 @@
 
 Updated Dec 31 from the bench record, Print History and Device. A successful plate counts all its pieces. Record losses separately. Historical entries below retain their original dates.
 
+## Dec 31 · Nod sensor bracket N1 · In progress
+
+11:23 PST · One [N1-fit](nod-sensor/N1-fit.stl) bench sample, measured 20.97 mm revision. One required, zero prior or pending in History and Device. Sent once to H2D 1, right 0.4 mm standard nozzle, black PLA A2, textured PEI, auto leveling, 0.20 mm first then 0.12 mm, bridge down with automatic tree supports from plate only. 4.93 g, 37 min 9 s estimate. Device confirmed startup at 0/256, ETA noon. Completion and fit pending. Separate from the completed N1 nose and the P1S two-pin trial. Unpowered dry fit only, cable clearance unresolved.
+
 ## Dec 31 · H1 curved two-pin trial · In progress
 
 11:07 PST · [Falcon-H1-TwoPin-PLA](mounts/Falcon-H1-TwoPin-PLA.3mf) sent once to p1s. One test pair needed, none usable or pending before submission in Studio History or Device. Thin rear receiver and thick right haunch anchor only. Separate from the single-pin gauges and excluded from production counts. P1S 0.4 mm, external cream PLA, textured PEI, leveling and timelapse on, 0.12 mm layers after 0.20 mm first, 6 mm brims, no supports. Slice 349 layers, 9.08 g, 59 min 4 s. Device confirmed 100% download and bed heating to 55 °C. History showed Printing. Device showed auto bed leveling at 0/349, ETA 12:05 PST. Fit and load checks pending.
