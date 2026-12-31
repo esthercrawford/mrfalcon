@@ -2,9 +2,13 @@
 
 Updated Dec 31 from the bench record, Print History and Device. A successful plate counts all its pieces. Record losses separately. Historical entries below retain their original dates.
 
-## Dec 31 · Nod sensor bracket N1 · In progress
+## Dec 31 · Bench organizer · Staged
 
-11:23 PST · One [N1-fit](nod-sensor/N1-fit.stl) bench sample, measured 20.97 mm revision. One required, zero prior or pending in History and Device. Sent once to H2D 1, right 0.4 mm standard nozzle, black PLA A2, textured PEI, auto leveling, 0.20 mm first then 0.12 mm, bridge down with automatic tree supports from plate only. 4.93 g, 37 min 9 s estimate. Device confirmed startup at 0/256, ETA noon. Completion and fit pending. Separate from the completed N1 nose and the P1S two-pin trial. Unpowered dry fit only, cable clearance unresolved.
+One [assembly tray](parts-tray/Assembly-Tray-210.stl) requested for the workbench. No previous copy or matching job in History or Device. One tray on the plate, separate from robot parts and fit tests. H2D slice estimate 2 h 7 min, 113.59 g PLA. Awaiting clearance after N1-fit.
+
+## Dec 31 · Nod sensor bracket N1 · Finished
+
+11:23 PST · One [N1-fit](nod-sensor/N1-fit.stl) bench sample, measured 20.97 mm revision. One required, zero prior or pending in History and Device. Sent once to H2D 1, right 0.4 mm standard nozzle, black PLA A2, textured PEI, auto leveling, 0.20 mm first then 0.12 mm, bridge down with automatic tree supports from plate only. 4.93 g, 37 min 9 s estimate. Device confirmed startup at 0/256, ETA noon. Studio History reported success and H2D Device reported Finished at 256/256. One sample printed, fit pending. Separate from the completed N1 nose and the P1S two-pin trial. Unpowered dry fit only, cable clearance unresolved.
 
 ## Dec 31 · H1 curved two-pin trial · In progress
 
