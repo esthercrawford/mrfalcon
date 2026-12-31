@@ -14,3 +14,13 @@ Bench results for one unpowered board in continuity mode. Pad labels follow the 
 | 8 | W2.1 | U1.3 | AMP5 to AMP5 | Beep | Beep |
 | 9 | W2.1 | U1.2 | AMP5 to GND | Silent | Silent |
 | 10 | W2.2 | U1.2 | GND to GND | Beep | Beep |
+| 11 | W1.1 | U1.1 | VIN to VIN | Beep | Beep |
+| 12 | W1.1 | U2.1 | VIN to VIN | Beep | Beep |
+| 13 | W1.1 | U3.1 | VIN to VIN | Beep | Beep |
+| 14 | W1.1 | U3.2 | VIN to GND | Silent | Silent |
+| 15 | W1.1 | U3.3 | VIN to SYS5 | Silent | Silent |
+| 16 | W1.1 | U2.3 | VIN to DISP3 | Silent | Silent |
+| 17 | W1.1 | U1.3 | VIN to AMP5 | Silent | Silent |
+| 18 | W1.1 | W1.3 | VIN to VM | Silent | Silent |
+| 19 | P1.1 | W1.3 | VM to VM | Beep | Beep |
+| 20 | P1.1 | W1.4 | VM to GND | Silent | Silent |
